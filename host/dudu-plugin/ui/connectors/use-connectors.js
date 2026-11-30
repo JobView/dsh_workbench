@@ -6,7 +6,7 @@ export const POLL_MS = 1500;
 const failed = (answer) => !answer || ['error', 'needs_clarification'].includes(answer.outcome);
 
 /**
- * What the connectors page shows, read together: what Dudu offers that is not connected yet (`connectors/catalog`) and what is connected
+ * What the connectors page shows, read together: what HiHi offers that is not connected yet (`connectors/catalog`) and what is connected
  * (`connectors/list`). While any connector waits for the browser or is being checked they are read again every 1.5 s, and when none does that stops.
  * Returns `{ status, value: { groups, connectors } | null, reload }`; `reload()` reads them now and gives back what it read (null if it could not).
  */

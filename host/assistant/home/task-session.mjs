@@ -1,8 +1,8 @@
-// A scheduled task done by 嘟嘟 (owner, 2026-11-11: 嘟嘟 is one more choice in a task's 供应商 list, "按你的建议来").
+// A scheduled task done by 嗨嗨 (owner, 2026-11-11: 嗨嗨 is one more choice in a task's 供应商 list, "按你的建议来").
 //
 // The run does NOT happen in the main conversation: that one is perpetual (about 37万 tokens by 2026-11-10, no automatic compaction), so a task that ran there would fill it. Each run is a DSH session of its
-// own that has 嘟嘟's identity, memory, issue summary, connectors and tools but not the chat; the main conversation takes in only the result, one line of the group chat (group.mjs `task`), and
-// from there the owner goes on ("第 3 条展开说说": 嘟嘟 sees the latest lines, `group.material()`).
+// own that has 嗨嗨's identity, memory, issue summary, connectors and tools but not the chat; the main conversation takes in only the result, one line of the group chat (group.mjs `task`), and
+// from there the owner goes on ("第 3 条展开说说": 嗨嗨 sees the latest lines, `group.material()`).
 //
 //   每次新建对话 (target `new`)  a session for each run; the last RECENT runs' sessions are kept as they are (the run list opens one), older ones are folded away.
 //   新建对话并复用 (target `reuse`) the task's own session, used again until it has served MAX_RUNS runs (a conversation is read whole every time, so it cannot grow for ever; the collectors' rule,
@@ -71,7 +71,7 @@ export function createTaskSessions({ ctx, assistant, tools, context, say, file =
   }
   const entryOf = (task) => (state.tasks[task.id] ??= { sessionId: null, runs: 0, recent: [] });
 
-  /** The model of a run: the task's own (a model of a conversation route, never Claude Code or Codex), else the one 嘟嘟's conversation has chosen in the settings, else DSH's own. */
+  /** The model of a run: the task's own (a model of a conversation route, never Claude Code or Codex), else the one 嗨嗨's conversation has chosen in the settings, else DSH's own. */
   function chosen(catalog, task) {
     if (task.model) return availableModel(catalog, modelFor('deepseek', catalog, task.model));
     return pickModel(catalog, assistant.settings.value('conversation').model);
@@ -236,7 +236,7 @@ export function createTaskSessions({ ctx, assistant, tools, context, say, file =
   }
 
   return {
-    /** Whether 嘟嘟 can run a task now: the DSH has a conversation model. */
+    /** Whether 嗨嗨 can run a task now: the DSH has a conversation model. */
     async available() {
       try { return Boolean(pickModel(await duduCatalog(ctx))); } catch { return false; }
     },
@@ -244,7 +244,7 @@ export function createTaskSessions({ ctx, assistant, tools, context, say, file =
       if (task.target?.mode === 'existing') reject('invalid_session');
       if (!chosen(await duduCatalog(ctx), task)) reject('provider_unavailable');
     },
-    /** The engine's `deliver` for a task of 嘟嘟 (tasks/host.mjs): resolves once the prompt is accepted; the rest happens in the background (`follow`). */
+    /** The engine's `deliver` for a task of 嗨嗨 (tasks/host.mjs): resolves once the prompt is accepted; the rest happens in the background (`follow`). */
     async deliver(task, run, checkpoint) {
       if (closed) reject('unavailable');
       // No run of a task starts while the one before it is still being followed (the engine keeps the task busy meanwhile, so the next ones wait behind this).

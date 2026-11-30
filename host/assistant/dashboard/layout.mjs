@@ -1,4 +1,4 @@
-// The layout of the 嘟嘟 dashboard as pure functions (docs/assistant.md 4.1 "存放、谁能改"). No imports but widgets.mjs, no file system.
+// The layout of the 嗨嗨 dashboard as pure functions (docs/assistant.md 4.1 "存放、谁能改"). No imports but widgets.mjs, no file system.
 //
 //   layout = { v: 3, widgets: [{ id, type, x, y, w, h }] }
 //
@@ -232,7 +232,7 @@ export function normalize(rawInput, { known, engine, rows } = {}) {
   return { layout: { v: VERSION, widgets: placed }, corrections };
 }
 
-// --- changes by name: the page's buttons and 嘟嘟's tools (dashboard_add, _move, _resize, _remove, _reset)
+// --- changes by name: the page's buttons and 嗨嗨's tools (dashboard_add, _move, _resize, _remove, _reset)
 class Invalid extends Error {
   constructor(message, next = 'Correct the value and call again.') {
     super(message);

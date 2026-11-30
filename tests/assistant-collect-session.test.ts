@@ -123,8 +123,8 @@ test('a connector is collected in one session, opened again for each collection'
 });
 
 // 2026-11-27: every collection began by asking DSH for its whole model catalog, which asks every harness too, and Antigravity left a conversation behind each time (the owner's
-// collector runs every five minutes). 嘟嘟's model is saved in its settings; a collection uses that and asks for nothing.
-test('a collection runs on the model saved for 嘟嘟 and asks for no catalog; with none saved it picks one of the plain routes', async (t) => {
+// collector runs every five minutes). 嗨嗨's model is saved in its settings; a collection uses that and asks for nothing.
+test('a collection runs on the model saved for 嗨嗨 and asks for no catalog; with none saved it picks one of the plain routes', async (t) => {
   const dir = folder(t);
   const dsh = world([records('a'), records('b')]);
   let asked = 0;
@@ -308,7 +308,7 @@ test('what the model is told: to give only what the prompt names, and no notes t
   await assert.rejects(make(chatty.ctx, folder(t))(SOURCE), /no usable source records/);
 });
 
-test('a collection runs with the permission the owner chose for 嘟嘟\'s sessions when DSH offers it, and read only otherwise', async (t) => {
+test('a collection runs with the permission the owner chose for 嗨嗨\'s sessions when DSH offers it, and read only otherwise', async (t) => {
   const run = async (permission: any, mutate: (ctx: any) => void = () => {}) => {
     const dsh = world([records('a')]);
     mutate(dsh.ctx);
@@ -357,7 +357,7 @@ test('which tools of an MCP server a collection may call: the annotation when DS
   assert.equal(readsOnly('search', { destructiveHint: true }), false);
 });
 
-test('a collector that reads through an MCP connector is given the tools of the server 嘟嘟 connected that read, and nothing else, and the server is closed after it', async (t) => {
+test('a collector that reads through an MCP connector is given the tools of the server 嗨嗨 connected that read, and nothing else, and the server is closed after it', async (t) => {
   const closed: string[] = [];
   const calls: any[] = [];
   const connections = () => ({

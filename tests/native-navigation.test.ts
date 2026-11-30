@@ -21,7 +21,7 @@ const icon = {
   ],
 };
 
-/** What DSH reported: the list without what 嘟嘟 adds itself (ids that start with `dudu.`). */
+/** What DSH reported: the list without what 嗨嗨 adds itself (ids that start with `dudu.`). */
 const reported = (items: any[]) => items.filter((item) => !item.id.startsWith('dudu.'));
 
 const snapshot = {
@@ -31,7 +31,7 @@ const snapshot = {
     { id: 'plugins', title: '插件', order: 0 },
     { id: 'insight', title: '上下文洞察', order: 20, source: 'example-insight' },
     // The desktop's page for browsing the harnesses' sessions: the phone has no such page, so it is not offered.
-    { id: 'dudu', title: '嘟嘟', order: 20, source: 'dudu' },
+    { id: 'dudu', title: '嗨嗨', order: 20, source: 'dudu' },
   ],
   views: [
     { id: 'trajectory', title: '轨迹', order: 10 },

@@ -1,6 +1,6 @@
-// A connected MCP connector is in the owner's DSH sessions, not only in a collection of 嘟嘟 (connectors/publish.mjs), in a real DSH: the plugin mounts DSH's own MCP client for
+// A connected MCP connector is in the owner's DSH sessions, not only in a collection of 嗨嗨 (connectors/publish.mjs), in a real DSH: the plugin mounts DSH's own MCP client for
 // the server (as the DSH plugin that mounted one server did), DSH runs it with the token, a new token mounts it again with that token, an ordinary session (an issue given to
-// DeepSeek) and the conversation with 嘟嘟 (which began before the server was connected) can call its tools, a collection sees the connector's read-only tools and nothing else
+// DeepSeek) and the conversation with 嗨嗨 (which began before the server was connected) can call its tools, a collection sees the connector's read-only tools and nothing else
 // even though the server is in DSH for every session, it is there again after a restart, and letting go takes it away.
 // The server is a stand-in on 127.0.0.1 that wants a bearer token (the MCP SDK's own), so nothing leaves the machine and no browser is opened: the sign-in that renews a token
 // is tested with the SDK's servers in tests/assistant-connections-oauth.test.ts and its timing in tests/assistant-connector-publish.test.ts.
@@ -51,7 +51,7 @@ before(async () => {
           { name: 'collector_submit', arguments: { ok: true, records: [{ id: 'stand-in-1', title: 'from the stand-in', text: 'found mail' }] } },
         ],
         then: () => 'Submitted.' },
-      // an ordinary session (an issue given to DeepSeek) and the conversation with 嘟嘟
+      // an ordinary session (an issue given to DeepSeek) and the conversation with 嗨嗨
       { when: 'LOOK-ONE', calls: [{ name: 'mcp__stand-in__look-up', arguments: { q: 'one' } }], then: (results: string[]) => `读到了：${results.at(-1)}` },
       { when: 'LOOK-TWO', calls: [{ name: 'mcp__stand-in__look-up', arguments: { q: 'two' } }], then: (results: string[]) => `又读到了：${results.at(-1)}` },
       { when: 'LOOK-NONE', say: '没有工具。' },
@@ -88,10 +88,10 @@ async function until<T>(read: () => Promise<T> | T, check: (value: T) => boolean
 
 const toolsOf = (request: any) => (request?.tools ?? []).filter((name: string) => name.startsWith('mcp__stand-in__')).sort();
 const requestsOf = (tag: string) => dudu.model.requests.filter((request: any) => request.prompt.includes(tag));
-/** DSH's own client is mounted and has asked for the tools: the stand-in has seen this many `tools/list` with this token (the check 嘟嘟 makes is one of them). */
+/** DSH's own client is mounted and has asked for the tools: the stand-in has seen this many `tools/list` with this token (the check 嗨嗨 makes is one of them). */
 const listed = (token: string) => seen.filter((entry) => entry.method === 'tools/list' && entry.auth === `Bearer ${token}`).length;
 
-/** The conversation with 嘟嘟 (DSH's loop, on the scripted model): says `text`, waits for `reply`, and hands back the first request the model got for it. */
+/** The conversation with 嗨嗨 (DSH's loop, on the scripted model): says `text`, waits for `reply`, and hands back the first request the model got for it. */
 async function say(text: string, reply: string) {
   const page = await dudu.openPanel();
   await page.getByRole('button', { name: 'Open conversation', exact: true }).click();
@@ -103,7 +103,7 @@ async function say(text: string, reply: string) {
   return requestsOf(text.split(' ')[0]).find((request: any) => request.tools.length > 0);
 }
 
-/** An ordinary session of the owner: an issue given to DeepSeek, which is a session DSH makes and nothing of 嘟嘟 limits. Hands back the first request the model got for it. */
+/** An ordinary session of the owner: an issue given to DeepSeek, which is a session DSH makes and nothing of 嗨嗨 limits. Hands back the first request the model got for it. */
 async function session(tag: string, answered: string) {
   const issue = (await dudu.api('issues/add', { fields: { project, title: `Session ${tag}`, brief: `${tag} 用 stand-in 读一下` } })).issue;
   assert.equal((await dudu.api('issues/assign', { id: issue.id, agent: 'deepseek' })).outcome, 'success');
@@ -121,7 +121,7 @@ test('a connector that works is in the sessions: DSH\'s MCP client is mounted wi
   const added = await dudu.api('connectors/add', { text: url, token: 'tok-one', name: 'Stand-in' });
   assert.equal(added.outcome, 'success', JSON.stringify(added));
   await until(() => dudu.api('connectors/list'), (value: any) => value.connectors.find((item: any) => item.id === 'stand-in')?.inSessions === true);
-  await until(() => listed('tok-one'), (count: number) => count >= 2); // 嘟嘟's own check, and DSH's client
+  await until(() => listed('tok-one'), (count: number) => count >= 2); // 嗨嗨's own check, and DSH's client
   const item = (await dudu.api('connectors/list')).connectors.find((entry: any) => entry.id === 'stand-in');
   assert.deepEqual([item.state, item.about.tools], [null, 2]);
 
@@ -138,7 +138,7 @@ test('a new token mounts the server again with it, and the sessions go on callin
   accepted.token = 'tok-two'; // the server takes only the new one from now on
   const updated = await dudu.api('connectors/update', { id: 'stand-in', token: 'tok-two' });
   assert.ok(['success', 'no_op'].includes(updated.outcome), JSON.stringify(updated));
-  await until(() => listed('tok-two'), (count: number) => count >= 2); // 嘟嘟's check, and DSH's client mounted again
+  await until(() => listed('tok-two'), (count: number) => count >= 2); // 嗨嗨's check, and DSH's client mounted again
   assert.deepEqual(toolsOf(await session('LOOK-TWO', 'found two')), BOTH);
   assert.deepEqual(toolsOf(await say('CHAT-AGAIN 再读一下', '聊天又读到了：found two')), BOTH);
 });

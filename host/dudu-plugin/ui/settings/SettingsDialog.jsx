@@ -15,7 +15,7 @@ import { RulesSection } from './RulesSection.jsx';
 import { SkillsSection } from './SkillsSection.jsx';
 import { StatusesSection } from './StatusesSection.jsx';
 
-// Two groups of pages, with a line between them: what 嘟嘟 does with the work (and keeps), then how it reaches this computer's phone and agents.
+// Two groups of pages, with a line between them: what 嗨嗨 does with the work (and keeps), then how it reaches this computer's phone and agents.
 const PAGES = {
   general: { Icon: Cog, Page: GeneralSection },
   statuses: { Icon: CircleDashed, Page: StatusesSection },
@@ -30,7 +30,7 @@ const PAGES = {
 const NAV = [['general', 'statuses', 'connectors', 'collectors', 'rules', 'memory', 'skills'], ['phone', 'providers']];
 
 /**
- * The approved settings layout: pages on the left, cards on the right, "open the project folder" at the top right. The one place 嘟嘟 is
+ * The approved settings layout: pages on the left, cards on the right, "open the project folder" at the top right. The one place 嗨嗨 is
  * set up: DSH's own settings window has nothing of it.
  */
 export function SettingsDialog({ open, onOpenChange, request, actions = {}, onChanged }) {

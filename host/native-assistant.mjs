@@ -79,7 +79,7 @@ export function createNativeAssistant({ assistant, remote, fail, attachments, fi
           content.push({ type: 'file', receiptId: uploaded.receiptId });
         }
       }
-      // Written in 嘟嘟's chat: the line comes into that thread too, and its answer after it (home/group.mjs).
+      // Written in 嗨嗨's chat: the line comes into that thread too, and its answer after it (home/group.mjs).
       return result(await assistant.issues('forward', {
         id: params.id, text: params.text, chat: true, ...(session === undefined ? {} : { session }),
         attachments: content, ...(params.retryEntry === undefined ? {} : { retryEntry: params.retryEntry }),
@@ -155,7 +155,7 @@ export function createNativeAssistant({ assistant, remote, fail, attachments, fi
           };
         }
         case 'assistant.hide': {
-          // Lines of the thread, by the sequence number of their event: only what the interface shows is hidden (the session's log and what 嘟嘟 was told stay).
+          // Lines of the thread, by the sequence number of their event: only what the interface shows is hidden (the session's log and what 嗨嗨 was told stay).
           if (!Array.isArray(params.seqs) || !params.seqs.length || params.seqs.length > 50 || !params.seqs.every((seq) => Number.isSafeInteger(seq) && seq >= 0)) fail('BAD_REQUEST');
           if (typeof assistant.hide !== 'function') fail('UNSUPPORTED');
           const hidden = await assistant.hide(params.seqs);

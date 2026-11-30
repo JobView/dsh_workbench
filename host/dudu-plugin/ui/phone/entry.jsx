@@ -1,4 +1,4 @@
-// 嘟嘟's own settings pages as the phone opens them (owner, 2026-11-07): the same sections the settings window has, in a web view of their own, one section to a page.
+// 嗨嗨's own settings pages as the phone opens them (owner, 2026-11-07): the same sections the settings window has, in a web view of their own, one section to a page.
 // The plugin serves this bundle as a page of its own (host/phone-pages.mjs), not through DSH's web interface; it asks the plugin for what it needs the way the
 // desktop interface does (`api/dudu/<action>`), through the page's own address, which the plugin answers for the few actions its settings pages use.
 import { createRoot } from 'react-dom/client';

@@ -3,9 +3,9 @@
 // brings, the runs and the issues made from them are all kept under the collector's id.
 //
 //   const collectors = createCollectors({ file, connectors, onRemoved })     connectors() -> the connectors registry (connectors/index.mjs) | null;
-//                                                                  onRemoved(id) is called once a collector was removed (by the owner or by 嘟嘟), to clear what it brought
+//                                                                  onRemoved(id) is called once a collector was removed (by the owner or by 嗨嗨), to clear what it brought
 //   collectors.owner.list() / add(input) / update(id, patch) / remove(id)     the owner's, from the settings page
-//   collectors.dudu.list() / register(input) / update / remove                the same, as 嘟嘟's tools call them
+//   collectors.dudu.list() / register(input) / update / remove                the same, as 嗨嗨's tools call them
 //   collectors.resolve()      -> { outcome, collectors: [{ ...collector, via: connector | null }] }    what a collection needs: the connector it reads through
 //   collectors.close()
 //

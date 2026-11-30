@@ -23,7 +23,7 @@ function fields(input) {
   if (!record(input) || Object.keys(input).some((key) => !editable.has(key))) invalid();
   if (typeof input.title !== 'string' || !input.title.trim() || input.title.length > 200 || typeof input.prompt !== 'string' || !input.prompt.trim() || input.prompt.length > 100_000) invalid();
   if (!['dudu', 'deepseek', ...HARNESS_IDS].includes(input.agent) || input.model != null && (typeof input.model !== 'string' || !input.model || input.model.length > 300)) invalid();
-  // 嘟嘟 does a task in its own folder, in a conversation of its own: a task of it has no project (any that comes with it is not kept) and no existing conversation to go to.
+  // 嗨嗨 does a task in its own folder, in a conversation of its own: a task of it has no project (any that comes with it is not kept) and no existing conversation to go to.
   const dudu = input.agent === 'dudu';
   let project = null;
   if (!dudu) {
@@ -148,7 +148,7 @@ export function createTasks({ file, deliver, options = async () => ({}), validat
     void done.catch(() => { clearInterval(timer); timer = null; log.warn?.('[dudu] Scheduled task receipts could not be saved; scheduling stopped.'); });
     return success({ run, task: read(task.id), pending: true });
   }
-  /** `context.origin` is who calls, said by the plugin's own code (the cron tools: 'session'; 嘟嘟's tools: 'assistant'); a call that says nothing comes from the interface, through its routes: 'app'. */
+  /** `context.origin` is who calls, said by the plugin's own code (the cron tools: 'session'; 嗨嗨's tools: 'assistant'); a call that says nothing comes from the interface, through its routes: 'app'. */
   async function execute(action, body = {}, context = {}) {
     try {
       if (!record(body) || !TASK_ACTIONS.includes(action)) return failure('invalid_task');

@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.js';
 import { T } from '../strings.js';
 import { toneOf } from './quota-format.js';
 
-// One source's block of the quota. The panel behind the header icon (owner, 2026-11-11: form B, "一家一块，一行一个窗口") and the card of 嘟嘟's chat (owner, 2026-11-11: "选 A", the panel's blocks as they
+// One source's block of the quota. The panel behind the header icon (owner, 2026-11-11: form B, "一家一块，一行一个窗口") and the card of 嗨嗨's chat (owner, 2026-11-11: "选 A", the panel's blocks as they
 // are; drawings `.local/designs/quota-card-2026-11-11/`) both draw it, so the two cannot drift apart. The page only draws what `panel-model.mjs` returns.
 
 const NUMBER = { warn: 'text-warning', hot: 'text-danger-foreground' };

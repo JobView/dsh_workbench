@@ -1,4 +1,4 @@
-// The quick buttons of 嘟嘟's chat and the card they send, in the real DSH: the command that makes a card must register under the agent's own context (a first version read DSH's
+// The quick buttons of 嗨嗨's chat and the card they send, in the real DSH: the command that makes a card must register under the agent's own context (a first version read DSH's
 // `commands` from it and was refused), the 待办 card is what needs the owner (the board's 需要你: agents that finished and wait; not the status Todo, owner 2026-11-10: "待办应该就是需要我这一栏的东西"),
 // a card stays in the thread across a reload with the rows it had, a row opens downward to its latest message, the buttons stay while something is written, and the two that have no card go to
 // their pages. Only the model is scripted, and it is never asked.
@@ -41,7 +41,7 @@ test('a button sends its card; the card is what needs the owner and keeps its ro
   let dialog = await open();
   const chip = (name: string) => dialog.getByRole('button', { name, exact: true });
   const card = (kind: string) => dialog.locator(`[data-quick-card="${kind}"]`);
-  assert.deepEqual(await dialog.locator('.dudu-pet-quick button').allInnerTexts(), ['Todo', 'Collector', 'Tasks'], 'three buttons: 额度 has a card but no button, 嘟嘟 sends it when it is asked');
+  assert.deepEqual(await dialog.locator('.dudu-pet-quick button').allInnerTexts(), ['Todo', 'Collector', 'Tasks'], 'three buttons: 额度 has a card but no button, 嗨嗨 sends it when it is asked');
 
   // A list that was read and is empty is an empty card, never "could not look".
   await chip('Todo').click();

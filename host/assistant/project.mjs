@@ -1,4 +1,4 @@
-// The project folder (docs/assistant.md 3.6): the folder of 嘟嘟's own Markdown files and the working directory of its session.
+// The project folder (docs/assistant.md 3.6): the folder of 嗨嗨's own Markdown files and the working directory of its session.
 //
 //   defaultFolder(dshHome?, { env }) -> '<dshHome | $DSH_HOME | ~/.dsh>/dudu/home'
 //   checkFolder(path, { env, tempRoots }) -> { ok: true, path, real, exists, empty, marked } | { ok: false, code, reason }
@@ -12,7 +12,7 @@
 // switches that check off, for isolated test setups only; not a file; writable; and dedicated: a folder that has anything in it
 // (but .DS_Store, .git and the like) must carry the marker, the first line of AGENTS.md being <!-- dudu-home -->, so that no
 // other project is stirred in. ensureFolder repeats the checks, creates the folder and the seven template files, and never
-// overwrites a file that exists. migrate moves a 嘟嘟 folder to an empty place (a rename, or a verified copy when that is
+// overwrites a file that exists. migrate moves a 嗨嗨 folder to an empty place (a rename, or a verified copy when that is
 // another disk, then the old folder is removed), so the marker goes with it; the new folder cannot lie inside the old one.
 import { accessSync, closeSync, constants, cpSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -27,12 +27,12 @@ export const REASONS = {
   relative: 'Use a full path.',
   temp: 'That is a temporary folder the system may clear. Choose another.',
   not_directory: 'That path is a file, not a folder.',
-  not_dudu: 'That folder already has other files. Choose an empty one, or one 嘟嘟 made.',
-  unwritable: '嘟嘟 can\'t write to that folder.',
-  unreadable: '嘟嘟 can\'t read that folder.',
+  not_dudu: 'That folder already has other files. Choose an empty one, or one 嗨嗨 made.',
+  unwritable: '嗨嗨 can\'t write to that folder.',
+  unreadable: '嗨嗨 can\'t read that folder.',
   link: 'That path is a link that leads nowhere.',
   source_link: 'The current folder is a link. Move its files yourself.',
-  source_not_dudu: 'The current folder is not a 嘟嘟 folder, so nothing was moved.',
+  source_not_dudu: 'The current folder is not a 嗨嗨 folder, so nothing was moved.',
   destination_not_empty: 'The new folder must be empty.',
   nested: 'The new folder can\'t be inside the current one, or the other way round.',
   same: 'That is already the folder in use.',

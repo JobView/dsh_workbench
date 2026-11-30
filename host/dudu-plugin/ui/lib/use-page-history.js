@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-// Keep the host's URL and history state intact; only this field belongs to the Dudu panel.
+// Keep the host's URL and history state intact; only this field belongs to the HiHi panel.
 const KEY = 'duduPage';
 const dashboard = () => ({ name: 'dashboard' });
 const entryOf = (state) => {

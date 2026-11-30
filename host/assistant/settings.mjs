@@ -1,4 +1,4 @@
-// The settings 嘟嘟 keeps for itself (docs/assistant.md 2 and 5): one small JSON file in the state folder
+// The settings 嗨嗨 keeps for itself (docs/assistant.md 2 and 5): one small JSON file in the state folder
 // (<DSH_HOME>/dudu/assistant/settings.json), written by the program, never by hand.
 //
 //   projectFolder   where the owner's Markdown files live; null means the default folder
@@ -17,7 +17,7 @@ export const DEFAULTS = Object.freeze({
   projectFolder: null,
   pet: Object.freeze({ enabled: true, doubleSpace: true, voice: true }),
   // Full access: the owner usually gives agents full permission (2026-11-05) and said the default must not be read only (2026-11-09: "默认就给完全权限"). It is the permission
-  // of 嘟嘟's conversation and, unless the owner chose another, of the collections (a read-only sandbox cannot renew lark-cli's login, and the run waited ten minutes for an approval nobody gave).
+  // of 嗨嗨's conversation and, unless the owner chose another, of the collections (a read-only sandbox cannot renew lark-cli's login, and the run waited ten minutes for an approval nobody gave).
   conversation: Object.freeze({ model: null, permission: 'danger-full-access' }),
   deepSleep: true,
   widgets: Object.freeze({ developer: false }),

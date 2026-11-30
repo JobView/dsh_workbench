@@ -13,7 +13,7 @@ const LISTED_WHEN_UNAVAILABLE = new Set(['claude', 'codex', 'pi', 'deepseek']);
  * `modelOf(agent)` is the model a session is on. DSH resumes a session that is not loaded with its DEFAULT options (`agent.options`), not the model the session itself
  * recorded, so for a conversation that was set to another model those options say the wrong thing (the first timed run, which made the session and chose its model, was
  * delivered; every later one found "another model" and failed before sending, for an hour, 2026-11-10). The plugin passes the reading of the session's own record.
- * `dudu()` is the runner of the tasks 嘟嘟 does itself (home/task-session.mjs) or null while the conversation is not there: such a task needs no workspace and no session of DSH's to start with, its
+ * `dudu()` is the runner of the tasks 嗨嗨 does itself (home/task-session.mjs) or null while the conversation is not there: such a task needs no workspace and no session of DSH's to start with, its
  * runner makes the conversation of each run.
  */
 export function createTaskHost({ dsh, registry, controller, agents, access = () => 'danger-full-access', modelOf = (agent) => agent?.options, dudu = () => null }) {
@@ -64,9 +64,9 @@ export function createTaskHost({ dsh, registry, controller, agents, access = () 
         const groups = catalog.groups.filter((group) => id === 'deepseek' ? !isHarness(group.id) : group.id === id);
         return { id, name, available: Boolean(selected), models: [...new Set(groups.flatMap((group) => group.models.map((model) => model.id)))] };
       }).filter((provider) => provider.available || LISTED_WHEN_UNAVAILABLE.has(provider.id));
-      // 嘟嘟 itself comes first: it can use the models of the conversation routes (never Claude Code or Codex), as its own conversation does.
+      // 嗨嗨 itself comes first: it can use the models of the conversation routes (never Claude Code or Codex), as its own conversation does.
       const own = catalog.groups.filter((group) => !isHarness(group.id));
-      providers.unshift({ id: 'dudu', name: '嘟嘟', available: Boolean(dudu()) && Boolean(pickModel(catalog)), models: [...new Set(own.flatMap((group) => group.models.map((model) => model.id)))] });
+      providers.unshift({ id: 'dudu', name: '嗨嗨', available: Boolean(dudu()) && Boolean(pickModel(catalog)), models: [...new Set(own.flatMap((group) => group.models.map((model) => model.id)))] });
       const workspaces = projects();
       const sessions = listed.filter((item) => {
         const id = item.sessionId ?? item.id;

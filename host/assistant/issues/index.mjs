@@ -1,4 +1,4 @@
-// The issues store (issues.db): the one unit of work in 嘟嘟, see docs/assistant.md 3.2.
+// The issues store (issues.db): the one unit of work in 嗨嗨, see docs/assistant.md 3.2.
 //
 //   const issues = createIssues({ file, now = Date.now, lifecycleState = () => null, sessionState = () => 'idle',
 //     sessionReceivedAt = () => 0, sessionPreview = () => '', sessionHandledAt, sessionTurnActive, deepSleepMs = 30 min, deepSleepOn = () => true, actor = 'owner' });

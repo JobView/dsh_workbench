@@ -85,7 +85,7 @@ test('the tabs: waiting rows (judged or not) are To do, a row with an issue or o
   inbox.judge(b.id, { verdict: 'ignore', reason: '像是抄送' });
   assert.equal(api.execute('done', { id: d.id }).outcome, 'success');
 
-  assert.deepEqual(ids(api.execute('list', { tab: 'todo' })), ['来信 c', '来信 b'], 'what was not made an issue and not handled, judged by 嘟嘟 or not; c has no time of its own, so it shows when it was collected: now');
+  assert.deepEqual(ids(api.execute('list', { tab: 'todo' })), ['来信 c', '来信 b'], 'what was not made an issue and not handled, judged by 嗨嗨 or not; c has no time of its own, so it shows when it was collected: now');
   const done = api.execute('list', { tab: 'done' });
   assert.deepEqual(ids(done), ['来信 d', '来信 a'], 'newest first: d has no time of its own either');
   const made = done.items.find((item: any) => item.issue);
@@ -94,7 +94,7 @@ test('the tabs: waiting rows (judged or not) are To do, a row with an issue or o
   assert.equal(api.execute('list', { tab: 'ignored' }).code, 'invalid_tab', 'the Ignored tab is gone');
 });
 
-test('marking a row handled takes it away from 嘟嘟 too, restoring gives it back, and a row that has an issue cannot be marked', (t) => {
+test('marking a row handled takes it away from 嗨嗨 too, restoring gives it back, and a row that has an issue cannot be marked', (t) => {
   const { issues, inbox, api, ingest } = world(t);
   const [a, b] = ingest('mail', [raw('a'), raw('b')]);
   assert.equal(api.execute('done', { id: a.id }).outcome, 'success');
@@ -124,7 +124,7 @@ test('sharing adds the record to an open issue\'s activity as the owner\'s note 
   assert.match(log.text, /^飞书: 来信 a\n\n周四前补两张票据\n\n来源：飞书 · https:\/\/mail\.test\/a$/);
   assert.deepEqual(log.data, { source: 'connector', ref: 'lark:a', record: a.id, url: 'https://mail.test/a' });
   assert.deepEqual(ids(api.execute('list', { tab: 'done' })), ['来信 a']);
-  assert.equal(inbox.pending('lark').length, 1, 'only the other one is left for 嘟嘟');
+  assert.equal(inbox.pending('lark').length, 1, 'only the other one is left for 嗨嗨');
   assert.equal(api.execute('share', { id: a.id, issue: open.id }).outcome, 'no_op', 'the same issue twice');
   const closed = issues.add({ title: '已经完成' }, { actor: 'owner' }).issue;
   issues.complete(closed.id, { outcome: '好了', actor: 'owner' });

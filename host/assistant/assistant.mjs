@@ -1,4 +1,4 @@
-// 嘟嘟's own state, opened together (docs/assistant.md 2, 3.5, 3.6, 5): the project folder, the settings, the memory, the connectors
+// 嗨嗨's own state, opened together (docs/assistant.md 2, 3.5, 3.6, 5): the project folder, the settings, the memory, the connectors
 // and the collectors, and the calls the settings page makes on them. Nothing here imports DSH; the plugin passes in what it must (the
 // folders, a model function, how to open a file).
 //
@@ -164,7 +164,7 @@ export function openAssistant({ dshHome, stateFolder, env = process.env, llm = n
     'skills/list': () => need(memory) ?? memory.skills.list(),
     'skills/read': ({ name }) => need(memory) ?? memory.skills.read(name),
     'skills/remove': ({ name }) => need(memory) ?? memory.skills.remove(name),
-    // A connector is a service 嘟嘟 can use (docs/assistant.md 3.1): connected from the catalog or from what is on this computer, or made by hand. The page also
+    // A connector is a service 嗨嗨 can use (docs/assistant.md 3.1): connected from the catalog or from what is on this computer, or made by hand. The page also
     // shows which collectors read through each.
     'connectors/catalog': () => need(connections) ?? connections.catalogView(),
     'connectors/list': () => {

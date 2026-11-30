@@ -4,7 +4,7 @@ import { cn } from '../lib/cn.js';
 import { conversationInitials, conversationTone } from './conversation-identity.js';
 
 /**
- * The state mark in an avatar's upper-right corner: solid red when unread, a grey working ring while it works, nothing when idle. The anchor is the phone's (a tile: its centre 2px in from the corner; the round Dudu
+ * The state mark in an avatar's upper-right corner: solid red when unread, a grey working ring while it works, nothing when idle. The anchor is the phone's (a tile: its centre 2px in from the corner; the round HiHi
  * logo: on the circle's edge). The board, the pickers and the inbox's rows draw this one mark (owner, 2026-11-21: the inbox's unread dot is "the same as the board's"); it needs a positioned parent of the avatar's size.
  */
 export function ConversationMark({ state = 'idle', size = 48, assistant = false }) {

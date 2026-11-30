@@ -20,7 +20,7 @@ const en = {
   needsYouColors: NEEDS_YOU_COLORS,
   // Scheduled-task modal design approved by the owner, 2026-11-10.
   // NEW: targets.new/existing, kinds.weekly/monthly/interval/cron, delivery.delivering/failed/uncertain await review (docs/issues-ui-wording.md).
-  // NEW (2026-11-11): runFailed, in front of the reason when a run of a task of 嘟嘟 failed (its line in 嘟嘟's conversation); it awaits the owner's review. 嘟嘟 as a provider is the brand word, not a new one.
+  // NEW (2026-11-11): runFailed, in front of the reason when a run of a task of 嗨嗨 failed (its line in 嗨嗨's conversation); it awaits the owner's review. 嗨嗨 as a provider is the brand word, not a new one.
   tasks: {
     title: 'Tasks', search: 'Search tasks', create: 'New task', manual: 'Create manually', inConversation: 'Create in conversation',
     all: 'All statuses', statuses: { active: 'Enabled', paused: 'Paused', ended: 'Ended' },
@@ -59,7 +59,7 @@ const en = {
   changeStatus: 'Change status…',
   changeStatusOf: (status, title) => `${status}. Change status: ${title}`,
   noProject: 'No project', // NEW
-  source: { owner: 'You', dudu: 'Dudu', connector: 'Collector', session: 'Session' }, // NEW: the Source property of a row; the owner's role is "you" (2026-11-04); an issue made from collected records says Collector (2026-11-05)
+  source: { owner: 'You', dudu: 'HiHi', connector: 'Collector', session: 'Session' }, // NEW: the Source property of a row; the owner's role is "you" (2026-11-04); an issue made from collected records says Collector (2026-11-05)
   // Linear due-date menu wording approved by the owner (2026-11-02).
   due: { placeholder: 'Try: 24h, 7 days, Feb 9', remove: 'Remove due date', custom: 'Custom…', weekEnd: 'End of this week', oneWeek: 'In one week' },
   display: {
@@ -86,7 +86,7 @@ const en = {
   detail: {
     menuDetails: 'Open issue', // Existing English copy; the owner supplied the Chinese menu label on 2026-11-10.
     menuRestart: 'Restart session', // NEW (2026-11-23): the English of the owner's 重启会话 awaits review (docs/issues-ui-wording.md).
-    duduMention: 'Dudu', // Name supplied by the owner.
+    duduMention: 'HiHi', // Name supplied by the owner.
     mention: 'Mention',
     messageErrors: {
       invalid_message: 'Write a message first.', multiple_targets: 'Mention one recipient at a time.',
@@ -165,7 +165,7 @@ const en = {
     markDone: 'Handled', remove: 'Delete', // NEW (2026-11-07): the owner's buttons 已处理 and 删除 ("collected information is often wrong"); the English names are mine
     complete: 'Fill in context', // NEW (2026-11-11): 补全上下文, the owner's own phrase ("让收集信息对应的会话去继续补全这一条信息的上下文"); the English name is mine
     toast: { restored: 'Restored', done: 'Handled', deleted: 'Deleted', sharedSession: (ref) => `Forwarded to ${ref}` }, // NEW: sharedSession (the phone's "已转发到 {0}"), done, deleted
-    // The line of the dialog about which issue the record went to: "Dudu made [DUD-12]" (an issue it made before it stopped making them), and what the owner did ("Forwarded to [DUD-12]", then the issue's status icon and number)
+    // The line of the dialog about which issue the record went to: "HiHi made [DUD-12]" (an issue it made before it stopped making them), and what the owner did ("Forwarded to [DUD-12]", then the issue's status icon and number)
     verdict: { made: 'made', shared: 'Forwarded to', created: 'Created' },
   },
   // NEW: the + of a group bar or board column, and the menu of a board column.
@@ -173,7 +173,7 @@ const en = {
   lane: { options: 'Column options', collapse: 'Collapse column', expand: 'Expand column' },
   // The dashboard. "Edit layout", "Add widget", "Restore default" and "Done" are the design's words; the rest is mine (NEW).
   dashboard: {
-    menu: 'Dudu menu', // NEW
+    menu: 'HiHi menu', // NEW
     editLayout: 'Edit layout', editHint: 'Drag to move, pull an edge to resize', addWidget: 'Add widget', restoreDefault: 'Restore default', done: 'Done', // the hint is the design's line
     settings: 'Settings', board: 'Dashboard', remove: 'Remove widget', addTitle: 'Add widget', addDescription: 'Pick a widget to put on the dashboard.', added: 'Added',
     searchWidgets: 'Search widgets', fullWidth: 'Full width', fullHeight: 'Full height', // design/ui.html gallery; Chinese translations await review; Full height is NEW (2026-11-01)
@@ -253,7 +253,7 @@ const en = {
       indexing: (done, total) => `Building the search index (${done}/${total})`,
       listPartial: 'Some sessions could not be read, so the list may be incomplete',
       history: 'Conversation history', importLabel: 'Import', takeOverLabel: 'Take over', noMessages: 'No messages', // NEW; Chinese action labels supplied by the owner
-      clear: 'Clear search', more: 'More sessions', openFailed: 'Could not open this session.', takeoverLabel: 'Let Dudu manage this task', // NEW
+      clear: 'Clear search', more: 'More sessions', openFailed: 'Could not open this session.', takeoverLabel: 'Let HiHi manage this task', // NEW
       takeoverFailed: 'Could not take over this session.', openIssue: 'Open issue', // NEW
       takeoverSuccess: 'Session taken over', // NEW: Chinese supplied by the owner, English awaits review (2026-11-05).
       agents: { claude: 'Claude', codex: 'ChatGPT', pi: 'Pi', dsh: 'DeepSeek Harness' },
@@ -303,9 +303,9 @@ const en = {
       sheet: {
         add: 'Add', view: 'View', relogin: 'Sign in again', expired: 'Sign-in expired', retry: 'Retry', recheck: 'Check again', copy: 'Copy',
         signIn: (name) => `Sign in to ${name}`, signInText: (name) => `Opens the ${name} sign-in page in your browser and returns after you authorize`,
-        usable: 'Available to Dudu and agents', usableText: (name) => `Once connected, Dudu, collectors and the agents in sessions can use the tools of ${name}`,
+        usable: 'Available to HiHi and agents', usableText: (name) => `Once connected, HiHi, collectors and the agents in sessions can use the tools of ${name}`,
         anytime: 'Disconnect anytime', anytimeText: (name) => `Open ${name} in Connectors to disconnect it`,
-        local: 'Runs on this computer', localText: (name) => `Dudu starts ${name} on this computer and reads its tools`,
+        local: 'Runs on this computer', localText: (name) => `HiHi starts ${name} on this computer and reads its tools`,
         waiting: (name) => `Finish signing in to ${name} in your browser`, code: (service) => `Enter this code on ${service}`,
         notFound: (command) => `${command} not found`, notSignedIn: (command) => `${command} is not signed in`,
         runInstall: 'Run this command in a terminal to install it', runLogin: 'Run this command in a terminal to sign in',
@@ -341,7 +341,7 @@ const en = {
         '0 9 * * *': 'Every day at 09:00', '0 9 * * 1-5': 'Monday to Friday at 09:00', '0 9-18 * * 1-5': 'Monday to Friday, every hour 9–18',
       },
       last: { done: (when, added) => (added > 0 ? `Last ${when} · ${added} new` : `Last ${when} · nothing new`), failed: (when) => `Last ${when} · failed` },
-      addedByDudu: 'Added by Dudu', removeOf: (name) => `Remove ${name}`,
+      addedByDudu: 'Added by HiHi', removeOf: (name) => `Remove ${name}`,
     },
     rules: {
       open: 'Open', empty: 'Empty', missing: 'Not found',
@@ -378,11 +378,11 @@ const en = {
   sessionState: { idle: 'Idle', processing: 'Working', unread: 'Unread', unassigned: 'Unassigned' }, // NEW: Unread awaits English review; Working reuses the previous label
   // NEW: the Pet frame's English controls and its unavailable states.
   pet: {
-    open: 'Open conversation', close: 'Close', conversation: 'Dudu', message: 'Message', send: 'Send',
-    hide: 'Hide Dudu',
+    open: 'Open conversation', close: 'Close', conversation: 'HiHi', message: 'Message', send: 'Send',
+    hide: 'Hide HiHi',
     earlier: 'Earlier', voice: 'Voice input', release: 'Release to send · Esc to cancel',
     stop: 'Stop', failed: 'Could not load the conversation', voiceFailed: 'Voice input failed',
-    // The line while Dudu works: DSH's own (chat.deepDiving, chat.deepDivingFor and its duration units). The owner showed the Chinese and asked for it (2026-11-04); the English is DSH's.
+    // The line while HiHi works: DSH's own (chat.deepDiving, chat.deepDivingFor and its duration units). The owner showed the Chinese and asked for it (2026-11-04); the English is DSH's.
     running: 'Deep diving', runningFor: (duration) => `Deep diving for ${duration} ···`, duration: { hour: 'h ', minute: 'm ', second: 's' },
     // NEW: the "+" menu of the conversation window, the model box, and what Compact answers (docs/issues-ui-wording.md, 2026-11-01 evening).
     file: 'File', compact: 'Compact', compactHint: 'Compact the conversation above',
@@ -414,7 +414,7 @@ const en = {
     lanCode: 'Generate a QR code for the LAN address', generate: 'Generate QR code', address: (n) => `Connection address ${n}`,
     removeAddress: (n) => `Delete connection address ${n}`, remove: 'Delete', addAddress: 'Add address', save: 'Save', saved: 'Saved',
     devices: 'Paired devices', paired: (date) => `Paired on ${date}`, revoke: 'Revoke', noDevices: 'No paired devices',
-    scan: 'Open Dudu to scan', close: 'Close', copy: 'Copy', copied: 'Copied', copyPairing: 'Copy pairing link',
+    scan: 'Open HiHi to scan', close: 'Close', copy: 'Copy', copied: 'Copied', copyPairing: 'Copy pairing link',
     copyFailed: 'Could not copy. Scan the QR code to connect.', expiry: 'QR code expires in 10 minutes', pair: 'Pair phone',
     revokeQuestion: (name) => `Revoke the connection to ${name}?`, cancel: 'Cancel', revokePairing: 'Revoke pairing',
     providers: 'Providers', state: 'Status', enable: 'Enable', executable: 'Executable path', autoFind: 'Leave blank to find automatically',
@@ -427,10 +427,10 @@ const en = {
     groupOn: 'Enabled', groupOff: 'Not enabled',
     // NEW (2026-11-27): the connection guide of Phone control and the two lines over the QR code (the owner approved the design, `.local/designs/phone-guide-2026-11-26/`, style 2; the Chinese is the design's, the
     // English awaits review: docs/issues-ui-wording.md). `scan` above was there and unused until now.
-    guide: 'Connection guide', guideInstall: 'Install the Dudu phone app',
-    guideInstallBefore: 'On iOS, search the App Store for “', guideAppName: 'Dudu - Multi-Agent Assistant',
+    guide: 'Connection guide', guideInstall: 'Install the HiHi phone app',
+    guideInstallBefore: 'On iOS, search the App Store for “', guideAppName: 'HiHi - Multi-Agent Assistant',
     guideInstallAfter: '”, or install the latest version through TestFlight. On Android, install the apk from GitHub Release.',
-    guideOpen: 'Open Dudu and tap “Scan pairing code”', guideScan: 'Tap “Generate QR code” at the top right and scan it with Dudu',
+    guideOpen: 'Open HiHi and tap “Scan pairing code”', guideScan: 'Tap “Generate QR code” at the top right and scan it with HiHi',
     guideNetwork: 'When the phone and the computer are on the same network, pair over the LAN address; otherwise add a public address under “Connection addresses” first.',
     scanHint: 'Tap “Scan pairing code” and point it at the QR code below',
   },
@@ -467,7 +467,7 @@ const zh = {
   attachments: { download: '下载', copyImage: '复制图片', copyLink: '复制链接' }, // NEW: 事项附件按钮文案待主人审核
   isAnyOf: '是其中之一', is: '是', removeFilter: '移除筛选', clear: '清除', addFilterChip: '筛选', changeStatus: '更改状态…',
   changeStatusOf: (status, title) => `${status}。更改状态：${title}`, noProject: '无项目',
-  source: { owner: '你', dudu: '嘟嘟', connector: '收集器', session: '会话' },
+  source: { owner: '你', dudu: '嗨嗨', connector: '收集器', session: '会话' },
   // 截止日期菜单的中英文已由主人确认（2026-11-02）。
   due: { placeholder: '试试：24h、7天、2月9日', remove: '移除截止日期', custom: '自定义…', weekEnd: '本周结束', oneWeek: '一周后' },
   display: {
@@ -483,7 +483,7 @@ const zh = {
   detail: {
     menuDetails: '详情', // Owner wording, 2026-11-10.
     menuRestart: '重启会话', // Owner wording, 2026-11-23.
-    duduMention: 'Dudu',
+    duduMention: 'HiHi',
     mention: '提及',
     messageErrors: {
       invalid_message: '先写点内容。', multiple_targets: '一次只 @ 一个。',
@@ -542,12 +542,12 @@ const zh = {
     markDone: '已处理', remove: '删除', // 主人的原话（2026-11-07）：“收集器增加删除和已处理按钮”
     complete: '补全上下文', // NEW（2026-11-11）：主人的原话“让收集信息对应的会话去继续补全这一条信息的上下文”
     toast: { restored: '已恢复', done: '已处理', deleted: '已删除', sharedSession: (ref) => `已转发到 ${ref}` }, // sharedSession：手机的“已转发到 {0}”；done 用主人的“已处理”，deleted：新写的
-    // 详情里说这条信息去了哪个事项的一行：“嘟嘟 建了 [DUD-12]”（嘟嘟不再建事项之前建的），和主人自己做的（“已转发到 [DUD-12]”，后面跟事项的状态图标和编号）
+    // 详情里说这条信息去了哪个事项的一行：“嗨嗨 建了 [DUD-12]”（嗨嗨不再建事项之前建的），和主人自己做的（“已转发到 [DUD-12]”，后面跟事项的状态图标和编号）
     verdict: { made: '建了', shared: '已转发到', created: '已新建' },
   },
   addTo: (name) => `在${name}中新建事项`, lane: { options: '列选项', collapse: '折叠列', expand: '展开列' },
   dashboard: {
-    menu: '嘟嘟菜单', // NEW
+    menu: '嗨嗨菜单', // NEW
     editLayout: '编辑版面', editHint: '拖动移动，拉边调整大小', addWidget: '添加小组件', restoreDefault: '恢复默认', done: '完成', settings: '设置', board: '仪表盘',
     remove: '移除小组件', addTitle: '添加小组件', addDescription: '选择要放到仪表盘上的小组件。', added: '已添加', add: '添加', source: (name) => `来自 ${name}`,
     searchWidgets: '搜索小组件', fullWidth: '全宽', fullHeight: '全高', // NEW translations of the owner's gallery design; await review; 全高 is NEW (2026-11-01)
@@ -614,7 +614,7 @@ const zh = {
       indexing: (done, total) => `正在建立搜索索引（${done}/${total}）`,
       listPartial: '部分会话没能读取，列表可能不全',
       history: '会话记录', importLabel: '导入', takeOverLabel: '接管', noMessages: '暂无消息', // NEW; action labels supplied by the owner
-      clear: '清空搜索', more: '更多会话', openFailed: '会话没能打开。', takeoverLabel: '交给嘟嘟管理',
+      clear: '清空搜索', more: '更多会话', openFailed: '会话没能打开。', takeoverLabel: '交给嗨嗨管理',
       takeoverFailed: '会话没能接管。', openIssue: '打开事项', // NEW
       takeoverSuccess: '接管成功', // Owner wording (2026-11-05).
       agents: { claude: 'Claude', codex: 'ChatGPT', pi: 'Pi', dsh: 'DeepSeek Harness' },
@@ -656,9 +656,9 @@ const zh = {
       sheet: {
         add: '添加', view: '查看', relogin: '重新登录', expired: '登录已过期', retry: '重试', recheck: '重新检查', copy: '复制',
         signIn: (name) => `登录 ${name}`, signInText: (name) => `在浏览器中打开 ${name} 登录页，授权后自动返回`,
-        usable: '嘟嘟和智能体可用', usableText: (name) => `连接后，嘟嘟、收集器和会话中的智能体均可使用 ${name} 的工具`,
+        usable: '嗨嗨和智能体可用', usableText: (name) => `连接后，嗨嗨、收集器和会话中的智能体均可使用 ${name} 的工具`,
         anytime: '可随时断开', anytimeText: (name) => `在连接器中打开 ${name} 即可断开`,
-        local: '在这台电脑上运行', localText: (name) => `嘟嘟将在电脑上启动 ${name} 并读取其工具`,
+        local: '在这台电脑上运行', localText: (name) => `嗨嗨将在电脑上启动 ${name} 并读取其工具`,
         waiting: (name) => `请在浏览器中完成 ${name} 登录`, code: (service) => `请在 ${service} 输入此验证码`,
         notFound: (command) => `未找到 ${command}`, notSignedIn: (command) => `${command} 未登录`,
         runInstall: '请在终端中运行以下命令安装', runLogin: '请在终端中运行以下命令登录',
@@ -690,7 +690,7 @@ const zh = {
         '0 9 * * *': '每天 09:00', '0 9 * * 1-5': '周一至周五 09:00', '0 9-18 * * 1-5': '周一至周五 9 至 18 点每小时',
       },
       last: { done: (when, added) => (added > 0 ? `上次 ${when} · 新增 ${added} 条` : `上次 ${when} · 没有新的`), failed: (when) => `上次 ${when} · 读取失败` },
-      addedByDudu: '嘟嘟添加', removeOf: (name) => `删除：${name}` },
+      addedByDudu: '嗨嗨添加', removeOf: (name) => `删除：${name}` },
     rules: {
       open: '打开', empty: '空', missing: '未找到',
       files: {
@@ -714,10 +714,10 @@ const zh = {
   },
   sessionState: { idle: '空闲', processing: '工作', unread: '未读', unassigned: '未分配' },
   pet: {
-    open: '展开对话', close: '关闭', conversation: '嘟嘟', message: '发消息', send: '发送', earlier: '更早的对话', voice: '语音输入', release: '松开发送 · Esc 取消',
-    hide: '隐藏 Dudu',
+    open: '展开对话', close: '关闭', conversation: '嗨嗨', message: '发消息', send: '发送', earlier: '更早的对话', voice: '语音输入', release: '松开发送 · Esc 取消',
+    hide: '隐藏 HiHi',
     stop: '停止', failed: '对话没能加载', voiceFailed: '语音输入失败',
-    // 嘟嘟工作时的那一行：和 DSH 自己的一样（chat.deepDiving、chat.deepDivingFor 和时长单位），主人 2026-11-04 给了截图并要求加上
+    // 嗨嗨工作时的那一行：和 DSH 自己的一样（chat.deepDiving、chat.deepDivingFor 和时长单位），主人 2026-11-04 给了截图并要求加上
     running: '深度求索中', runningFor: (duration) => `深度求索中，用时 ${duration} ···`, duration: { hour: '小时', minute: '分', second: '秒' },
     file: '文件', compact: '压缩', compactHint: '压缩以上对话内容',
     model: '模型', effort: '推理等级', compacted: '已压缩', nothingToCompact: '还没有可压缩的内容', compactFailed: '压缩没能完成',
@@ -734,17 +734,17 @@ const zh = {
     computerName: '电脑名称', addresses: '连接地址', lan: '内网地址', lanCode: '为内网地址生成二维码', generate: '生成二维码', address: (n) => `连接地址 ${n}`,
     publicAddress: '公网地址', lanLabel: '内网', publicLabel: '公网', editPublicAddress: '编辑公网地址', edit: '编辑', removeRoute: '移除地址', // 2026-11-04 已审核连接设计
     removeAddress: (n) => `删除连接地址 ${n}`, remove: '删除', addAddress: '添加地址', save: '保存', saved: '已保存', devices: '已配对设备',
-    paired: (date) => `配对于 ${date}`, revoke: '撤销', noDevices: '暂无配对设备', scan: '打开嘟嘟扫码', close: '关闭', copy: '复制', copied: '已复制', copyPairing: '复制配对链接',
+    paired: (date) => `配对于 ${date}`, revoke: '撤销', noDevices: '暂无配对设备', scan: '打开嗨嗨扫码', close: '关闭', copy: '复制', copied: '已复制', copyPairing: '复制配对链接',
     copyFailed: '复制失败，请扫码连接', expiry: '二维码 10 分钟内有效', pair: '配对手机', revokeQuestion: (name) => `撤销 ${name} 的连接？`, cancel: '取消', revokePairing: '撤销配对',
     providers: '供应商', state: '状态', enable: '启用', executable: '可执行文件路径', autoFind: '留空则自动查找', detect: '重新检测',
     providerStates: { ready: '可用', missing: '未找到', unsupported: '版本不受支持', broken: '无法运行' }, providerChip: (name) => `供应商：${name}`,
     env: '环境变量', // NEW (2026-11-23), see the English
     groupOn: '已启用', groupOff: '未启用',
     // NEW (2026-11-27), see the English
-    guide: '连接指南', guideInstall: '安装嘟嘟手机 App',
-    guideInstallBefore: 'iOS 在 App Store 搜索「', guideAppName: 'Dudu-多智能体协作助手',
+    guide: '连接指南', guideInstall: '安装嗨嗨手机 App',
+    guideInstallBefore: 'iOS 在 App Store 搜索「', guideAppName: 'HiHi-多智能体协作助手',
     guideInstallAfter: '」，也可以通过 TestFlight 安装最新版；安卓从 GitHub Release 安装 apk。',
-    guideOpen: '打开嘟嘟，点「扫描配对码」', guideScan: '点右上角的「生成二维码」，用嘟嘟扫描',
+    guideOpen: '打开嗨嗨，点「扫描配对码」', guideScan: '点右上角的「生成二维码」，用嗨嗨扫描',
     guideNetwork: '手机和电脑在同一个网络时，用内网地址配对；不在同一个网络，请先在「连接地址」里添加公网地址。',
     scanHint: '点「扫描配对码」，对准下面的二维码',
   },
@@ -756,12 +756,12 @@ const diagnostics = [
   ['Use a full path.', 'Use a full path.', '填写完整路径。'],
   ['That is a temporary folder the system may clear. Choose another.', 'That is a temporary folder the system may clear. Choose another.', '这是系统可能清理的临时文件夹，请换一个。'],
   ['That path is a file, not a folder.', 'That path is a file, not a folder.', '这个路径指向文件，请选择文件夹。'],
-  ['That folder already has other files. Choose an empty one, or one 嘟嘟 made.', 'That folder already has other files. Choose an empty one, or one Dudu made.', '文件夹里已有其他文件，请选择空文件夹或嘟嘟的文件夹。'],
-  ["嘟嘟 can't write to that folder.", "Dudu can't write to that folder.", '嘟嘟不能写入这个文件夹。'],
-  ["嘟嘟 can't read that folder.", "Dudu can't read that folder.", '嘟嘟不能读取这个文件夹。'],
+  ['That folder already has other files. Choose an empty one, or one 嗨嗨 made.', 'That folder already has other files. Choose an empty one, or one HiHi made.', '文件夹里已有其他文件，请选择空文件夹或嗨嗨的文件夹。'],
+  ["嗨嗨 can't write to that folder.", "HiHi can't write to that folder.", '嗨嗨不能写入这个文件夹。'],
+  ["嗨嗨 can't read that folder.", "HiHi can't read that folder.", '嗨嗨不能读取这个文件夹。'],
   ['That path is a link that leads nowhere.', 'That path is a link that leads nowhere.', '这个路径是已失效的链接。'],
   ['The current folder is a link. Move its files yourself.', 'The current folder is a link. Move its files yourself.', '当前文件夹是链接，请手动移动文件。'],
-  ['The current folder is not a 嘟嘟 folder, so nothing was moved.', 'The current folder is not a Dudu folder, so nothing was moved.', '当前文件夹不是嘟嘟的文件夹，文件没有移动。'],
+  ['The current folder is not a 嗨嗨 folder, so nothing was moved.', 'The current folder is not a HiHi folder, so nothing was moved.', '当前文件夹不是嗨嗨的文件夹，文件没有移动。'],
   ['The new folder must be empty.', 'The new folder must be empty.', '新文件夹必须是空的。'],
   ["The new folder can't be inside the current one, or the other way round.", "The new folder can't be inside the current one, or the other way round.", '新旧文件夹不能互相包含。'],
   ['That is already the folder in use.', 'That is already the folder in use.', '已经在使用这个文件夹。'],
@@ -778,7 +778,7 @@ const diagnostics = [
   ['Its needs must be a list.', 'Its needs must be a list.', '数据来源须为列表。'],
   ['Its description must be text.', 'Its description must be text.', '说明须为文字。'],
   ['Use a plugin name followed by a dot and a widget name.', 'Use a plugin name followed by a dot and a widget name.', '编号须为插件名、小数点和小组件名。'],
-  ['This widget needs a different version of 嘟嘟.', 'This widget needs a different version of Dudu.', '这个小组件需要其他版本的嘟嘟。'],
+  ['This widget needs a different version of 嗨嗨.', 'This widget needs a different version of HiHi.', '这个小组件需要其他版本的嗨嗨。'],
   ['This widget declares an unknown data source.', 'This widget declares an unknown data source.', '小组件声明了未知的数据来源。'],
   ['The development flag must be true or false.', 'The development flag must be true or false.', '开发标记须为 true 或 false。'],
   ['The widget id does not match its slot registration.', 'The widget id does not match its slot registration.', '小组件编号与插槽注册不一致。'],
@@ -858,7 +858,7 @@ zh.connectorDiagnostics = {
     transport: 'transport 须为 stdio 或 http。',
     args: 'args 须为文字列表，最多 50 项。',
     argSecret: '含有明文凭据，请通过 env 的 { "secret": "<reference>" } 传入。',
-    envBlocked: (name) => `${name} 会改变程序加载代码或连接的方式，嘟嘟不能设置它。`,
+    envBlocked: (name) => `${name} 会改变程序加载代码或连接的方式，嗨嗨不能设置它。`,
     cwd: 'cwd 须为绝对路径。',
     url: 'url 须为 http 或 https 地址。',
     urlHttps: '请使用 https 地址；http 只用于本机。',
@@ -877,7 +877,7 @@ zh.connectorDiagnostics = {
     id: 'id 须为 1 到 24 个小写字母、数字或连字符。',
     needId: '请填写连接器 id，使用小写字母、数字和连字符。',
     input: '输入须为对象。',
-    ownerOnly: (key) => `${key} 由你设置，嘟嘟不能修改。`,
+    ownerOnly: (key) => `${key} 由你设置，嗨嗨不能修改。`,
   },
   template: {
     empty: '模板为空。',
@@ -895,7 +895,7 @@ zh.connectorDiagnostics = {
     noConnector: (id) => `没有编号为“${id}”的连接器。`,
     broken: (id, line, reason) => `第 ${line} 行的条目“${id}”无法使用：${reason}`,
     exists: (id) => `编号为“${id}”的连接器已存在。`,
-    notDudu: (id) => `“${id}”由你添加，嘟嘟不能修改或删除。`,
+    notDudu: (id) => `“${id}”由你添加，嗨嗨不能修改或删除。`,
     isOn: (id) => `“${id}”已开启，请先关闭再修改配置。`,
     changedSince: (id) => `“${id}”已变动，请重新查看后再开启。`,
     badTicks: 'tools 须为工具名称列表；null 表示使用默认值。',

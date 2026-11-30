@@ -13,7 +13,7 @@ const fail = (code: string) => { throw Object.assign(new Error(code), { code });
 const entry = (n: number, title: string, extra: any = {}) => ({
   id: `issue:${n}`, title, sessionId: `s${n}`, issue: { id: n, ref: `DUDU-${n}`, title, project: { name: 'dudu', path: '/p' } }, preview: '', receivedAt: 1000 - n, sessionState: 'idle', unread: false, pinned: false, ...extra,
 });
-const LIST = [entry(1, 'CI runner 容量'), entry(2, '预发布环境故障'), entry(3, 'UI 设计'), { ...entry(0, '嘟嘟'), id: 'assistant', issue: undefined, sessionId: 'dudu-assistant' }];
+const LIST = [entry(1, 'CI runner 容量'), entry(2, '预发布环境故障'), entry(3, 'UI 设计'), { ...entry(0, '嗨嗨'), id: 'assistant', issue: undefined, sessionId: 'dudu-assistant' }];
 
 function search(over: any = {}) {
   const asked: any = { conversations: [], inbox: [] };
@@ -40,8 +40,8 @@ test('a conversation is found by its title, its issue number or its project, and
   assert.equal(answer.sessions.total, 2);
   assert.equal(answer.sessions.indexing, true);
   assert.deepEqual(titles((await find.query({ q: 'dudu-3' })).sessions), ['UI 设计']);
-  assert.equal((await find.query({ q: 'DUDU' })).sessions.total, 3, 'the project name matches too; 嘟嘟 has neither');
-  assert.deepEqual(titles((await find.query({ q: '嘟嘟' })).sessions), ['嘟嘟']);
+  assert.equal((await find.query({ q: 'DUDU' })).sessions.total, 3, 'the project name matches too; 嗨嗨 has neither');
+  assert.deepEqual(titles((await find.query({ q: '嗨嗨' })).sessions), ['嗨嗨']);
 });
 
 test('a place alone with nothing typed answers its newest rows; nothing typed and no place is a question back', async () => {

@@ -1,16 +1,16 @@
-// A connector is how 嘟嘟 gets into one service (docs/assistant.md 3.1): either a Prompt that says how (which command, which skill, where the
-// sign-in is), or an MCP server 嘟嘟 reaches itself (an address, or a command it starts). It collects nothing by itself and has no schedule: what to
+// A connector is how 嗨嗨 gets into one service (docs/assistant.md 3.1): either a Prompt that says how (which command, which skill, where the
+// sign-in is), or an MCP server 嗨嗨 reaches itself (an address, or a command it starts). It collects nothing by itself and has no schedule: what to
 // collect, and how often, belong to the collectors that read through it (collectors/index.mjs). DSH owns the skills and the credential store; the
 // tokens, the keys and the values of environment variables are in that store, never in this file.
 //
 //   const connectors = createConnectors({ file, inUse? })     inUse(id) -> [names of the collectors that read through it]
 //   connectors.owner.list() / add(input) / update(id, patch) / remove(id)     the owner's, from the settings page
-//   connectors.dudu.list() / register(input) / update / remove                the same, as 嘟嘟's tools call them
+//   connectors.dudu.list() / register(input) / update / remove                the same, as 嗨嗨's tools call them
 //   connectors.close()
 //
 // A connector is { id, name, kind: 'prompt' | 'mcp', prompt, spec, via, legacy, source: 'owner' | 'dudu' }. A Prompt connector has its text and no spec;
 // an MCP connector has its `spec`, { url } or { command, args, env: [names] }, and no text. `via` is the id of the catalog item it was made from (its icon
-// and its line come from there), or ''. An entry from before 嘟嘟 held its own connections (`kind: mcp | server: <a server of DSH>`) has no spec: it is
+// and its line come from there), or ''. An entry from before 嗨嗨 held its own connections (`kind: mcp | server: <a server of DSH>`) has no spec: it is
 // `legacy`, is listed so that it can be removed, and cannot be made or changed any more. A connector that is still in use by a collector is not removed.
 // Every answer is { outcome: 'success' | 'no_op' | 'needs_clarification' | 'error', ... }.
 import { randomBytes } from 'node:crypto';

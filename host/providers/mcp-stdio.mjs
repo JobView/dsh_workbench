@@ -64,7 +64,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.once('SIGTERM', () => { void handle.close(); });
     process.once('SIGINT', () => { void handle.close(); });
   } catch {
-    console.error('Dudu session tools could not connect.');
+    console.error('HiHi session tools could not connect.');
     process.exitCode = 1;
   }
 }

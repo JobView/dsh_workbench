@@ -32,9 +32,9 @@ const snapshot = (dir: string) => Object.fromEntries(filesUnder(dir).map((file) 
 
 test('a new project folder gets the eight template files, never overwrites what is there, and a memory works in it', async (t) => {
   const base = world(t);
-  assert.equal(defaultFolder('/Users/x/.dsh'), join('/Users/x/.dsh', 'dudu', 'home'));
-  assert.equal(defaultFolder(undefined, { env: { DSH_HOME: '/data/dsh' } }), join('/data/dsh', 'dudu', 'home'));
-  assert.equal(defaultFolder('', { env: {} }), join(homedir(), '.dsh', 'dudu', 'home'));
+  assert.equal(defaultFolder('/Users/x/.dsh'), join('/Users/x/.dsh', 'leng-hihi', 'home'));
+  assert.equal(defaultFolder(undefined, { env: { DSH_HOME: '/data/dsh' } }), join('/data/dsh', 'leng-hihi', 'home'));
+  assert.equal(defaultFolder('', { env: {} }), join(homedir(), '.dsh', 'leng-hihi', 'home'));
 
   const folder = join(base, 'home');
   assert.deepEqual(ensureFolder(folder, { env: ALLOW }), { ok: true, path: folder, created: TEMPLATE_NAMES, kept: [] });
@@ -71,7 +71,7 @@ test('a new project folder gets the eight template files, never overwrites what 
   assert.match(TEMPLATES['CONNECTORS.md'], /Prompt[\s\S]*MCP/);
   assert.match(TEMPLATES['COLLECTORS.md'], /连接器[\s\S]*收集什么/);
 
-  // The folder now counts as a 嘟嘟 folder; setting it up again changes nothing that is there, and only brings back what is missing.
+  // The folder now counts as a 嗨嗨 folder; setting it up again changes nothing that is there, and only brings back what is missing.
   assert.deepEqual(checkFolder(folder, { env: ALLOW }), { ok: true, path: folder, real: checkFolder(folder, { env: ALLOW }).real, exists: true, empty: false, marked: true });
   writeFileSync(join(folder, 'SOUL.md'), '我自己写的口吻\n');
   rmSync(join(folder, 'TRIAGE.md'));
@@ -85,7 +85,7 @@ test('a new project folder gets the eight template files, never overwrites what 
   t.after(() => memory.close());
   const said = memory.capture({ role: 'owner', text: '记一下：数据库用 Postgres。' });
   assert.equal(memory.remember({ text: '数据库用 Postgres', src: said.ref }).outcome, 'success');
-  assert.match(memory.context().text, /--- AGENTS\.md ---\n# 嘟嘟的规则/);
+  assert.match(memory.context().text, /--- AGENTS\.md ---\n# 嗨嗨的规则/);
   assert.match(memory.context().text, /--- SOUL\.md ---\n我自己写的口吻/);
   assert.match(readFileSync(join(folder, 'MEMORY.md'), 'utf8'), /^# 记住的事\n\n<!-- 格式同 USER.md[^\n]*-->\n\n<!-- m1 \| /);
   assert.equal(memory.forget({ source: said.ref, preview: false }).outcome, 'success');
@@ -169,7 +169,7 @@ test('a folder is refused when it is temporary, leads into a temporary place, is
   writeFileSync(join(project, 'AGENTS.md'), `# Rules of another project\n${MARKER}\n`); // the marker on the second line is not the marker
   refused(project, 'not_dudu', options);
   rmSync(join(project, 'package.json'));
-  writeFileSync(join(project, 'AGENTS.md'), `\uFEFF${MARKER}\r\n# 嘟嘟的规则\r\n`); // a BOM and Windows line ends do not matter
+  writeFileSync(join(project, 'AGENTS.md'), `\uFEFF${MARKER}\r\n# 嗨嗨的规则\r\n`); // a BOM and Windows line ends do not matter
   assert.deepEqual([checkFolder(project, options).ok, (checkFolder(project, options) as any).marked], [true, true]);
   const quiet = join(elsewhere, 'quiet');
   mkdirSync(join(quiet, '.git'), { recursive: true });
@@ -178,7 +178,7 @@ test('a folder is refused when it is temporary, leads into a temporary place, is
   assert.deepEqual([clean.ok, clean.empty, clean.marked], [true, true, false]); // what a file manager and git leave behind is not content
 });
 
-test('migrate moves a 嘟嘟 folder with its marker, by a rename or a verified copy, and refuses what could lose files', (t) => {
+test('migrate moves a 嗨嗨 folder with its marker, by a rename or a verified copy, and refuses what could lose files', (t) => {
   const base = world(t);
   const env = ALLOW;
   const from = join(base, 'old');

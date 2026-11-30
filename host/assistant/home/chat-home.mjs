@@ -12,7 +12,7 @@ const oneLine = (text) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0
 
 /**
  * Shared phone/Desktop conversation home. Workflow and DSH's independent sidebar pins stay separate.
- * `mine(sessionId)` is what the owner said last in a session and `assistantLine()` their last `@` line to 嘟嘟's group (both `{ text, at }` or null): a list asked with `ownMessages` shows
+ * `mine(sessionId)` is what the owner said last in a session and `assistantLine()` their last `@` line to 嗨嗨's group (both `{ text, at }` or null): a list asked with `ownMessages` shows
  * whichever is newer than the agent's last finished answer, as a messaging app does (owner, 2026-11-22: "其他 APP 都会显示我发的消息", without a "你：" in front).
  */
 export function createChatHome({ file, issues, assistant, activity, warm, markUnread, acknowledge, changed, mine = () => null, assistantLine = () => null, now = Date.now }) {
@@ -64,14 +64,14 @@ export function createChatHome({ file, issues, assistant, activity, warm, markUn
     isPinned: (target) => Boolean(readPin.get(target)),
     async list(tab, row, filter, { includeStatuses = false, includePinnedConversations = false, ownMessages = false } = {}) {
       const { items: all, statuses } = await listIssueSnapshot(issues);
-      const assistantId = assistant()?.sessionId ?? null; // Never create/start Dudu while listing.
+      const assistantId = assistant()?.sessionId ?? null; // Never create/start HiHi while listing.
       await warm([...new Set([...all.map(sessionOf), assistantId].filter(Boolean))]);
       if (closed) throw new Error('Chat home is closed');
       const pinned = pins();
       const included = filter && Object.keys(filter).length
         ? new Set((await listAllIssues(issues, { filter })).map((issue) => issue.id)) : null;
       const entries = all.map((issue) => conversation(`issue:${issue.id}`, sessionOf(issue), issue.title, row(issue), pinned, ownMessages));
-      const dudu = conversation('assistant', assistantId, '嘟嘟', null, pinned, ownMessages);
+      const dudu = conversation('assistant', assistantId, '嗨嗨', null, pinned, ownMessages);
       // Count conversations, once per session, across every scope, including offscreen rows.
       const unread = new Set([...entries, dudu].filter((entry) => entry.unread && entry.sessionId).map((entry) => entry.sessionId)).size;
       const filtersAssistant = Object.keys(filter ?? {}).some((key) => key !== 'completedFrom');
@@ -101,7 +101,7 @@ export function createChatHome({ file, issues, assistant, activity, warm, markUn
       changed?.();
       return { outcome: 'success' };
     },
-    /** `source` is which screen asked, for the read log (read-log.mjs); a row's own action on the board, or a tool of Dudu's. */
+    /** `source` is which screen asked, for the read log (read-log.mjs); a row's own action on the board, or a tool of HiHi's. */
     async read(params, fail, source) {
       if (typeof params.unread !== 'boolean' || typeof params.sessionId !== 'string') return fail('BAD_REQUEST');
       const resolved = await target(params, fail);

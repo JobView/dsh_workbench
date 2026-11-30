@@ -142,7 +142,7 @@ export function runCommand(command, args, { env, timeoutMs = 30_000, signal, cwd
 
 /**
  * `claude -p /usage`. Claude Code keeps every `-p` run as a conversation of its own, so each reading left a session named "/usage" in the owner's Claude folder (40 of them in six days, listed in DSH's and
- * Dudu's session windows and in `claude --resume`; owner, 2026-11-17: "感觉我 claude 会话被污染了"). `--no-session-persistence` keeps nothing; a Claude Code old enough not to know the flag is asked again without it.
+ * HiHi's session windows and in `claude --resume`; owner, 2026-11-17: "感觉我 claude 会话被污染了"). `--no-session-persistence` keeps nothing; a Claude Code old enough not to know the flag is asked again without it.
  */
 async function readUsage(run, command, options) {
   const result = await run(command, ['-p', '/usage', '--no-session-persistence'], options);

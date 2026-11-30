@@ -11,7 +11,7 @@ import { QuotaBlock } from './QuotaBlocks.jsx';
 // The quota behind an icon in the dashboard's header (owner, 2026-11-11: "在 dashboard 右上角增加一个额度图标，点击之后展示额度"; form B, "一家一块，一行一个窗口"; drawings
 // `.local/designs/quota-icon-2026-11-11/`). Opening it is the only thing that asks for a reading: the plugin keeps the last ones (`quota.db`), answers at once, and reads a source in the background
 // only when fifteen minutes have passed since it was last asked. While a reading is under way the panel looks again every few seconds (it only looks: that asks for nothing); nothing runs while it is closed.
-// The blocks are `QuotaBlocks.jsx`'s, which the card of 嘟嘟's chat draws too.
+// The blocks are `QuotaBlocks.jsx`'s, which the card of 嗨嗨's chat draws too.
 
 const LOOK_EVERY = 3000;
 const LOOKS = 10;

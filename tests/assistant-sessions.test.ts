@@ -329,7 +329,7 @@ test('an issue\'s agent keeps a question, a failure and a stop however old (pinn
   assert.ok(asked_about.length > 0 && asked_about.every((key) => key.startsWith('dsh:held-')), `only a session that has a DSH session is asked about, with its DSH key: ${asked_about.join(', ')}`);
 });
 
-test('DSH: its own rules; a Claude or Codex session that DSH drives is one session with its DSH side; 嘟嘟\'s own is never reported', async (t) => {
+test('DSH: its own rules; a Claude or Codex session that DSH drives is one session with its DSH side; 嗨嗨\'s own is never reported', async (t) => {
   const home = await claudeHome(t);
   const links = await createLinkStore(join(home.base, 'dudu'));
   home.beforeRemove(() => links.flush());
@@ -337,7 +337,7 @@ test('DSH: its own rules; a Claude or Codex session that DSH drives is one sessi
   await home.transcript(30, [prompt(T0 - HOUR), said(T0 - HOUR + 1000, 'Done.'), turnEnd(T0 - HOUR + 2000)]);
   links.record({ route: 'claude', nativeSessionId: id(30), sessionId: 'dsh-30' });
   await home.transcript(31, [prompt(T0 - HOUR), said(T0 - HOUR + 1000, 'Done.'), turnEnd(T0 - HOUR + 2000)]);
-  links.record({ route: 'claude', nativeSessionId: id(31), sessionId: 'dsh-own' });   // 嘟嘟's own conversation, run by Claude
+  links.record({ route: 'claude', nativeSessionId: id(31), sessionId: 'dsh-own' });   // 嗨嗨's own conversation, run by Claude
   const codexTurns: Record<string, any[]> = { 'c-1': [turn('completed', asked('Done.'))] };
   const codex = fakeCodex([thread('c-1')], codexTurns);
   const dsh = fakeDsh();
@@ -364,7 +364,7 @@ test('DSH: its own rules; a Claude or Codex session that DSH drives is one sessi
   assert.deepEqual(sources, { claude: 'ok', codex: 'ok', dsh: 'ok' });
   const found = Object.fromEntries(snapshots.map((s: any) => [s.key, s]));
   assert.deepEqual(Object.keys(found).sort(), [`claude:${id(30)}`, 'codex:c-1', 'dsh:d-ask', 'dsh:d-blank', 'dsh:d-broke', 'dsh:d-done', 'dsh:d-listed-only', 'dsh:d-old-broke', 'dsh:d-run', 'dsh:d-stopped'].sort(),
-    'the DSH sessions that are harness sessions are not listed twice, and 嘟嘟\'s own is not listed at all');
+    'the DSH sessions that are harness sessions are not listed twice, and 嗨嗨\'s own is not listed at all');
   const row = (key: string) => [found[key].state, found[key].stateSince, found[key].pending];
   assert.deepEqual(row('dsh:d-ask'), ['waiting_owner', T0 - 5 * MINUTE, { kind: 'approval', text: 'Run `npm publish`?' }]);
   assert.deepEqual(row('dsh:d-run'), ['running', T0 - 4 * MINUTE, null]);
@@ -380,7 +380,7 @@ test('DSH: its own rules; a Claude or Codex session that DSH drives is one sessi
   assert.equal(sessions.stateOf('dsh:dsh-30'), 'running', 'the DSH key of a harness session names that session');
   // The Codex one is linked by DSH's own word (no link in the store), and DSH says it is done.
   assert.deepEqual([found['codex:c-1'].state, found['codex:c-1'].dshSessionId], ['finished', 'dsh-c1']);
-  assert.ok(!dsh.asked.includes('dsh-own') && !dsh.asked.includes('d-nothing'), '嘟嘟\'s own session is never asked about');
+  assert.ok(!dsh.asked.includes('dsh-own') && !dsh.asked.includes('d-nothing'), '嗨嗨\'s own session is never asked about');
   assert.equal(sessions.stateOf('dsh:dsh-own'), null);
   assert.equal((await sessions.read('dsh:dsh-own')).outcome, 'needs_clarification');
 

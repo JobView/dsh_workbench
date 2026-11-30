@@ -113,7 +113,7 @@ test('what an address needs is asked without signing in: nothing, a sign-in that
   t.after(http.close);
   assert.deepEqual(await probeServer(`${base}/open/mcp`), { auth: 'none' });
   assert.deepEqual(await probeServer(`${base}/oauth/mcp`), { auth: 'oauth' });
-  assert.deepEqual(await probeServer(`${base}/own/mcp`), { auth: 'token' }, 'a sign-in that wants a client the owner made is not one 嘟嘟 can do by itself');
+  assert.deepEqual(await probeServer(`${base}/own/mcp`), { auth: 'token' }, 'a sign-in that wants a client the owner made is not one 嗨嗨 can do by itself');
   assert.deepEqual(await probeServer(`${base}/bare/mcp`), { auth: 'token' });
   assert.deepEqual(await probeServer(`${base}/broken/mcp`), { auth: 'token', problem: 'HTTP 500' });
   const gone = await probeServer('http://127.0.0.1:9/mcp', { timeoutMs: 1000 });

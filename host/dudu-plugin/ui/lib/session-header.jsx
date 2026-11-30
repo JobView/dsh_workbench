@@ -9,7 +9,7 @@ export const TASKS_ENTRY = 'dudu:session-tasks';
 export function installIssueHeader(ctx, h) {
   const source = 'conversation.session.header.actions';
   return mirrorNativeSlot(ctx, h, source, ISSUE_HEADER_SLOT, (NativeAction, props, id) => id === TASKS_ENTRY
-    // Dudu's own control opens a list of its own, above this dialog's shade (`session-tasks.css`); it only has to be seen as an open header action, so that Escape closes it before the dialog.
+    // HiHi's own control opens a list of its own, above this dialog's shade (`session-tasks.css`); it only has to be seen as an open header action, so that Escape closes it before the dialog.
     ? h('div', { className: 'shrink-0', 'data-dudu-session-header-action': id }, h(NativeAction, props))
     : h(IssueHeaderAction, {
     ...props, kind: id, NativeAction,

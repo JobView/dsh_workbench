@@ -112,7 +112,7 @@ export function createUniversalProvider({ id, name, runtime, binaryEnv, login, l
     session: universalSession({ name, cancellableOpening: id === 'antigravity' }),
     steering: false,
     backgroundTasks: false,
-    // On as soon as it is found, like every harness (owner, 2026-11-24: 「安装嘟嘟插件启动后检测到的全都自动启用」; it was off until switched on from 2026-11-19).
+    // On as soon as it is found, like every harness (owner, 2026-11-24: 「安装嗨嗨插件启动后检测到的全都自动启用」; it was off until switched on from 2026-11-19).
     // One that is not on this computer is still folded away in Settings > Providers (owner's pick C of 2026-11-19).
     folds: true,
   });

@@ -1,4 +1,4 @@
-// The sessions of 嘟嘟 (index/sessions.db): what the Claude Code, Codex and DSH sessions on this computer are doing, and the way to
+// The sessions of 嗨嗨 (index/sessions.db): what the Claude Code, Codex and DSH sessions on this computer are doing, and the way to
 // open, close, resume and talk to them. docs/assistant.md 3.4. It never imports DSH: what lives in DSH comes in as functions.
 //
 //   const sessions = createSessions({ readers, runners, links, now = Date.now, file, ignore, pinned, intervals, staleMs, runningFreshMs });
@@ -7,7 +7,7 @@
 //             ./readers.mjs (re-exported here): claudeReader({ root, registry }), codexReader({ command, environment }).
 //             dsh is yours, and only this interface:
 //               list()      -> [{ id, title?, cwd?, updatedAt?, native?: { provider: 'claude' | 'codex', id } }]  the DSH sessions worth
-//                              following, without 嘟嘟's own; `native` is optional and says the DSH session runs that harness session
+//                              following, without 嗨嗨's own; `native` is optional and says the DSH session runs that harness session
 //               stateOf(id) -> null | { running?, since?, pending?: { kind: 'question' | 'approval', text, since? }, last?: 'answer' |
 //                              'error' | 'aborted', at?, excerpt?, ending? }   what DSH knows now: whether its loop works, what it
 //                              waits to be answered, how the last turn ended (ending: the last words of the assistant)
@@ -20,7 +20,7 @@
 //   links     { get(provider, id) -> the DSH session id a Claude or Codex session was loaded into or started from } as the link store
 //             of host/providers/native has it. A harness session that DSH drives and the same one in a terminal are one session.
 //   file      the sqlite file of the index, or ':memory:'. It is rebuilt from the sessions when it is corrupt or newer than this code.
-//   ignore    (key) => true for a session that is never reported or read (嘟嘟's own: pass its DSH key, 'dsh:<id>')
+//   ignore    (key) => true for a session that is never reported or read (嗨嗨's own: pass its DSH key, 'dsh:<id>')
 //   pinned    (key) => true for a session whose question, failure or stop never grows old into `idle` (an issue's agent: idle is the owner's word, not a matter of
 //             time, owner 2026-11-07); asked with its DSH key, 'dsh:<id>', and only for a session that has one. Without it every session ages (`staleMs`).
 //   intervals { live: 10_000, files: 60_000, codex: 120_000 } (docs 3.4), a number each; 0 turns one off, `false` turns all off
@@ -192,7 +192,7 @@ export function createSessions({
   let disposed = false;
 
   const dshIdOf = (provider, id, hints = dshTable?.hints) => links.get(provider, id) ?? hints?.get(`${provider}:${id}`) ?? null;
-  /** A session that is not read at all: 嘟嘟's own, whichever side of it the caller knows. */
+  /** A session that is not read at all: 嗨嗨's own, whichever side of it the caller knows. */
   const skipFor = (provider) => (id) => {
     if (ignore(`${provider}:${id}`)) return true;
     const dshId = provider === 'dsh' ? null : dshIdOf(provider, id);

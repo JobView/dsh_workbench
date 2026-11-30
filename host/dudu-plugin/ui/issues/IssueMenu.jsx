@@ -127,7 +127,7 @@ export function IssueMenu({ issue, request, onChange, onAssign, onDelete, onOpen
           </ContextMenuSub>
           {onDuplicate && <ContextMenuItem onSelect={() => onDuplicate(issue)}><CopyPlus aria-hidden="true" />{T.copy.duplicate}</ContextMenuItem>}
           {onOpenIssue && <ContextMenuItem onSelect={() => onOpenIssue(issue)}><SquareArrowOutUpRight aria-hidden="true" />{T.detail.menuDetails}</ContextMenuItem>}
-          {/* 重启会话 (owner, 2026-11-23, pick A): only an agent with a process of its own (not DeepSeek, which is DSH's own loop, nor 嘟嘟); grey while it works. */}
+          {/* 重启会话 (owner, 2026-11-23, pick A): only an agent with a process of its own (not DeepSeek, which is DSH's own loop, nor 嗨嗨); grey while it works. */}
           {onRestart && issue.session && issue.agent && !['deepseek', 'dudu'].includes(issue.agent) && <ContextMenuItem disabled={issue.sessionState === 'processing'} onSelect={() => onRestart(issue)}>
             <RotateCw aria-hidden="true" />{T.detail.menuRestart}
           </ContextMenuItem>}

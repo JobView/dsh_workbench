@@ -16,7 +16,7 @@ import { TEMPLATES } from '../templates.mjs';
 // The text CONNECTORS.md began with before the split (a file the owner has not touched still starts with it, and then gets the new one).
 const LEGACY_HEAD = `# 连接器
 
-连接器是你告诉嘟嘟去哪里、收集什么的 Prompt。每个来源写一个二级标题，下面直接写收集要求。嘟嘟用已有的工具和技能去读，不用另配启动方式或开启开关。
+连接器是你告诉嗨嗨去哪里、收集什么的 Prompt。每个来源写一个二级标题，下面直接写收集要求。嗨嗨用已有的工具和技能去读，不用另配启动方式或开启开关。
 
 格式示例（缩进的部分不会被读取）：
 

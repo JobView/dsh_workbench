@@ -10,7 +10,7 @@ import { useLoaded } from './use-loaded.js';
 
 const G = T.settings.general;
 
-/** The folder 嘟嘟 keeps its Markdown files in: where it is, and a way to change it (the plugin says why a folder is refused). */
+/** The folder 嗨嗨 keeps its Markdown files in: where it is, and a way to change it (the plugin says why a folder is refused). */
 function FolderRows({ request, state, reload, readOnly = false }) {
   const [editing, setEditing] = useState(false);
   const [path, setPath] = useState('');
@@ -103,7 +103,7 @@ function DeepSleepRow({ request }) {
   );
 }
 
-/** Dudu's durable defaults use the live model and permission catalogs, in the same fields as the other settings. */
+/** HiHi's durable defaults use the live model and permission catalogs, in the same fields as the other settings. */
 function ConversationGroup({ request, actions, onChanged }) {
   const value = useLoaded(request, 'assistant/conversation-settings');
   const [problem, setProblem] = useState('');

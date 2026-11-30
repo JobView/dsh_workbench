@@ -141,7 +141,7 @@ export function Pet({ request, actions = {}, renderPermission, version = 0, supp
     if (expanded) next.add(id); else next.delete(id);
     return next;
   }), []);
-  // The lines the owner hid (删除: only what this thread shows; DSH's log and what 嘟嘟 was told stay), by the sequence number of their event; and the grey title after the @ID that 回复 put in the box.
+  // The lines the owner hid (删除: only what this thread shows; DSH's log and what 嗨嗨 was told stay), by the sequence number of their event; and the grey title after the @ID that 回复 put in the box.
   const [hidden, setHidden] = useState(() => new Set());
   const [replyHint, setReplyHint] = useState(null);
   // An issue's answer stands under the line it answers, where its dots were, not at the end of the thread (`placeReplies`).
@@ -644,7 +644,7 @@ export function Pet({ request, actions = {}, renderPermission, version = 0, supp
       // `end` is the silent mark that an answer will not come: it only stops the dots.
       if (line?.kind !== 'at' && line?.kind !== 'reply' && line?.kind !== 'task') return null;
       const answerId = line.to ?? message.commandId;
-      // A task's line (the result of a run of a task of 嘟嘟) is no issue's: it has no issue, so no 回复.
+      // A task's line (the result of a run of a task of 嗨嗨) is no issue's: it has no issue, so no 回复.
       const row = <MessageRow key={message.id} onCopy={lineText(line) ? () => copyText(lineText(line)) : undefined} onReply={line.issue?.id != null ? () => replyTo(line.issue) : undefined} onDelete={() => void hideMessage(message)}>
         {line.kind === 'at' ? <AtMessage line={line} /> : line.kind === 'task' ? <TaskMessage line={line} /> : <GuestMessage line={line} onOpenIssue={openCardIssue} expanded={expandedReplies.has(answerId)} onExpandedChange={(value) => setReplyExpanded(answerId, value)} />}
       </MessageRow>;

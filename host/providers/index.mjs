@@ -17,7 +17,7 @@ import { reportGoal } from './goal.mjs';
 // session's selected route is that harness.
 
 // `disabled` and `enabled` hold only a choice that differs from what a harness is by default. Every harness that is found is on until switched
-// off (owner, 2026-11-24: 「安装嘟嘟插件启动后检测到的全都自动启用」; from 2026-11-19 those of drivers/universal.mjs were off until switched on). A provider may
+// off (owner, 2026-11-24: 「安装嗨嗨插件启动后检测到的全都自动启用」; from 2026-11-19 those of drivers/universal.mjs were off until switched on). A provider may
 // still say `defaultEnabled: false`; none does now.
 // `env` holds each harness's own environment variables (owner, 2026-11-23: 「叫配置环境变量，每个 agent 可以配置自己的环境变量」, a proxy for one, say):
 // given to its processes when they start, and so to the next process after a change (oar.mjs replaces an idle one). The file is the owner's only (0600).

@@ -288,6 +288,8 @@ git cherry-pick <sha>            # 只拾这一个，基线不动
 mkdir -p ~/.dsh/leng-hihi && cp -a ~/.dsh/dudu/. ~/.dsh/leng-hihi/
 ```
 
+**品牌文案（2026-11-30）。** 显示名统一成「嗨嗨 / HiHi」：界面文案、嘟嘟的提示词、手机端字符串、设置页都换过了（`host/` 264 处中文 + 96 处英文，测试 86 处）；内部名字（`dudu_*` 工具、`/api/dudu/*`、`.dudu` 作用域、`data-dudu-*` 属性）保持不动。**图标保持上游原图**——插件里的宠物形象没换，图标跟着宠物走才一致。
+
 **故意没改的**（内部名字，改了既没收益又制造冲突）：
 
 - `/api/dudu/*` 路由、`dudu_capabilities` / `dudu_execute` 等工具名；

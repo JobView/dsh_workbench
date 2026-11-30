@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { duduCatalog } from '../host/assistant/dispatch/dsh-llm.mjs';
 
-// 嘟嘟's own lookups of models (owner, 2026-11-27: 「嘟嘟自己的查询模型列表的时候只问 deepseek 那几家」): DSH's `modelCatalog()` asks every route, the harnesses too, and for Antigravity that is a
-// conversation left in its own store each time. What 嘟嘟 asks for itself goes to the plain routes only.
+// 嗨嗨's own lookups of models (owner, 2026-11-27: 「嗨嗨自己的查询模型列表的时候只问 deepseek 那几家」): DSH's `modelCatalog()` asks every route, the harnesses too, and for Antigravity that is a
+// conversation left in its own store each time. What 嗨嗨 asks for itself goes to the plain routes only.
 
 const PROVIDERS = [{ id: 'deepseek-official', name: 'DeepSeek' }, { id: 'claude', name: 'Claude' }, { id: 'codex', name: 'ChatGPT' }, { id: 'antigravity', name: 'Antigravity' }];
 

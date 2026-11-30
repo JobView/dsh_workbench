@@ -146,7 +146,7 @@ export function createNativePages({
       fail('BAD_REQUEST');
     }
     if (TARGET_REQUIRED.has(params.page) && params.target === undefined) fail('BAD_REQUEST');
-    // 嘟嘟's own pages (phone-pages.mjs) are served only over the scoped HTTP carrier.
+    // 嗨嗨's own pages (phone-pages.mjs) are served only over the scoped HTTP carrier.
     if (params.page === 'dudu' && transport !== 'http') fail('BAD_REQUEST');
     const pages = stateFor(connection, true);
     if (pages.size >= MAX_PAGES) fail('LIMIT_EXCEEDED');

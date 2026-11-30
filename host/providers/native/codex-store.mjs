@@ -86,7 +86,7 @@ export async function withAppServer({ command, env, cwd, timeoutMs = 20_000, max
     child.stdin.write(`${JSON.stringify({ id, method, params })}\n`, (error) => { if (error) { pending.delete(id); clearTimeout(timer); reject(error); } });
   });
   try {
-    await request('initialize', { clientInfo: { name: 'dudu', title: 'Dudu', version: '0.4.0' }, capabilities: { experimentalApi: true } });
+    await request('initialize', { clientInfo: { name: 'dudu', title: 'HiHi', version: '0.4.0' }, capabilities: { experimentalApi: true } });
     child.stdin.write(`${JSON.stringify({ method: 'initialized', params: {} })}\n`);
     return await run(request);
   } finally {

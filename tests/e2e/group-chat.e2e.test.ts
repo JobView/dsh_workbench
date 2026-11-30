@@ -1,7 +1,7 @@
-// 嘟嘟's conversation as a group chat, in the real thing: the packaged plugin in `dsh web` on its own home, DSH's own loop and sessions, Chrome. Run: npm run test:e2e -- tests/e2e/group-chat.e2e.test.ts
+// 嗨嗨's conversation as a group chat, in the real thing: the packaged plugin in `dsh web` on its own home, DSH's own loop and sessions, Chrome. Run: npm run test:e2e -- tests/e2e/group-chat.e2e.test.ts
 //
 // Only the model is scripted (mock-model.mjs). An issue given to DeepSeek has a real session; the owner writes `@REF …` in the pet's box; the line must come into the thread (no tick under it since 2026-11-11), the issue's agent
-// must get exactly the owner's words (and nothing of the group), its answer must come back as a bubble of the issue after the dots, 嘟嘟 must see the group in its system prompt, a line can be answered
+// must get exactly the owner's words (and nothing of the group), its answer must come back as a bubble of the issue after the dots, 嗨嗨 must see the group in its system prompt, a line can be answered
 // (回复 fills the box) and hidden (删除: it stays hidden after a reload, the session log is not touched), and 定时任务 goes to its page. Set DUDU_E2E_SHOTS=<folder> to keep a picture of each step.
 import assert from 'node:assert/strict';
 import { mkdir, realpath } from 'node:fs/promises';
@@ -15,13 +15,13 @@ let project: { name: string; path: string };
 const problems: string[] = [];
 const ANSWER = '结论：先用 SQLite 存，文件做备份。\n\n1. 单文件，好备份\n2. 向量库：要另起服务，第二期再说';
 // A long message of an agent with a table in it (the owner's real one ran on whole in the row, 2026-11-10): the row shows two lines of it, and the opened row shows it as it is.
-const LONG = `当前结论：有试点价值，但尚未通过接入嘟嘟的完整质量验证，暂不建议直接替换现有记忆系统。之前的适配判断主要基于架构，实际效果还没有验证出来。\n\n| 评估项 | 当前结果 | 意味着什么 |\n|---|---|---|\n| 架构适配 | 分层记忆、事实提炼、场景记忆与嘟嘟的需求相符 | 值得进一步试验 |\n| 嘟嘟现有记忆 | 五项关键回归全部通过 | 新方案接入后必须保住这些能力 |\n| 腾讯正常部署效果 | 未测 | 还不能判断召回质量是否优于嘟嘟 |\n\n${'其中最需要关注的是两件事：记忆质量是否真的提升，要用同一组对话比较同义表达、跨会话问题、新事实覆盖旧事实。'.repeat(8)}`;
+const LONG = `当前结论：有试点价值，但尚未通过接入嗨嗨的完整质量验证，暂不建议直接替换现有记忆系统。之前的适配判断主要基于架构，实际效果还没有验证出来。\n\n| 评估项 | 当前结果 | 意味着什么 |\n|---|---|---|\n| 架构适配 | 分层记忆、事实提炼、场景记忆与嗨嗨的需求相符 | 值得进一步试验 |\n| 嗨嗨现有记忆 | 五项关键回归全部通过 | 新方案接入后必须保住这些能力 |\n| 腾讯正常部署效果 | 未测 | 还不能判断召回质量是否优于嗨嗨 |\n\n${'其中最需要关注的是两件事：记忆质量是否真的提升，要用同一组对话比较同义表达、跨会话问题、新事实覆盖旧事实。'.repeat(8)}`;
 
 before(async () => {
   dudu = await startDudu({
     model: {
       replies: [
-        // 嘟嘟 sees the group: the model says so only when its system prompt carries the section and what the issue answered.
+        // 嗨嗨 sees the group: the model says so only when its system prompt carries the section and what the issue answered.
         { when: (context: any) => context.prompt.includes('GROUP-ASK') && context.system.includes('Group chat (material)') && context.system.includes('SQLite'), say: 'GROUP-MATERIAL-SEEN' },
         { when: 'GROUP-ANSWER', say: ANSWER, delay: 3500 },
         { when: 'LONG-REPLY', say: LONG },
@@ -67,7 +67,7 @@ const shot = async (target: Locator | Page, name: string) => {
   await target.screenshot({ path: join(folder, `group-${name}.png`) });
 };
 
-test('an @ line comes into the thread, the answer comes back to it, 嘟嘟 sees the group, and a line can be answered and hidden', async () => {
+test('an @ line comes into the thread, the answer comes back to it, 嗨嗨 sees the group, and a line can be answered and hidden', async () => {
   const first = await issueWithAgent('记忆系统调研', 'LONG-REPLY please');
   const second = await issueWithAgent('Write the quick cards');
   const page = watch(await dudu.openPanel());
@@ -134,7 +134,7 @@ test('an @ line comes into the thread, the answer comes back to it, 嘟嘟 sees 
   assert.ok(asked.length > 0 && asked.every((request: any) => request.prompt === words), 'the agent got exactly the owner\'s words');
   assert.ok(asked.every((request: any) => !/Group chat/.test(request.system)), 'and nothing of the group');
 
-  // 嘟嘟 sees all of it: a plain message to it is answered with the group in its system prompt.
+  // 嗨嗨 sees all of it: a plain message to it is answered with the group in its system prompt.
   await box().fill('GROUP-ASK what was asked of the issues?');
   await box().press('Enter');
   await dialog.getByText('GROUP-MATERIAL-SEEN', { exact: true }).waitFor({ timeout: 30_000 });

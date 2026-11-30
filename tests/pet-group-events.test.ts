@@ -65,7 +65,7 @@ test('回复 puts the issue\'s @ in front of what is written, or in place of the
 });
 
 test('an answer stands under the line it answers, where its dots were, and not at the end of the thread (owner, 2026-11-11)', () => {
-  // arrival order: the line to issue 1, a talk with 嘟嘟, the line to issue 2 and its answer, and last the answer to the first line
+  // arrival order: the line to issue 1, a talk with 嗨嗨, the line to issue 2 and its answer, and last the answer to the first line
   const thread = [
     { id: 1, at: 100, role: 'group', commandId: 'ask-1' }, { id: 2, at: 200, role: 'owner', text: 'hello' }, { id: 3, at: 300, role: 'dudu', text: 'hi' },
     { id: 4, at: 400, role: 'group', commandId: 'ask-2' }, { id: 5, at: 500, role: 'group', commandId: 'answer-2' }, { id: 6, at: 600, role: 'group', commandId: 'answer-1' },

@@ -1,6 +1,6 @@
 import { agentLogo } from './agent-logos.js';
 import { cn } from '../lib/cn.js';
-// 嘟嘟's own mark: the picture the shell draws in DSH's sidebar and the Activity of an issue (`LOGO` in client.js, the same 96 px file; the iOS app's `DuduLogo` and the plugin's icon.png are the same shape).
+// 嗨嗨's own mark: the picture the shell draws in DSH's sidebar and the Activity of an issue (`LOGO` in client.js, the same 96 px file; the iOS app's `DuduLogo` and the plugin's icon.png are the same shape).
 import duduMark from './logos/dudu.png';
 import antigravityMark from './logos/antigravity.png';
 
@@ -22,7 +22,7 @@ export function AgentMark({ agent, badge = false }) {
 }
 
 /**
- * An agent's logo. `dudu` is the one that is not an agent of an issue (an issue cannot be given to 嘟嘟): it is the provider of a scheduled task done by 嘟嘟 itself, so it is drawn here from its picture,
+ * An agent's logo. `dudu` is the one that is not an agent of an issue (an issue cannot be given to 嗨嗨): it is the provider of a scheduled task done by 嗨嗨 itself, so it is drawn here from its picture,
  * not from `AGENT_LOGOS`, which is what `agentLogo`, the avatars and the Office read.
  */
 export function AgentLogo({ agent, className }) {

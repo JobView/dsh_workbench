@@ -23,7 +23,7 @@
 //   waiting_owner  the question of the agent is the issue's ask
 //   finished/idle/error  no generated progress or questions
 //
-// A Done or Canceled issue is left as it is, and its session is closed once it has stopped. Everything done here is written as 嘟嘟,
+// A Done or Canceled issue is left as it is, and its session is closed once it has stopped. Everything done here is written as 嗨嗨,
 // so that Undo and the log say who did it.
 import { setTimeout as sleep } from 'node:timers/promises';
 import { handledAtOf } from '../sessions/deep-sleep.mjs';

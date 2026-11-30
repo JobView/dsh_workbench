@@ -152,7 +152,7 @@ const CALLS = {
   search: (issues, { q, limit, tab }) => issues.search(q, { limit, tab }),
   recipients: (issues, body) => issues.recipients(body),
   // An explicit issue address routes the owner's body verbatim, even when it contains @names or /skills.
-  // `chat`: the line was written in 嘟嘟's chat, so it comes into that thread (and its answer after it) as well as going to the session (home/group.mjs).
+  // `chat`: the line was written in 嗨嗨's chat, so it comes into that thread (and its answer after it) as well as going to the session (home/group.mjs).
   forward: async (issues, { id, session, text, attachments, retryEntry, chat, sourceRecords }, { onForward, ...scope }) => {
     if (typeof text !== 'string' || !text.trim() || text.length > 20_000) return { outcome: 'needs_clarification', code: 'invalid_message' };
     const attached = forwardAttachments(attachments);

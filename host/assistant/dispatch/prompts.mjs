@@ -12,7 +12,7 @@ import { redact } from '../memory/secrets.mjs';
 
 const RULES_CHARS = 12_000;
 
-export const ASSIGN_SYSTEM = `You are the assignment step of 嘟嘟 (dudu), a personal assistant. You decide which agent takes over one issue. An agent is a program that does the work in a session of its own.
+export const ASSIGN_SYSTEM = `You are the assignment step of 嗨嗨 (dudu), a personal assistant. You decide which agent takes over one issue. An agent is a program that does the work in a session of its own.
 
 The user message has three blocks. Each one sits between a begin line and an end line that carry the same random tag:
 - issue: the issue to hand out: title, summary, kind, project, priority, due date and where it came from.

@@ -15,11 +15,11 @@ import { TaskSelect } from './TaskSelect.jsx';
 import { DUDU, chooseProvider, followSession, providerDefaults, scheduleLabel, stamp, targetModes, taskAgentName, timezoneLabel, weekday } from './format.js';
 
 const keys = ['title', 'prompt', 'agent', 'model', 'project', 'target', 'schedule'];
-// A task of 嘟嘟 has no workspace: its `project` is null, whether the plugin sends that or leaves the key out.
+// A task of 嗨嗨 has no workspace: its `project` is null, whether the plugin sends that or leaves the key out.
 const fields = (task) => ({ ...Object.fromEntries(keys.map((key) => [key, task[key]])), project: task.project ?? null });
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const readRequest = (request, action, body = {}, signal) => request(action, body, { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000) });
-// A new task is by the first provider that can be used (嘟嘟, when the plugin lists it), with that provider's own workspace and place.
+// A new task is by the first provider that can be used (嗨嗨, when the plugin lists it), with that provider's own workspace and place.
 function newTask(options = {}) {
   const agent = options.providers?.find((provider) => provider.available)?.id ?? 'deepseek';
   return { title: '', prompt: '', agent, model: null, ...providerDefaults(agent, options),
@@ -46,7 +46,7 @@ function TaskForm({ value, onChange, options, disabled }) {
   const timing = (patch) => set('schedule', { ...value.schedule, ...patch });
   const schedule = value.schedule;
   const provider = options.providers?.find((item) => item.id === value.agent);
-  // Until the plugin has sent its providers (or when it cannot), the usual agents of the issues are listed (and the task's own, whichever it is), and 嘟嘟 when the task is its own, so that its face is never a bare id.
+  // Until the plugin has sent its providers (or when it cannot), the usual agents of the issues are listed (and the task's own, whichever it is), and 嗨嗨 when the task is its own, so that its face is never a bare id.
   const listed = options.providers ?? [...(value.agent === DUDU ? [{ id: DUDU }] : []), ...Object.entries(AGENT_NAMES).filter(([id]) => USUAL_AGENTS.includes(id) || id === value.agent).map(([id, name]) => ({ id, name }))];
   const providers = listed.map((item) => ({ value: item.id, label: item.id === DUDU ? T.brand : item.name, disabled: item.available === false, icon: <AgentLogo agent={item.id} /> }));
   const byDudu = value.agent === DUDU;
@@ -65,7 +65,7 @@ function TaskForm({ value, onChange, options, disabled }) {
     <div className="dudu-task-rule-rows">
       <TaskSelect row label={S.provider} value={value.agent} options={providers} onChange={(agent) => onChange(chooseProvider(value, agent, options))} disabled={disabled || existing} blank={bare} />
       <TaskSelect row label={S.model} value={value.model ?? ''} options={models} onChange={(model) => set('model', model || null)} searchable disabled={disabled || existing} blank={bare} />
-      {/* 嘟嘟 works in its own folder: no workspace to choose, and no existing conversation to take over. */}
+      {/* 嗨嗨 works in its own folder: no workspace to choose, and no existing conversation to take over. */}
       {!byDudu && <TaskSelect row label={S.workspace} value={value.project?.path ?? ''} options={projects.map((project) => ({ value: project.path, label: project.name }))} searchable disabled={disabled || existing} blank={bare}
         onChange={(path) => onChange({ ...value, project: projects.find((project) => project.path === path) })} />}
       <TaskSelect row label={S.target} value={value.target.mode} options={targets} disabled={disabled}
@@ -172,7 +172,7 @@ export function TasksDialog({ open, initialTaskId, onOpenChange, onConversation 
       if (result.outcome !== 'success') throw new Error();
       if (signal?.aborted) return;
       setOptions(result);
-      // A draft made before the options came has no workspace yet; one of 嘟嘟 never has one.
+      // A draft made before the options came has no workspace yet; one of 嗨嗨 never has one.
       setDraft((previous) => previous && previous.agent !== DUDU && !previous.project ? { ...previous, project: result.projects[0] ?? null } : previous);
     } catch { if (!signal?.aborted) setOptionsProblem(true); }
     finally { if (!signal?.aborted) setLoading(false); }

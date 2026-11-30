@@ -125,7 +125,7 @@ function requireSameOrigin(request) {
 export function createWebPageHttp({
   pages,
   pairingStore,
-  /** 嘟嘟's own pages (phone-pages.mjs): the plugin actions they may ask for. */
+  /** 嗨嗨's own pages (phone-pages.mjs): the plugin actions they may ask for. */
   duduPages,
   maxPages = 32,
   maxPagesPerDevice = 8,
@@ -322,7 +322,7 @@ export function createWebPageHttp({
               await closeSession(session);
             }
           } else if (resource.startsWith(PLUGIN_ROUTE)) {
-            // A page of 嘟嘟's own asks the plugin for one of the actions its settings pages use; no other kind of page may, and nothing outside the list.
+            // A page of 嗨嗨's own asks the plugin for one of the actions its settings pages use; no other kind of page may, and nothing outside the list.
             const action = resource.slice(PLUGIN_ROUTE.length);
             if (request.method !== 'POST' || raw !== pathname || request.headers['x-dudu-page'] !== '1'
               || session.kind !== 'dudu' || !duduPages?.allowed(action)) throw new PageHttpError(404, 'NOT_FOUND');

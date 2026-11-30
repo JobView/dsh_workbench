@@ -1,4 +1,4 @@
-// How a line of the group chat shows in the thread of 嘟嘟's conversation (owner, 2026-11-10; host/assistant/home/group.mjs, docs/assistant.md 4.1): it is its command's two events, as a card is (card-events.mjs).
+// How a line of the group chat shows in the thread of 嗨嗨's conversation (owner, 2026-11-10; host/assistant/home/group.mjs, docs/assistant.md 4.1): it is its command's two events, as a card is (card-events.mjs).
 // The run says which line and where it stands (its sequence number, which is also where it sorts among the messages); the done says it was made. What the line says is kept by the plugin under the
 // command's id and comes by `assistant/cards`, with the cards.
 export const SAY_COMMAND = 'dudu-say';

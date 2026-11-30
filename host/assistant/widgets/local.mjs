@@ -1,6 +1,6 @@
-// The widgets 嘟嘟 writes for the owner (owner, 2026-11-18: "写小组件就应该让嘟嘟写 … 不需要安装插件"): one ES module per widget in <project folder>/widgets,
-// loaded by 嘟嘟's own interface, with no plugin to install. This module is the folder's side: which files there are, their text, and what the
-// interface reported when it tried to load them (widgets/status.json, which 嘟嘟 reads with its file tools to see why a widget did not appear).
+// The widgets 嗨嗨 writes for the owner (owner, 2026-11-18: "写小组件就应该让嗨嗨写 … 不需要安装插件"): one ES module per widget in <project folder>/widgets,
+// loaded by 嗨嗨's own interface, with no plugin to install. This module is the folder's side: which files there are, their text, and what the
+// interface reported when it tried to load them (widgets/status.json, which 嗨嗨 reads with its file tools to see why a widget did not appear).
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

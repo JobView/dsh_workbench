@@ -5,7 +5,7 @@ import { useWidgetData } from './data.jsx';
 import { localizedWidget } from './localized.js';
 
 const builtIn = new Set(BUILT_IN_WIDGETS.map((widget) => widget.id));
-/** The plugin's layout knows the built-in widgets by itself; every other widget (a plugin's, or one 嘟嘟 wrote) is announced to it with its declaration. */
+/** The plugin's layout knows the built-in widgets by itself; every other widget (a plugin's, or one 嗨嗨 wrote) is announced to it with its declaration. */
 export const isBuiltInWidget = (id) => builtIn.has(id);
 
 export function createWidgetSource(slots) {
@@ -69,7 +69,7 @@ export function useWidgetCatalog(source, renderSlot) {
       }
       const failed = snapshot.errors.has(id);
       widgets.push(localizedWidget({
-        // The widgets 嘟嘟 writes (local.js) are 嘟嘟's own, as the built-in ones are: no "from" line under them.
+        // The widgets 嗨嗨 writes (local.js) are 嗨嗨's own, as the built-in ones are: no "from" line under them.
         ...declaration, needs: declaration.needs ?? [], source: builtIn.has(id) || id.startsWith('local.') ? null : origin, failed,
         Component: function Widget(props) {
           if (failed) throw new Error(`Widget ${id} failed.`);

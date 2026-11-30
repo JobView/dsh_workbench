@@ -1,16 +1,16 @@
-// 嘟嘟's conversation as a group chat with a boundary (owner, 2026-11-10: "将嘟嘟会话框的展现形式展现成群聊一样的方式，嘟嘟能看到他当前会话内的所有上下文，但是其他会话 … 他们看不到"; docs/assistant.md 4.1).
+// 嗨嗨's conversation as a group chat with a boundary (owner, 2026-11-10: "将嗨嗨会话框的展现形式展现成群聊一样的方式，嗨嗨能看到他当前会话内的所有上下文，但是其他会话 … 他们看不到"; docs/assistant.md 4.1).
 //
-// Four things come into the thread besides what the owner and 嘟嘟 say: the owner's `@ISSUE …` line (`at`), the answer of that issue's agent to it (`reply`: the last message of the turn the line
+// Four things come into the thread besides what the owner and 嗨嗨 say: the owner's `@ISSUE …` line (`at`), the answer of that issue's agent to it (`reply`: the last message of the turn the line
 // started, or its question when the turn stops to ask), a silent mark that the answer will not come (`end`: the turn left no visible text), and the result of a scheduled task that
-// 嘟嘟 did (`task`: its last message, or why the run failed; the run itself happened in a conversation of its own, task-session.mjs). Each one is a command of the
+// 嗨嗨 did (`task`: its last message, or why the run failed; the run itself happened in a conversation of its own, task-session.mjs). Each one is a command of the
 // conversation that the plugin runs without the model, `/dudu-say <kind> <id>`, exactly as a card is (cards.mjs): its two ordinary session events are the entry's place in the thread, and what it
 // says is kept here under the command's id, so that both ends can ask for it. The agent of an issue is never told of any of this: it gets the owner's line, as it always did, and sees nothing else.
 //
-// 嘟嘟 reads none of these events (the model never reads a command's), so `material()` hands it the latest of them in its system prompt: it sees the whole group, the agents see their own lines.
+// 嗨嗨 reads none of these events (the model never reads a command's), so `material()` hands it the latest of them in its system prompt: it sees the whole group, the agents see their own lines.
 // Nothing here talks to a model, and an agent that is not asked says nothing in the thread.
 // A waiting line carries its current reply as an in-memory overlay; only the final reply appends a command and enters prompt material.
 //
-// The owner can hide a line of the thread (a message of theirs, of 嘟嘟, a card, a line of the group): hiding is only about what the interface shows. DSH's session log only grows, and 嘟嘟 still has
+// The owner can hide a line of the thread (a message of theirs, of 嗨嗨, a card, a line of the group): hiding is only about what the interface shows. DSH's session log only grows, and 嗨嗨 still has
 // what it was told (the owner, 2026-11-10: "删除只是在会话界面删除这个消息，实际是没有删除"). The hidden ones are named by the sequence number of their event.
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,7 @@ const MAX_TEXT = 6000;
 const MAX_HIDDEN = 5000;
 const MATERIAL_LINES = 12;
 const MATERIAL_TEXT = 800;
-/** A scheduled task's result is 嘟嘟's own earlier message, and the owner goes on from a part of it ("第 3 条展开说说"): it is cut later than an agent's answer. */
+/** A scheduled task's result is 嗨嗨's own earlier message, and the owner goes on from a part of it ("第 3 条展开说说"): it is cut later than an agent's answer. */
 const MATERIAL_TASK_TEXT = 2000;
 
 const isRecord = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -214,7 +214,7 @@ export function createGroup({ file = null, sessions = () => null, say = async ()
   return {
     command, pend, take, put, get,
     revision: () => revision,
-    /** The owner's latest `@` line, as the thread shows it (`@DUD-18 …`): `{ text, at }`, or null. The conversation list shows it as what the owner said last to 嘟嘟 (owner, 2026-11-22). */
+    /** The owner's latest `@` line, as the thread shows it (`@DUD-18 …`): `{ text, at }`, or null. The conversation list shows it as what the owner said last to 嗨嗨 (owner, 2026-11-22). */
     ownLine() {
       let found = null;
       for (const record of kept.values()) if (record?.kind === 'at' && Number.isFinite(record.at) && (!found || record.at >= found.at)) found = record;
@@ -266,8 +266,8 @@ export function createGroup({ file = null, sessions = () => null, say = async ()
     waiting: () => waits.size,
 
     /**
-     * What 嘟嘟's prompt shows of the group: the latest lines, oldest first, each cut short. Empty when there are none. A scheduled task's result is there too, so that the owner can go on from it
-     * ("第 3 条展开说说"): it is 嘟嘟's own earlier words, from a run that happened in a conversation of its own.
+     * What 嗨嗨's prompt shows of the group: the latest lines, oldest first, each cut short. Empty when there are none. A scheduled task's result is there too, so that the owner can go on from it
+     * ("第 3 条展开说说"): it is 嗨嗨's own earlier words, from a run that happened in a conversation of its own.
      */
     material(limit = MATERIAL_LINES) {
       const lines = [...kept.values()].filter((line) => line.kind === 'at' || line.kind === 'reply' || line.kind === 'task').sort((a, b) => (a.at ?? 0) - (b.at ?? 0)).slice(-limit);

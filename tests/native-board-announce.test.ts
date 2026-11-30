@@ -8,7 +8,7 @@ test('only a reply or a question that nobody has read is announced, as the conve
   const sent: any[] = [];
   const announce = createBoardAnnounce({
     announce: (event: any) => sent.push(event), now: () => 2_000,
-    conversationOf: (id: string) => (id === 'dsh-1' ? { id: 'issue:12', title: 'nature main' } : id === 'dsh-assistant' ? { id: 'assistant', title: '嘟嘟' } : null),
+    conversationOf: (id: string) => (id === 'dsh-1' ? { id: 'issue:12', title: 'nature main' } : id === 'dsh-assistant' ? { id: 'assistant', title: '嗨嗨' } : null),
   });
   announce.content(message());
   assert.deepEqual(sent.splice(0), [{ conversationId: 'issue:12', title: 'nature main', body: 'Done. The shadow is in.' }]);

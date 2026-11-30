@@ -106,7 +106,7 @@ function ProviderPage({ provider, busy, onBack, onEnabled, onSave }) {
   );
 }
 
-/** The harnesses 嘟嘟 can hand an issue to, as found on this computer: 已启用 and 未启用, and the ones few people have that are not here, folded under one line. */
+/** The harnesses 嗨嗨 can hand an issue to, as found on this computer: 已启用 and 未启用, and the ones few people have that are not here, folded under one line. */
 export function ProvidersSection({ request }) {
   const [providers, setProviders] = useState(null);
   const [openId, setOpenId] = useState(null);

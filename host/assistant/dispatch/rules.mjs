@@ -6,7 +6,7 @@
 import { stripComments } from '../memory/files.mjs';
 
 // --- priority: impact (1 low, 2 middle, 3 high) x effort (s, m, l)
-// The table 嘟嘟 used to carry in TRIAGE.md ("重要又简单的优先级高，不重要又费事的优先级低"). The file now says that in words and the model
+// The table 嗨嗨 used to carry in TRIAGE.md ("重要又简单的优先级高，不重要又费事的优先级低"). The file now says that in words and the model
 // reads it; this table is what is used when the model gives no priority, so that the same impact and effort always give the same one.
 export const PRIORITY_TABLE = Object.freeze({
   3: Object.freeze({ s: 'high', m: 'high', l: 'medium' }),

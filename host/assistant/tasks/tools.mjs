@@ -14,7 +14,7 @@ const properties = {
 };
 export function taskTools(definition, tasks) {
   const call = (action, args = {}) => tasks()?.execute(action, args, { origin: 'assistant' }) ?? { outcome: 'error', code: 'unavailable' };
-  // What a conversation made for itself with its cron tools is that conversation's own business, not a task of the owner's list: 嘟嘟 does not read it either (owner, 2026-11-26).
+  // What a conversation made for itself with its cron tools is that conversation's own business, not a task of the owner's list: 嗨嗨 does not read it either (owner, 2026-11-26).
   const listed = async (args) => { const result = await call('list', args); return result?.tasks ? { ...result, tasks: result.tasks.filter((task) => task.origin !== 'session') } : result; };
   const identity = { id: string, revision: { type: 'integer', minimum: 1 } };
   return [

@@ -1,4 +1,4 @@
-// The subscription quota, asked for only when somebody asks (owner, 2026-11-11: "只有点击图标才会触发额度检查，平时不会检查"): a person opens the quota panel, or asks 嘟嘟 for the card.
+// The subscription quota, asked for only when somebody asks (owner, 2026-11-11: "只有点击图标才会触发额度检查，平时不会检查"): a person opens the quota panel, or asks 嗨嗨 for the card.
 // A reading starts the agents' own programs and calls their servers, which limit how often they answer, so each source is asked for at most once in `floorMs` (15 minutes: the owner asked for "至少 10 分钟才能请求一次"
 // and then, on 2026-11-11, "改成 15 分钟"), counted from the last ASK, a failed one included. What is shown is what the last reading that worked said, with its time; a source whose sign-in is gone, or that has nothing to read, is not shown at all.
 //

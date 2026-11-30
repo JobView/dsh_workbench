@@ -145,7 +145,7 @@ export function createDshSessions(ctx, { hidden = () => false, nativeDefaults, c
       if (!historyFacts) await facts.close();
       await contentSearch.close();
     },
-    /** Repair only defaults Dudu originally wrote, before any user input or later owner selection. */
+    /** Repair only defaults HiHi originally wrote, before any user input or later owner selection. */
     async repairDefaults(sessionId, initial, { access = false, model = false } = {}) {
       if (!nativeDefaults || initial?.provider !== 'claude' || optional('agents')?.get(sessionId)?.status === 'running') return;
       const inspect = () => inspectSession(sessionId);
@@ -272,7 +272,7 @@ export function createDshSessions(ctx, { hidden = () => false, nativeDefaults, c
     },
 
     /**
-     * DSH saves a selected model as the default of every new session, which would make the owner's next session and 嘟嘟's own run on
+     * DSH saves a selected model as the default of every new session, which would make the owner's next session and 嗨嗨's own run on
      * Claude; so the default is put back. A session that is on the model already is left alone.
      */
     async selectModel(sessionId, { provider, model, reasoningEffort }) {

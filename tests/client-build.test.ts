@@ -25,7 +25,7 @@ test('the interface CSS is scoped under .dudu and carries no cascade layers', as
   assert.match(css, /@keyframes spin\{from\{opacity:0\}to\{opacity:1\}\}/, 'keyframe selectors are not selectors');
 });
 
-test('the built client gives the 嘟嘟 panel the interface and needs only what every DSH provides', async () => {
+test('the built client gives the 嗨嗨 panel the interface and needs only what every DSH provides', async () => {
   const built = await buildClient();
   // DSH's loader hands the shell a `require` that knows its seed table: react, react-dom and DSH's own packages. Anything else
   // the interface asks for (it once asked for @tanstack/react-virtual, which only newer DSH builds seed) fails to load there.

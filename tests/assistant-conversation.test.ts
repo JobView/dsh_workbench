@@ -64,7 +64,7 @@ test('the overview finds waiting, due and unassigned issues beyond the first fif
 test('the assistant overview includes stopped In Review work without requiring an invented question', () => {
   const issues = createIssues({ file: ':memory:' });
   try {
-    const issue = issues.add({ title: '等嘟嘟检查', status: 'in_review', agent: 'codex', project: { name: 'app', path: '/work/app' } }).issue;
+    const issue = issues.add({ title: '等嗨嗨检查', status: 'in_review', agent: 'codex', project: { name: 'app', path: '/work/app' } }).issue;
     const summary = conversationSummary(issues, 0);
     assert.ok(summary.needsYou.some((item: any) => item.id === issue.id && item.status === 'in_review' && item.ask === ''));
   } finally { issues.close(); }

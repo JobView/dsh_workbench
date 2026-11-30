@@ -45,7 +45,7 @@ function componentsFor(terms) {
   };
 }
 
-/** What an agent said, with its bold, lists and code shown as such; the words of a search are marked in it. `className` changes the size where a card asks for its own (the todo rows of 嘟嘟's chat). */
+/** What an agent said, with its bold, lists and code shown as such; the words of a search are marked in it. `className` changes the size where a card asks for its own (the todo rows of 嗨嗨's chat). */
 export function Markdown({ text, terms = [], className }) {
   const key = terms.join('\u0000');
   const components = useMemo(() => componentsFor(terms), [key]); // eslint-disable-line react-hooks/exhaustive-deps -- the words are represented by `key`

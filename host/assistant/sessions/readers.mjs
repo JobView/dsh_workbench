@@ -206,7 +206,7 @@ export function claudeReader({ root = claudeProjectsRoot(), registry = claudeSes
   const known = new Map();     // session id -> { summary, size, mtimeMs, tail, stamp }
   let processes = new Map();   // session id -> live process, from the last registry read
 
-  // `skip(id)` names the sessions that are not to be read or reported at all (嘟嘟's own).
+  // `skip(id)` names the sessions that are not to be read or reported at all (嗨嗨's own).
   // The last activity is the last record of the conversation, or the moment a live process last changed what it was doing: the time
   // of the file says little, Claude Code appends titles and modes to transcripts nobody is working in.
   const facts = (skip) => [...known.values()].filter(({ summary }) => !skip(summary.id)).map(({ summary, mtimeMs, tail }) => {

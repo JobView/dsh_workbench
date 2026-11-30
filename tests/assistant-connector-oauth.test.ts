@@ -21,8 +21,8 @@ import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { createOAuth, isNeedsSignIn } from '../host/assistant/connectors/oauth/index.mjs';
 
-const OK = (name: string) => `已连接 ${name}。可以回到嘟嘟了。`;
-const FAILED = (name: string) => `没有连上 ${name}。回到嘟嘟，再点一次“授权”。`;
+const OK = (name: string) => `已连接 ${name}。可以回到嗨嗨了。`;
+const FAILED = (name: string) => `没有连上 ${name}。回到嗨嗨，再点一次“授权”。`;
 
 // The same check DSH's credential records make: a payload must survive a JSON round trip, so no `undefined`.
 function assertJson(value: any, where = 'record') {

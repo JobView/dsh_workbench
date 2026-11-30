@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTaskSessions, SILENT, TASK_PREFIX } from '../host/assistant/home/task-session.mjs';
 
-// A scheduled task done by 嘟嘟 runs in a conversation of its own (not the main one, which would fill up); only its result comes into the chat. Fakes stand in for DSH.
+// A scheduled task done by 嗨嗨 runs in a conversation of its own (not the main one, which would fill up); only its result comes into the chat. Fakes stand in for DSH.
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 const catalog = { default: { provider: 'deepseek', model: 'flash' }, groups: [{ id: 'deepseek', models: [{ id: 'flash' }, { id: 'pro' }] }, { id: 'claude', models: [{ id: 'sonnet' }] }] };
@@ -178,7 +178,7 @@ test('what a run has: the assistant\'s tools without any that change the owner\'
   assert.equal((log as any).permission, 'danger-full-access');
 });
 
-test('a model that is not a conversation model is refused before anything is sent, and a task of 嘟嘟 cannot go to an existing conversation', async () => {
+test('a model that is not a conversation model is refused before anything is sent, and a task of 嗨嗨 cannot go to an existing conversation', async () => {
   const { runner, log } = world([]);
   await assert.rejects(runner.deliver(task({ model: 'sonnet' }), run('r1'), noop), (error: any) => error.code === 'provider_unavailable' && error.beforeSend === true);
   assert.equal(log.created.length, 0);

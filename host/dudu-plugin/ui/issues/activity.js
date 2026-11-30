@@ -25,7 +25,7 @@ export function when(ms, now = Date.now()) {
 export const actorName = (actor) => (actor === 'owner' ? T.activity.you : actor === 'dudu' ? T.brand : (AGENT_NAMES[actor] ?? actor));
 export const isDiscussion = (entry) => ['note', 'progress', 'decision', 'result', 'blocked'].includes(entry.kind) && Boolean(entry.text?.trim() || entry.data?.attachments?.length);
 /**
- * What dudu wrote into an issue by itself (owner, 2026-11-08: "嘟嘟不需要做任何这种东西……去掉嘟嘟在事项中的自动参与"): progress sentences, the questions it copied from an
+ * What dudu wrote into an issue by itself (owner, 2026-11-08: "嗨嗨不需要做任何这种东西……去掉嗨嗨在事项中的自动参与"): progress sentences, the questions it copied from an
  * agent's session (they read as if dudu asked), notes about a dispatch. The Activity does not show them (old ones included); what stays is the owner's and the agents' words,
  * the status changes, dudu's answer to a message the owner wrote to it (`replyTo`), and the current question (its own card).
  */

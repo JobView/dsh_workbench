@@ -1,4 +1,4 @@
-// 嘟嘟's dispatch: from what comes in to who does it (docs/assistant.md 1.2, 3.1 "收进来", 3.3).
+// 嗨嗨's dispatch: from what comes in to who does it (docs/assistant.md 1.2, 3.1 "收进来", 3.3).
 //
 //   const dispatch = createDispatch({ issues, collectors, collect, onCollected, acknowledge, rules, llm, agents, now = Date.now, file, limits });
 //
@@ -22,7 +22,7 @@
 // person, a connector or the model can cause; only a database failure of the issues store does, and then intake says so as an error.
 //
 //   intake({ only? })   async. Runs each collector (only = an id or a list of ids) and keeps what it brought in the inbox (issues.inbox), and
-//       NOTHING ELSE (owner, 2026-11-05: "去掉嘟嘟的 issue 创建规则，现在他都创建不对，我不需要他创建了", then "只要收集好信息就好了，不需要嘟嘟处理任何东西"): no
+//       NOTHING ELSE (owner, 2026-11-05: "去掉嗨嗨的 issue 创建规则，现在他都创建不对，我不需要他创建了", then "只要收集好信息就好了，不需要嗨嗨处理任何东西"): no
 //       issue is made, nothing is judged, nothing is put aside, no model is asked. The owner reads the records in the Collector widget and shares them to
 //       an issue or a session, or makes an issue of them. Per collector: collect; check and store the records (one row per source id and
 //       version, so a record that is stored already is not stored again).
@@ -35,7 +35,7 @@
 //       deferred or failed (error). waiting is null or { outputs }.
 //   assign(issueId)     async. Hands a Todo issue that has no agent to one, only with a selected or rule-specified project:
 //       one model call over ASSIGN.md, the issue, the enabled agents and what
-//       the agents handled before for the same kind of issue. A chosen agent -> issues.assign (as 嘟嘟, with the reason), always with a fresh
+//       the agents handled before for the same kind of issue. A chosen agent -> issues.assign (as 嗨嗨, with the reason), always with a fresh
 //       session. -> { outcome: 'success', assigned: true, agent, session: null, reused: false, access, requested, allowed,
 //       reason, issue }. `access` is for whoever starts the session: what the model asked for, never above what ASSIGN.md allows for this kind
 //       (rules.mjs), read-only when it says nothing. No agent (the model is not sure, names one that is not available, or none is enabled) ->

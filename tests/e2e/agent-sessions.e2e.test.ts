@@ -227,7 +227,7 @@ test('Backlog exploration preserves manual status changes through assignment, re
 });
 
 test('@dudu uses the durable assistant conversation and replies on the issue without assigning a worker', async () => {
-  const issue = await add({ title: '只问嘟嘟的工作', project: null });
+  const issue = await add({ title: '只问嗨嗨的工作', project: null });
   const before = dudu.model.replies;
   dudu.model.replies = [{
     when: 'ISSUE-DUDU-CONTEXT',

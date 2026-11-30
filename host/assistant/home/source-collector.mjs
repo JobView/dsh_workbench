@@ -110,7 +110,7 @@ export function createSourceCollector(ctx, { folder, file = null, maxRuns = MAX_
   const optional = (name) => { try { return ctx[name]; } catch { return undefined; } };
 
   /**
-   * The permission preset a collection runs with: the one the owner chose for 嘟嘟's own sessions (Settings, General), when DSH offers it, else read only. A read-only
+   * The permission preset a collection runs with: the one the owner chose for 嗨嗨's own sessions (Settings, General), when DSH offers it, else read only. A read-only
    * session cannot write a file, which includes the login a command-line tool renews by itself every two hours (it fails with "token storage is not writable" until
    * something outside renews it), and it does not stop what goes over the network either: so it is not a promise of anything but the disk, and it is the owner's call.
    */
@@ -139,7 +139,7 @@ export function createSourceCollector(ctx, { folder, file = null, maxRuns = MAX_
   }
 
   /**
-   * The session of an MCP connector may call the tools of that connector's server that read, and nothing else (see `readsOnly`). 嘟嘟 has connected the server
+   * The session of an MCP connector may call the tools of that connector's server that read, and nothing else (see `readsOnly`). 嗨嗨 has connected the server
    * itself: its tools are registered in the session under their own names, and the server is closed when the collection ends. Returns the function that closes it.
    */
   async function limitToConnector(agentCtx, via) {
@@ -181,8 +181,8 @@ export function createSourceCollector(ctx, { folder, file = null, maxRuns = MAX_
   async function collectOnce(source, { signal, since, ask, submit }) {
     signal?.throwIfAborted();
     if (typeof submit !== 'function') throw new Error('The collection submission service is unavailable.');
-    // The model is the one the owner set for 嘟嘟 (Settings > General): it is not asked for, and neither is DSH's catalog (owner, 2026-11-27: 「采集器不需要问什么模型，已经定死了」). Only when none is
-    // saved yet (before 嘟嘟's conversation was first opened) one is picked from the plain routes.
+    // The model is the one the owner set for 嗨嗨 (Settings > General): it is not asked for, and neither is DSH's catalog (owner, 2026-11-27: 「采集器不需要问什么模型，已经定死了」). Only when none is
+    // saved yet (before 嗨嗨's conversation was first opened) one is picked from the plain routes.
     // A saved model that is a harness (Claude, Codex, Antigravity, ...) would start a conversation of that harness, with its own process and its own store, for every collection: it is never used here.
     const saved = savedModel();
     const model = saved?.provider && saved?.model && !isHarness(saved.provider) ? { provider: saved.provider, model: saved.model, ...(saved.reasoningEffort ? { reasoningEffort: saved.reasoningEffort } : {}) } : pickModel(await duduCatalog(ctx));
@@ -272,7 +272,7 @@ Give one record for each separate item (a mail, a message, an issue, a comment, 
 - thread: the id of the conversation, mail thread, issue or page the item belongs to.
 - context: what the item refers to: the messages before it in its thread or chat (and any after it that answer it), oldest first, at most ${RECORD_LIMITS.context}, each with from, at and text. Read them, do not guess: the command you give in more is how. A message that mentions or addresses the owner, replies to someone, or is only a few words cannot be understood alone (a bare @ asks nothing), so for such an item context is required; leave it out only for an item that says everything itself (a mail, an issue, a long message). more: one line saying how to get more of the thread (the tool and its arguments, or a link).
 - update: put true here only to change an item you gave before (the inbox has it already). Give the same id (and the same thread, if you gave one) and only the fields that change: title, text, from, at, url, context, more. They replace what the inbox kept; no record is added, and an id the inbox does not have is dropped. Do this only when the prompt asks for items it brought before to be changed.
-- acknowledge: put true here to have the item's own message answered with the GET reaction; Dudu adds it after the record is stored, you do not send anything. Only for a Lark message (kind message or comment) and only when the prompt asks for collected messages to be answered with GET, and then only for the items that the prompt says to answer. When the prompt does not ask for it, leave it out.
+- acknowledge: put true here to have the item's own message answered with the GET reaction; HiHi adds it after the record is stored, you do not send anything. Only for a Lark message (kind message or comment) and only when the prompt asks for collected messages to be answered with GET, and then only for the items that the prompt says to answer. When the prompt does not ask for it, leave it out.
 - Give records only for what the prompt asks for. When it says which items it wants (those that mention the owner, those sent to them, one kind of notice), an item that does not match is left out, however important or interesting it looks; a word such as "especially" or "mainly" there names the items to give, it does not widen the prompt to every item. When you cannot tell whether an item matches, leave it out.
 - Leave out a field you cannot fill. When there is nothing new, submit {"ok":true,"records":[]}.
 If access fails, submit {"ok":false,"error":"the actual reason"}. Do not invent records or claim success without reading. Current local time: ${new Date().toISOString()}.`,

@@ -7,7 +7,7 @@ import { CARD_COMMAND, cardCommand, cardText, createCards } from '../host/assist
 import { createIssues } from '../host/assistant/issues/index.mjs';
 import { createIssuesApi } from '../host/assistant/issues/api.mjs';
 
-// The cards of the quick buttons of 嘟嘟's chat: what each lists, that a list that cannot be read is an error and never an empty card, and that a card is kept under its command's id across a restart.
+// The cards of the quick buttons of 嗨嗨's chat: what each lists, that a list that cannot be read is an error and never an empty card, and that a card is kept under its command's id across a restart.
 
 const issue = (id: number, over: Record<string, unknown> = {}) => ({
   id, ref: `DUD-${id}`, title: `事项 ${id}`, agent: 'codex', sessionState: 'unread', status: 'todo', statusType: 'todo', priority: 'none', updatedAt: 1000 + id,

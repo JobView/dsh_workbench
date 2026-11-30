@@ -1,10 +1,10 @@
-// The search of the phone's and the Desktop's search page, and Dudu's `search/query` (owner, 2026-11-27: Lark's search, one design on every screen; .local/designs/phone-search-2026-11-27/).
+// The search of the phone's and the Desktop's search page, and HiHi's `search/query` (owner, 2026-11-27: Lark's search, one design on every screen; .local/designs/phone-search-2026-11-27/).
 // One request looks in the three places the owner keeps things, each answered in the rows of its own page:
 //
 //   query({ q, scope?, state?, connector?, filters?, limit? })
 //     -> { outcome: 'success', q, sessions?: { total, items: [entry], indexing?, partial? }, inbox?: { total, items: [card], names: { collectorId: name } }, tasks?: { total, items: [task] } }
 //
-//   sessions  the conversations of the board's 全部 list (嘟嘟 included) whose title, issue number or project holds the words of `q`, newest first, then the ones whose text does (DSH's
+//   sessions  the conversations of the board's 全部 list (嗨嗨 included) whose title, issue number or project holds the words of `q`, newest first, then the ones whose text does (DSH's
 //             content index, the one the drawer's search uses); an entry is the list's own (`home.list`) and has `snippet`, a line of the text, when the text matched. `indexing` says that
 //             index is still being built, `partial` that it could not be asked in time (the title matches are all there is).
 //   inbox     the collected records (inbox/api.mjs `search`): the cards of the Collector, with `snippet` for a record whose text matched and whose title shows nothing of it.

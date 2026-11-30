@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createNativeSettings, NATIVE_SETTINGS_METHODS } from '../host/native-settings.mjs';
 import { allowedAction, DUDU_PAGE_SECTIONS } from '../host/phone-pages.mjs';
 
-// 嘟嘟's settings, drawn by the phone: the plugin describes a page and does what the app asks, through the actions the web pages were allowed and no others.
+// 嗨嗨's settings, drawn by the phone: the plugin describes a page and does what the app asks, through the actions the web pages were allowed and no others.
 
 const answers: Record<string, unknown> = {
   'assistant/state': { projectFolder: '/Users/x/dudu', isDefault: true, lastIssueTidy: { at: 1_700_000_000_000, groupId: 'g1' } },
@@ -40,7 +40,7 @@ function make() {
   return { settings, asked };
 }
 
-test('every section of 嘟嘟\'s settings is a page the phone draws, from the actions the web pages were allowed', async () => {
+test('every section of 嗨嗨\'s settings is a page the phone draws, from the actions the web pages were allowed', async () => {
   assert.deepEqual([...NATIVE_SETTINGS_METHODS], ['settings.page', 'settings.act', 'settings.data']);
   const { settings, asked } = make();
   for (const section of DUDU_PAGE_SECTIONS) {

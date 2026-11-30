@@ -56,7 +56,7 @@ test('what happens in a collector\'s own conversation is never told as a change:
     assert.deepEqual(sent, [], 'the turns of a collection change nothing a phone shows');
     changes.sessionChanged('dudu-assistant-0000conversation', attention(1));
     mock.timers.tick(1000);
-    assert.deepEqual(sent, [1], 'the conversation with 嘟嘟 is still told');
+    assert.deepEqual(sent, [1], 'the conversation with 嗨嗨 is still told');
     changes.close();
   } finally { mock.timers.reset(); }
 });

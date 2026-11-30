@@ -1,4 +1,4 @@
-// The widgets 嘟嘟 ships: the declarations (names, sizes, what each reads) come from the one table the plugin process also reads;
+// The widgets 嗨嗨 ships: the declarations (names, sizes, what each reads) come from the one table the plugin process also reads;
 // the components are ours. A widget without a component yet is not offered.
 import { BUILT_IN_WIDGETS } from '../../../assistant/dashboard/widgets.mjs';
 import { CollectorCard } from './CollectorCard.jsx';

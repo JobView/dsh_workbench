@@ -3,15 +3,15 @@ import { validatePluginWidget } from '../../../assistant/dashboard/widgets.mjs';
 import * as widgetUi from '../../widget-ui.mjs';
 import { defineWidget } from '../../widget.mjs';
 
-// The widgets 嘟嘟 writes (assistant/widgets/local.mjs): one ES module per file in <project folder>/widgets. A file default-exports a function that gets
-// { React, h, defineWidget, Frame, Row, Empty, Badge, WidgetNumber, ProgressBar } and returns what defineWidget returns. It is loaded here, in 嘟嘟's own
+// The widgets 嗨嗨 writes (assistant/widgets/local.mjs): one ES module per file in <project folder>/widgets. A file default-exports a function that gets
+// { React, h, defineWidget, Frame, Row, Empty, Badge, WidgetNumber, ProgressBar } and returns what defineWidget returns. It is loaded here, in 嗨嗨's own
 // interface, and registered into the same `dudu.widget` slot that the built-in widgets and a plugin's widgets use, so the add list, the board, the
 // error boundary and the layout treat it like any other. No plugin is installed. The id is made from the file name, so a file cannot clash with another.
 const API = Object.freeze({ React, h: React.createElement, defineWidget, ...widgetUi });
 const POLL_MS = 5000;
 
 /**
- * `list()` -> { widgets: [{ name, stamp }] }, `report(entries)` tells the host how loading went (it writes widgets/status.json for 嘟嘟),
+ * `list()` -> { widgets: [{ name, stamp }] }, `report(entries)` tells the host how loading went (it writes widgets/status.json for 嗨嗨),
  * `fileUrl(name, stamp)` is the address of a file's text, `slots` is the client's slot registry. `importer` is the module loader (a test passes its own).
  */
 export function createLocalWidgets({ slots, list, report, fileUrl, importer = (url) => import(url), api = API }) {

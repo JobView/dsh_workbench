@@ -1,5 +1,5 @@
-// 嘟嘟's own skills: skills/<name>/SKILL.md (docs/assistant.md 3.5). Ways of working it learned (when to use, how, which operation
-// of which connector), written as plain text. They are for 嘟嘟 only: the skills of Claude Code, ChatGPT and the other agents live
+// 嗨嗨's own skills: skills/<name>/SKILL.md (docs/assistant.md 3.5). Ways of working it learned (when to use, how, which operation
+// of which connector), written as plain text. They are for 嗨嗨 only: the skills of Claude Code, ChatGPT and the other agents live
 // on their side and are never read or changed here.
 //
 //   const skills = createSkills({ files, now = Date.now });

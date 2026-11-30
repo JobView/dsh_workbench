@@ -23,7 +23,7 @@ function SkillDetail({ request, name, onBack, onDelete, problem }) {
   );
 }
 
-/** 嘟嘟's own skills (text only, made by its tidy): read one, delete one. The agents' skills are theirs, not here. */
+/** 嗨嗨's own skills (text only, made by its tidy): read one, delete one. The agents' skills are theirs, not here. */
 export function SkillsSection({ request }) {
   const list = useLoaded(request, 'skills/list');
   const [name, setName] = useState(null);

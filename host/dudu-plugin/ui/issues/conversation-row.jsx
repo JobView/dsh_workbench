@@ -1,6 +1,6 @@
 import { T } from '../strings.js';
 
-/** The issue a conversation entry stands for, with the entry's own state laid over it; 嘟嘟's own conversation has no issue and is made one here. */
+/** The issue a conversation entry stands for, with the entry's own state laid over it; 嗨嗨's own conversation has no issue and is made one here. */
 export const issueOf = entry => entry.issue ? {
   ...entry.issue, pinned: entry.pinned, sessionState: entry.sessionState, receivedAt: entry.receivedAt,
 } : { id: 'assistant', title: T.brand, agent: 'dudu', session: 'assistant', pinned: entry.pinned };

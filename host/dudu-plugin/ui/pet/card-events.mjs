@@ -1,4 +1,4 @@
-// How a card of 嘟嘟's chat shows in the thread: it is its command's two events (host/assistant/home/cards.mjs). The run says which card and where it stands (its sequence number, which is also
+// How a card of 嗨嗨's chat shows in the thread: it is its command's two events (host/assistant/home/cards.mjs). The run says which card and where it stands (its sequence number, which is also
 // where it sorts among the messages); the done says it was made. The two can arrive in different reads of the thread, so what the run said is kept in `memory` (the same Map the reads keep for
 // tool calls) until the done comes.
 export const CARD_COMMAND = 'dudu-card';

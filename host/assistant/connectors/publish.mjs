@@ -1,6 +1,6 @@
-// Gives the connected MCP connectors to DSH, so that their tools are in every session of the owner and not only in a collection of 嘟嘟 (docs/assistant.md 3.1,
+// Gives the connected MCP connectors to DSH, so that their tools are in every session of the owner and not only in a collection of 嗨嗨 (docs/assistant.md 3.1,
 // "连上之后"). It is what a DSH plugin that mounts one MCP server does (dsh-notion-mcp, for one), done by the connector itself: the sign-in, keeping the token fresh and
-// letting go are 嘟嘟's, and no other plugin is needed.
+// letting go are 嗨嗨's, and no other plugin is needed.
 //
 // DSH's own MCP client (`@deepseek-ai/dsh-mcp-client`, in every DSH) is a plugin that runs one server: it connects, lists and calls the tools (as `mcp__<name>__<tool>`),
 // reconnects, shows images and asks the permission DSH asks. Mounting it is `mount(config)`, which hands back what ends it; the plugin gives this file that function. The

@@ -13,7 +13,7 @@ import { OarResident } from './oar-resident.mjs';
 // A harness's models are read from the harness itself: a process of its own, and for most of them a trip to the vendor's servers.
 // What was read is kept for good (on disk, `modelCache`, so that a restart finds it) and served as it is, however old; ASKING for it never starts a reading, and neither does a session that
 // starts on the harness (owner, 2026-11-27: with Claude selected, a menu must not wake Codex or Antigravity; read anew only when a person asks). DSH's catalog asks every harness at once, whoever
-// asks (its first load, the phone, 嘟嘟's own lookups), and for Antigravity a reading is a conversation left in its own store (about two hundred a day, 745 in four days). A harness is read
+// asks (its first load, the phone, 嗨嗨's own lookups), and for Antigravity a reading is a conversation left in its own store (about two hundred a day, 745 in four days). A harness is read
 // when nothing is known of it yet (and again, after RETRY_MS and twice as long each time, while it cannot say), when it was updated (another version or path than the one that was read), and when
 // someone made the list stale on purpose (`refreshModels`: Settings > Providers > Detect, a changed setting).
 // Only the very first ask of a harness that has nothing kept waits, and then at most FIRST_WAIT_MS: DSH's model catalog waits for every harness at once, and one that cannot reach its servers takes

@@ -45,7 +45,7 @@ export const TEXT = {
     transport: 'transport must be stdio or http.',
     args: 'args must be a list of up to 50 pieces of text.',
     argSecret: 'This holds a secret as plain text; give it through env as { "secret": "<reference>" }.',
-    envBlocked: (name) => `${name} changes how programs load code or connect, so Dudu cannot set it.`,
+    envBlocked: (name) => `${name} changes how programs load code or connect, so HiHi cannot set it.`,
     cwd: 'cwd must be an absolute path.',
     url: 'url must be an http or https address.',
     urlHttps: 'Use an https address (http is only for this computer).',
@@ -64,7 +64,7 @@ export const TEXT = {
     id: 'id must be 1 to 24 lowercase letters, digits or hyphens.',
     needId: 'Give the connector an id (lowercase letters, digits and hyphens).',
     input: 'The input must be an object.',
-    ownerOnly: (key) => `${key} is yours to set; Dudu cannot.`,
+    ownerOnly: (key) => `${key} is yours to set; HiHi cannot.`,
   },
 
   template: {
@@ -114,7 +114,7 @@ export const TEXT = {
     noConnector: (id) => `There is no connector "${id}".`,
     broken: (id, line, reason) => `The entry "${id}" on line ${line} cannot be used: ${reason}`,
     exists: (id) => `There is already a connector "${id}".`,
-    notDudu: (id) => `"${id}" is not Dudu's entry; Dudu cannot change or remove it.`,
+    notDudu: (id) => `"${id}" is not HiHi's entry; HiHi cannot change or remove it.`,
     isOn: (id) => `"${id}" is on. It has to be turned off before its settings can change.`,
     notNeeded: 'Nothing to change.',
     problems: (items) => items.join(' '),

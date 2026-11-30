@@ -88,7 +88,7 @@ const deepSleepAfter = Number(process.env.DUDU_DEEP_SLEEP_MS) > 0 ? Number(proce
 
 // Capture the loaded package once, so an old runtime cannot report newly installed files as its own.
 const runtimeIdentity = await desktopPackageIdentity(dirname(fileURLToPath(import.meta.url)));
-// What 嘟嘟 needs to write a widget travels in this package: the guide next to index.mjs.
+// What 嗨嗨 needs to write a widget travels in this package: the guide next to index.mjs.
 const widgetKit = { guide: join(dirname(fileURLToPath(import.meta.url)), 'WIDGETS.md') };
 
 
@@ -111,7 +111,7 @@ function registerRoute(ctx, spec) {
   return () => { routes.delete(spec.path); return dispose?.(); };
 }
 
-/** One action of the desktop interface, run for a page of 嘟嘟's own on the phone: the handler's answer, with its status. */
+/** One action of the desktop interface, run for a page of 嗨嗨's own on the phone: the handler's answer, with its status. */
 async function runRoute(action, body) {
   const handler = routes.get(`/api/dudu/${action}`);
   if (!handler) return { status: 404, body: { error: 'Not found' } };
@@ -151,7 +151,7 @@ async function startProviders(ctx, folder, assignment) {
   const sessionDiagnostics = createSessionDiagnostics(folder);
   assignment.sessionDiagnostics = sessionDiagnostics;
   const links = await step('providers.links', () => createLinkStore(folder));
-  // The cron tools Claude is given in place of its own (providers/cron-tools.mjs): jobs are tasks of Dudu that send their prompt into the conversation that made them. The tasks start after the providers, so they are asked for per call.
+  // The cron tools Claude is given in place of its own (providers/cron-tools.mjs): jobs are tasks of HiHi that send their prompt into the conversation that made them. The tasks start after the providers, so they are asked for per call.
   const sessionTools = createSessionTools({
     tasks: () => assignment.tasks,
     question: {
@@ -228,7 +228,7 @@ async function startProviders(ctx, folder, assignment) {
   assignment.heldRuns = providers.heldRuns; // the runs that are kept after a turn: deep sleep lets go of the conversations that are no issue's too
   // 重启会话 (owner, 2026-11-23, pick A of .local/designs/session-restart-2026-11-23): the conversation's agent process is closed now, and the next
   // message starts a new one that resumes it (with the agent's current environment variables). One that works is left alone. The menu of the
-  // conversation list and Dudu's `sessions/restart` are this one handler.
+  // conversation list and HiHi's `sessions/restart` are this one handler.
   assignment.restartSession = async ({ session } = {}) => {
     const id = /^dsh:(.+)$/su.exec(typeof session === 'string' ? session : '')?.[1];
     if (!id || id.startsWith('dudu-assistant-')) return { outcome: 'needs_clarification', code: 'invalid_session' };
@@ -312,7 +312,7 @@ async function startProviders(ctx, folder, assignment) {
   };
 }
 
-// The issues of 嘟嘟 (docs/assistant.md): one SQLite file in the plugin's state folder, served to the desktop interface.
+// The issues of 嗨嗨 (docs/assistant.md): one SQLite file in the plugin's state folder, served to the desktop interface.
 // `assignment` is the issues' hooks into the sessions they are given to; startAssignment fills it in once the store is open.
 async function startIssues(ctx, folder, assignment = {}) {
   const issues = createIssues({ file: join(folder, 'assistant', 'issues.db'), lifecycleState: (key) => assignment.sessionState?.(key) ?? assignment.snapshots?.stateOf(key) ?? null,
@@ -328,7 +328,7 @@ async function startIssues(ctx, folder, assignment = {}) {
     if (!current?.project?.path || current.agent !== issue.agent || current.session !== issue.session) return { outcome: 'needs_clarification' };
     const target = await assignment.loadIssueSession?.(current) ?? current;
     const content = typeof attachments === 'function' ? await attachments(target.session?.replace(/^dsh:/, '')) : attachments;
-    // A line written in 嘟嘟's chat comes into that thread as a line of the group, and its answer when it comes (home/group.mjs): what the session does next is watched before the line goes.
+    // A line written in 嗨嗨's chat comes into that thread as a line of the group, and its answer when it comes (home/group.mjs): what the session does next is watched before the line goes.
     const waiting = chat ? assignment.group?.expect(target.session) ?? null : null;
     let sent;
     try { sent = await (assignment.forward?.(target, text, content) ?? { outcome: 'error' }); }
@@ -341,7 +341,7 @@ async function startIssues(ctx, folder, assignment = {}) {
     }
     return sent;
   };
-  // The pictures sent with a line of 嘟嘟's chat are kept in DSH's store, as an issue's are, so that the thread shows them in the line's own bubble (owner, 2026-11-22:
+  // The pictures sent with a line of 嗨嗨's chat are kept in DSH's store, as an issue's are, so that the thread shows them in the line's own bubble (owner, 2026-11-22:
   // 「把消息和一起发的图片绑定在一个消息框里边」). A DSH that cannot keep them leaves the line as it was: its words, and how many files went with them.
   const keepPictures = async (content) => {
     const images = (Array.isArray(content) ? content : []).filter((part) => part?.type === 'image' && typeof part.data === 'string');
@@ -534,7 +534,7 @@ async function startAssignment(ctx, folder, assignment) {
   const boardAnnounce = createBoardAnnounce({
     announce: (event) => assignment.announcePhones?.(event),
     conversationOf: (sessionId) => {
-      if (sessionId === assignment.conversation?.state()?.sessionId) return { id: 'assistant', title: '嘟嘟' };
+      if (sessionId === assignment.conversation?.state()?.sessionId) return { id: 'assistant', title: '嗨嗨' };
       const issue = assignment.issues?.findBySession(`dsh:${sessionId}`)?.issue;
       return issue ? { id: `issue:${issue.id}`, title: issue.title } : null;
     },
@@ -562,7 +562,7 @@ async function startAssignment(ctx, folder, assignment) {
     // A turn began or ended, a question or an answer was recorded: the phones read the board again now, not at their next poll.
     assignment.boardSessionChanged?.(session.id, attention);
   }, { global: true });
-  // A change of an issue (its title, status, agent), made on the desktop or by Dudu, is one more thing the phones' board shows.
+  // A change of an issue (its title, status, agent), made on the desktop or by HiHi, is one more thing the phones' board shows.
   const stopIssueChanges = assignment.issues?.onChange?.(() => assignment.boardChanged?.());
   assignment.sessionHistoryAppended = (id, events) => {
     // Cold native imports append through persistence, without publishing a live session/event.
@@ -708,7 +708,7 @@ async function startAssignment(ctx, folder, assignment) {
   };
 }
 
-// 嘟嘟's own state (docs/assistant.md 2, 3.5, 3.6): the project folder with its Markdown files, the settings, the memory, the
+// 嗨嗨's own state (docs/assistant.md 2, 3.5, 3.6): the project folder with its Markdown files, the settings, the memory, the
 // connectors and the collectors, and the calls the settings page makes on them. A project folder that cannot be opened turns off the memory,
 // the connectors and the collectors only (the settings page says why); the rest of the plugin runs.
 /** A service DSH may not have: reading it from the context of a plugin that did not inject it throws, so it is null then. */
@@ -771,9 +771,9 @@ async function startDispatch(ctx, folder, assignment) {
   assignment.llm = llm;
   assignment.collectSource = createSourceCollector(ctx, {
     folder: () => assignment.assistant?.folder, file: join(folder, 'assistant', 'collect-sessions.json'),
-    permission: () => assignment.assistant?.settings?.value('conversation')?.permission, // the permission the owner chose for 嘟嘟's sessions
+    permission: () => assignment.assistant?.settings?.value('conversation')?.permission, // the permission the owner chose for 嗨嗨's sessions
     model: () => assignment.assistant?.settings?.value('conversation')?.model, // and the model: a collection asks for none
-    connections: () => assignment.assistant?.connections ?? null, // the MCP servers 嘟嘟 has connected itself
+    connections: () => assignment.assistant?.connections ?? null, // the MCP servers 嗨嗨 has connected itself
   });
   // The collection sessions made before each collector kept one are folded away once, a little after start (they are in DSH's list, not in the file).
   const tidying = setTimeout(() => { assignment.collectSource?.tidy?.().catch(() => {}); }, 30_000);
@@ -803,7 +803,7 @@ async function startDispatch(ctx, folder, assignment) {
   });
   assignment.issueTidy = tidy;
 
-  // One collection: the collector is read and what it brought is kept in the inbox, and nothing else (owner, 2026-11-05: 嘟嘟 makes no issue from it). The scheduler queues them.
+  // One collection: the collector is read and what it brought is kept in the inbox, and nothing else (owner, 2026-11-05: 嗨嗨 makes no issue from it). The scheduler queues them.
   const collectOne = (id) => dispatch.intake({ only: [id] });
   const scheduler = createScheduler({
     list: () => assignment.assistant?.collectors?.dudu.list().collectors?.map((entry) => ({ id: entry.id, frequency: entry.frequency })) ?? [],
@@ -891,7 +891,7 @@ async function startTasks(ctx, folder, assignment) {
       try { saved = ctx.sessionProjections?.stateOf(agent.session, 'modelSelection'); } catch { saved = undefined; }
       return saved?.next ?? saved?.pending ?? saved?.lastUsed ?? agent?.options;
     },
-    // The tasks 嘟嘟 does itself run in conversations of their own that the assistant's conversation makes (it starts after the tasks, so it is asked for when a task needs it).
+    // The tasks 嗨嗨 does itself run in conversations of their own that the assistant's conversation makes (it starts after the tasks, so it is asked for when a task needs it).
     dudu: () => assignment.conversation?.taskRuns ?? null });
   let tasks;
   try { tasks = createTasks({ file: join(folder, 'assistant', 'tasks.db'), ...host }); }
@@ -911,7 +911,7 @@ async function startConversation(ctx, folder, assignment) {
   const dsh = createDshSessions(ctx, { historyFacts: assignment.historyFacts });
   // The latest message of each issue's session, fed by what DSH says of every live session (home/latest.mjs), and the lines of the group chat (home/group.mjs): the owner's @ messages to issues
   // and their answers come into the thread as commands of the conversation.
-  // 嘟嘟's own session is kept too: what the owner types to it is what its row in the chat list shows (the `@` lines are the group's: `group.ownLine()`).
+  // 嗨嗨's own session is kept too: what the owner types to it is what its row in the chat list shows (the `@` lines are the group's: `group.ownLine()`).
   const latest = createLatest({
     file: join(folder, 'assistant', 'latest.json'),
     relevant: (sessionId) => Boolean(assignment.issues?.findBySession(`dsh:${sessionId}`)) || sessionId === assignment.conversation?.state()?.sessionId,
@@ -926,7 +926,7 @@ async function startConversation(ctx, folder, assignment) {
     sessions: () => assignment.sessions,
     say: (kind, record) => assignment.conversation.say(kind, record),
   });
-  // The owner's `@` line to an issue is what they said last to 嘟嘟 (its row in the chat list): the phones read the board again when one comes into the thread.
+  // The owner's `@` line to an issue is what they said last to 嗨嗨 (its row in the chat list): the phones read the board again when one comes into the thread.
   const stopGroupBoard = group.onChange((commandId) => { if (group.get(commandId)?.kind === 'at') assignment.boardChanged?.(); });
   const cards = createCards({
     file: join(folder, 'assistant', 'cards.json'),
@@ -992,7 +992,7 @@ async function startConversation(ctx, folder, assignment) {
       } catch (error) { return Response.json({ outcome: 'error', message: error.message }, { headers: { 'cache-control': 'no-store' } }); }
     },
   });
-  // The widgets 嘟嘟 writes (assistant/widgets/local.mjs): the interface lists the folder, loads each file as a module and reports how that went.
+  // The widgets 嗨嗨 writes (assistant/widgets/local.mjs): the interface lists the folder, loads each file as a module and reports how that went.
   const disposers = [
     route('widgets', conversationOperations.widgets),
     route('widgets-report', conversationOperations['widgets-report']),
@@ -1013,7 +1013,7 @@ async function startConversation(ctx, folder, assignment) {
     // The quick buttons of the chat: a card is made as a command of the conversation (no model); the page asks for the contents of the ones it has read by their command ids.
     route('card', conversationOperations.card),
     route('cards', conversationOperations.cards),
-    // Hiding a line of the thread (the owner's 删除: only what the interface shows; the session's log and what 嘟嘟 was told stay) and which lines are hidden.
+    // Hiding a line of the thread (the owner's 删除: only what the interface shows; the session's log and what 嗨嗨 was told stay) and which lines are hidden.
     route('hide', conversationOperations.hide),
     route('hidden', conversationOperations.hidden),
     // What dudu says by itself beside the pet; read from the issues, with no model.
@@ -1097,7 +1097,7 @@ async function startPhoneControl(ctx, config, dshHome, folder, assignment) {
   try {
     const rpc = createTypertRpcAdapter({ gateway: ctx.typertGateway, peer, diagnostics });
     const dshFrontend = createDshMobileFrontend({ clientModules: ctx.clientModules });
-    // 嘟嘟's own pages (its settings, in the web view) are served by the plugin itself; every other page is DSH's.
+    // 嗨嗨's own pages (its settings, in the web view) are served by the plugin itself; every other page is DSH's.
     const duduPages = createDuduPages({ assets: (name) => readFile(new URL(`./dist/phone/${name}`, import.meta.url)), call: runRoute });
     const frontend = {
       document: (descriptor) => (descriptor.kind === 'dudu' ? duduPages.document(descriptor) : dshFrontend.document(descriptor)),
@@ -1201,7 +1201,7 @@ async function startPhoneControl(ctx, config, dshHome, folder, assignment) {
   }
   try { await writeDesktopRuntime(folder, runtimeIdentity, control.state().port); }
   catch { console.warn('[leng-hihi] Could not save the local runtime receipt.'); }
-  console.info(`[leng-hihi] Ready on port ${control.state().port}. Open the 嘟嘟 page, then Settings > 手机控制 to pair.`);
+  console.info(`[leng-hihi] Ready on port ${control.state().port}. Open the 嗨嗨 page, then Settings > 手机控制 to pair.`);
   return async () => {
     delete assignment.phoneOperations;
     delete assignment.boardChanged;
@@ -1238,7 +1238,7 @@ export async function apply(ctx, config = {}) {
   const stopNames = [];
   const keep = (name, stop) => { stops.push(stop); stopNames.push(name); };
   const assignment = {};
-  // The same requests serve Desktop, native phones and explicit Dudu session
+  // The same requests serve Desktop, native phones and explicit HiHi session
   // operations. Their lifetime does not depend on phone control being available.
   assignment.questionBridge = createNativeQuestions({
     events: ctx,

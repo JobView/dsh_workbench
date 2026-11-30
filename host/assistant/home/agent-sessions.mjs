@@ -1,4 +1,4 @@
-// The sessions 嘟嘟 starts for issues: DSH sessions that are given a folder, an access mode and a first message, and are
+// The sessions 嗨嗨 starts for issues: DSH sessions that are given a folder, an access mode and a first message, and are
 // followed until they ask, end or fail. docs/assistant.md 3.3 and 3.4. It never imports DSH: `dsh` is the adapter of
 // ./dsh-sessions.mjs (or a stand-in in tests), a set of plain functions.
 //
@@ -415,7 +415,7 @@ export function createAgentSessions({ dsh, now = Date.now, log = console } = {})
       listeners.clear();
       textListeners.clear();
       // A question nobody will answer must not hold a turn for ever: the adapter gives it to DSH's own window, or ends it.
-      for (const entry of entries.values()) for (const waiter of entry.waiters.splice(0)) waiter.reject(new Error('嘟嘟 stopped before the question was answered.'));
+      for (const entry of entries.values()) for (const waiter of entry.waiters.splice(0)) waiter.reject(new Error('嗨嗨 stopped before the question was answered.'));
     },
   };
 }

@@ -1,4 +1,4 @@
-// 嘟嘟's own pages for the phone's web view (owner, 2026-11-07): its settings pages, one section to a page. The pages themselves are the desktop interface's settings sections, built
+// 嗨嗨's own pages for the phone's web view (owner, 2026-11-07): its settings pages, one section to a page. The pages themselves are the desktop interface's settings sections, built
 // into a script of their own (scripts/build-client.mjs, buildPhonePages) that runs outside DSH's web interface; the plugin serves them from here, under the same scoped, authenticated
 // page address as DSH's pages (web-page-http.mjs) and answers the few plugin actions they ask for, nothing else.
 //
@@ -10,7 +10,7 @@ import { nativeLocale, resolveNativeLocale } from './native-locale.mjs';
 
 export const DUDU_PAGE_SECTIONS = Object.freeze(['general', 'statuses', 'connectors', 'collectors', 'rules', 'memory', 'skills']);
 
-// What the settings pages use: 嘟嘟's settings, the workflow statuses, the connectors, the collectors, the rules, the memory and the skills. Nothing of pairing (a page never gets
+// What the settings pages use: 嗨嗨's settings, the workflow statuses, the connectors, the collectors, the rules, the memory and the skills. Nothing of pairing (a page never gets
 // the phone's credentials or the computer's pairing code), and nothing that works on the computer's own folders, windows or files.
 const ACTIONS = Object.freeze([
   /^assistant\/(?:settings|conversation-settings|state)$/u,
@@ -35,7 +35,7 @@ const page = (section, locale) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>${locale === 'en' ? 'Dudu' : '嘟嘟'}</title>
+<title>${locale === 'en' ? 'HiHi' : '嗨嗨'}</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="settings.css">
 <style>

@@ -10,9 +10,9 @@
 //          another day can be linked to them
 //   gate   a note is written only if the owner asked in so many words (the model says so AND a cited owner turn says "记一下",
 //          "remember that" ...) or the OWNER said it on 2 different days; a skill needs the owner in 2 different conversations
-//          (session + day). Turns of 嘟嘟 can be cited as context but never count as evidence, and at least one owner turn must
+//          (session + day). Turns of 嗨嗨 can be cited as context but never count as evidence, and at least one owner turn must
 //          be among a note's sources. Only an owner turn that shares a word with the note counts as evidence (so an unrelated "嗯" of
-//          the owner cannot be cited as cover). This is what keeps something 嘟嘟 relayed from a session from becoming memory
+//          the owner cannot be cited as cover). This is what keeps something 嗨嗨 relayed from a session from becoming memory
 //   merge  new, corroborate (adds sources), refine (new text), supersede (the old entry is marked superseded in place and the
 //          new one is added; no contradicting second entry); an unclear conflict is a question for the owner, not a change.
 //          An entry's `since` is the day the owner first said it (the earliest turn that counts as evidence), not the day of the run
@@ -34,7 +34,7 @@ export const EXPLICIT = /记一下|记住|记着|记下|帮我记|请记|别忘�
 // Words written into the owner's files (the day's notes and the reviews): plain ones (reviewed in the owner's style, 2026-10-31).
 export const WORD = { new: '新增', corroborate: '又提到', refine: '补充', supersede: '改成', skill: '新增技能', ask: '待确认', staged: '暂存', remembered: '记下', edited: '修改', undone: '已撤销' };
 
-const SYSTEM = `You maintain the long-term memory of a personal assistant called 嘟嘟 (dudu). The user message is one JSON object:
+const SYSTEM = `You maintain the long-term memory of a personal assistant called 嗨嗨 (dudu). The user message is one JSON object:
 - today: the date.
 - entries: what the memory holds now. id, file (USER = the owner's preferences and habits, MEMORY = facts and decisions), since, text.
 - waiting: notes seen before that are not in the memory yet. id, file, text, days (when they were seen), src (turn ids).

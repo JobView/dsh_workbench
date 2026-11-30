@@ -54,7 +54,7 @@ function RuleFile({ request, name, text, projectFolder, reload }) {
   );
 }
 
-/** The owner edits TRIAGE.md and ASSIGN.md here; Dudu can only read them. */
+/** The owner edits TRIAGE.md and ASSIGN.md here; HiHi can only read them. */
 export function RulesSection({ request }) {
   const state = useLoaded(request, 'rules/get');
   return (

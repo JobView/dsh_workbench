@@ -35,7 +35,7 @@ function useRecognized(request, text) {
 }
 
 /**
- * The page of one box: whatever the owner puts in it (an address, a command, a file of servers, or a sentence on how to read), Dudu takes it for something
+ * The page of one box: whatever the owner puts in it (an address, a command, a file of servers, or a sentence on how to read), HiHi takes it for something
  * and says what under the box, so that no kind is asked. Only what the box turns out to need is asked after it: a name, a token, an environment variable.
  */
 export function CustomConnector({ request, onBack, onAdded }) {

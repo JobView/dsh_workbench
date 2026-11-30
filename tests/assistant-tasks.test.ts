@@ -400,7 +400,7 @@ test('assistant tools and authenticated native task methods share one revisioned
   } finally { await tasks.close(); }
 });
 
-test('a task of 嘟嘟 needs no project and no existing conversation, whatever project comes with it is not kept, and every other provider still needs one', async () => {
+test('a task of 嗨嗨 needs no project and no existing conversation, whatever project comes with it is not kept, and every other provider still needs one', async () => {
   const tasks = createTasks({ file: ':memory:', now: () => at, log: quiet, deliver: async () => ({}) });
   try {
     const dudu = { ...base(), agent: 'dudu', project: null, target: { mode: 'new' } };
@@ -417,7 +417,7 @@ test('a task of 嘟嘟 needs no project and no existing conversation, whatever p
   } finally { await tasks.close(); }
 });
 
-test('嘟嘟 is the first provider of the task options, and its tasks go to its own runner and not to a workspace', async () => {
+test('嗨嗨 is the first provider of the task options, and its tasks go to its own runner and not to a workspace', async () => {
   let runner: any = {
     validate: async () => {},
     deliver: async (_task: any, _run: any, checkpoint: any) => { await checkpoint('dudu-assistant-task-1', { provider: 'deepseek', model: 'flash' }); return { sessionId: 'dudu-assistant-task-1', workspaceId: null }; },
@@ -434,7 +434,7 @@ test('嘟嘟 is the first provider of the task options, and its tasks go to its 
   const checkpoints: any[] = [];
   assert.deepEqual(await host.deliver(task, { id: 'r1' }, async (...args: any[]) => { checkpoints.push(args); }), { sessionId: 'dudu-assistant-task-1', workspaceId: null });
   assert.equal(checkpoints.length, 1);
-  runner = null; // the conversation is not open: nothing of 嘟嘟 can run
+  runner = null; // the conversation is not open: nothing of 嗨嗨 can run
   assert.equal((await host.options({ includeSessions: false })).providers[0].available, false);
   await assert.rejects(host.deliver(task, { id: 'r2' }, async () => {}), (error: any) => error.code === 'provider_unavailable' && error.beforeSend === true);
   await assert.rejects(host.validate(task), (error: any) => error.code === 'provider_unavailable');

@@ -31,8 +31,8 @@ const CSP = `default-src 'none'; style-src 'sha256-${createHash('sha256').update
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // The two sentences were approved as written (owner's sketch, 2026-11-06). `name` is shown as text, never as markup.
-export const okText = (name) => `已连接 ${name}。可以回到嘟嘟了。`;
-export const failText = (name) => `没有连上 ${name}。回到嘟嘟，再点一次“授权”。`;
+export const okText = (name) => `已连接 ${name}。可以回到嗨嗨了。`;
+export const failText = (name) => `没有连上 ${name}。回到嗨嗨，再点一次“授权”。`;
 
 export function renderPage(text, status) {
   const safe = escapeHtml(text);

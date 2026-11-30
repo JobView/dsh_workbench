@@ -91,7 +91,7 @@ function filterRow(issue) {
   };
 }
 
-/** An issue as the app's rows have it. The cards of 嘟嘟's chat (assistant/home/cards.mjs) list issues in this very shape. */
+/** An issue as the app's rows have it. The cards of 嗨嗨's chat (assistant/home/cards.mjs) list issues in this very shape. */
 export function boardRow(issue) {
   const sessionId = sessionIdOf(issue.session);
   return {

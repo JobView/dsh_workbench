@@ -162,7 +162,7 @@ export function createInboxApi({ issues, collectors = () => null, forward = null
   }
 
   /**
-   * The search page's 收件箱 range, for the phone, the Desktop and Dudu (home/search.mjs): the records whose title, text or sender hold the words of `q` (newest first), or, with no words,
+   * The search page's 收件箱 range, for the phone, the Desktop and HiHi (home/search.mjs): the records whose title, text or sender hold the words of `q` (newest first), or, with no words,
    * the newest records of both tabs; `state` ('todo' | 'done') and `connector` (ids) narrow either. -> { outcome, total, names: { id: name }, items: [card] } where a card whose text holds the words
    * and whose title does not has `snippet`, a line of that text. Not one of the interface's own actions (no `CALLS` entry): the search is its own operation, `search/query`.
    */
@@ -210,7 +210,7 @@ export function createInboxApi({ issues, collectors = () => null, forward = null
         ...card(record, known, summaries), text: record.text, ...(messages ? { messages } : {}), context: record.context, more: record.more, reason: record.reason, cleared: record.cleared, truncated: record.truncated,
         completing: jobs.get(record.id)?.running === true, completeError: jobs.get(record.id)?.error ?? null,
       },
-      // What an issue made of the record starts with (the page puts it in its New issue dialog): the same line of origin 嘟嘟 writes.
+      // What an issue made of the record starts with (the page puts it in its New issue dialog): the same line of origin 嗨嗨 writes.
       draft: { title: clip(record.title, 300), brief: `${clip(record.text, 4000).trimEnd()}${where}`.trim(), sourceRef: `${record.connector}:${record.sourceId}` },
     };
   }

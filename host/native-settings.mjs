@@ -1,5 +1,5 @@
 import { nativeLabels, nativeLocale, nativeText } from './native-locale.mjs';
-// 嘟嘟's own settings for the phone, drawn by the app itself (owner, 2026-11-07: "嘟嘟自己的设置不用 webview 用原生实现"). The plugin describes a page, the app draws it with its own controls, and what the
+// 嗨嗨's own settings for the phone, drawn by the app itself (owner, 2026-11-07: "嗨嗨自己的设置不用 webview 用原生实现"). The plugin describes a page, the app draws it with its own controls, and what the
 // person changes goes back here: the actions are the desktop interface's (`assistant/settings`, `issues/status-update`, `collectors/add`…), the same list the web pages were allowed
 // (phone-pages.mjs), asked through `call`. The words are the desktop interface's (ui/strings.js, `settings`), copied, not new.
 //
@@ -7,7 +7,7 @@ import { nativeLabels, nativeLocale, nativeText } from './native-locale.mjs';
 //   settings.act  { section, target?, name, args?, value?, values? } -> { outcome, message?, page?, back?, toast?, recognized? }
 //   settings.data { section, target? }                          -> { outcome: 'success', data: { '<action>': values } }
 //
-// An app that draws the pages itself (owner, 2026-11-21: 「整个嘟嘟设置，包括打开里面的都可以写死，包括里面的条目，从 api 获取的是值，而不是布局」) asks `settings.data` instead of `settings.page`: the layout is the app's,
+// An app that draws the pages itself (owner, 2026-11-21: 「整个嗨嗨设置，包括打开里面的都可以写死，包括里面的条目，从 api 获取的是值，而不是布局」) asks `settings.data` instead of `settings.page`: the layout is the app's,
 // what comes from here is the values, the answers of the actions the page below is built from (`READS`), cut down to the fields a page reads (`FIELDS`). `settings.act` is the same for both; the
 // `recognized` that `recognize` answers with is the values of the add-connector preview. A plugin without `settings.data` is an older one: the app falls back to `settings.page` then.
 //
@@ -219,7 +219,7 @@ export function createNativeSettings({ call }) {
       { header: nativeText('项目文件夹'), rows: [row({
         id: 'folder', title: state.projectFolder ?? nativeText('项目文件夹没能打开。'), mono: Boolean(state.projectFolder), ...(state.isDefault ? { detail: nativeText('默认') } : {}), ...(state.projectFolder ? {} : { tone: 'bad' }),
       })] },
-      { header: nativeText('嘟嘟 · 默认'), rows: [
+      { header: nativeText('嗨嗨 · 默认'), rows: [
         { id: 'model', kind: 'choice', title: nativeText('模型'), selected: current ? JSON.stringify([current.provider, current.id]) : '', act: { name: 'conversation', args: { field: 'model' } },
           options: models.map((model) => ({ id: JSON.stringify([model.provider, model.id]), title: model.name, ...((conversation.groups ?? []).length > 1 ? { subtitle: model.group } : {}) })) },
         ...(efforts.length ? [{ id: 'effort', kind: 'choice', title: nativeText('推理等级'), selected: conversation.model?.reasoningEffort ?? current.reasoning.defaultEffort ?? '', act: { name: 'conversation', args: { field: 'effort' } },

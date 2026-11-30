@@ -1,4 +1,4 @@
-// Dudu's user-defined schedules. The collector scheduler deliberately has a different contract.
+// HiHi's user-defined schedules. The collector scheduler deliberately has a different contract.
 import { cronProblem, nextCron, onceAt } from '../schedule/cron.mjs';
 
 const KINDS = new Set(['once', 'interval', 'daily', 'workdays', 'weekly', 'monthly', 'cron']);

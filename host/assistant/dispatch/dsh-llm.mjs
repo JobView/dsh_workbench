@@ -1,4 +1,4 @@
-// The model function of 嘟嘟's dispatch and memory, on DSH's own model service (ctx.llm): one call, the whole answer as text.
+// The model function of 嗨嗨's dispatch and memory, on DSH's own model service (ctx.llm): one call, the whole answer as text.
 //
 //   const llm = createDshLlm(ctx);
 //   await llm([{ role: 'system', content }, { role: 'user', content }], { signal }) -> string
@@ -34,9 +34,9 @@ export function pickModel(catalog, preferred) {
 const textOf = (content) => (typeof content === 'string' ? content : String(content ?? ''));
 
 /**
- * The models DSH has on its plain routes (DeepSeek's): all that 嘟嘟's own work chooses from, in the shape of DSH's catalog. DSH's `modelCatalog()` asks every route, the harnesses too (Claude,
+ * The models DSH has on its plain routes (DeepSeek's): all that 嗨嗨's own work chooses from, in the shape of DSH's catalog. DSH's `modelCatalog()` asks every route, the harnesses too (Claude,
  * Codex, Antigravity...): each answer is a process that may be started for nothing, for Antigravity a conversation left in its own store, and one that cannot reach its servers takes 24 s
- * and holds the whole answer back. So what 嘟嘟 asks for itself it asks of the plain routes only (owner, 2026-11-27: 「嘟嘟自己的查询模型列表的时候只问 deepseek 那几家」). A DSH that cannot be
+ * and holds the whole answer back. So what 嗨嗨 asks for itself it asks of the plain routes only (owner, 2026-11-27: 「嗨嗨自己的查询模型列表的时候只问 deepseek 那几家」). A DSH that cannot be
  * asked route by route gives its catalog, without the harnesses.
  */
 export async function duduCatalog(ctx) {

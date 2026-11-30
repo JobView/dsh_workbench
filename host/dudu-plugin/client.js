@@ -71,7 +71,7 @@ window.__ModuleLoader__.load({
 [data-dudu-session-overlay]{z-index:1100!important}
 /* Match DSH's hidden holding row while its native root waits for background work. Keep its height stable. */
 [data-conversation-session]:has([data-dudu-harness-background]) [data-chat-running]{visibility:hidden;opacity:0}
-/* Only cells with Dudu's portal use the shared logo + lifecycle mark. */
+/* Only cells with HiHi's portal use the shared logo + lifecycle mark. */
 [data-row-key^="session:"]>span:has(>[data-dudu-sidebar-agent])>:not([data-dudu-sidebar-agent]){display:none!important}
 `;
 
@@ -677,7 +677,7 @@ window.__ModuleLoader__.load({
       },
     };
 
-    // ---- The 嘟嘟 panel: the sessions the harnesses on this computer already have ------------------------------------
+    // ---- The 嗨嗨 panel: the sessions the harnesses on this computer already have ------------------------------------
     //
     // A global panel of DSH's sidebar, added the way DSH's own plugins add theirs (a `sidebar.panellist` entry that
     // selects a panel, and a `main` page keyed by the same id). It lists the Claude Code and Codex sessions the plugin
@@ -685,7 +685,7 @@ window.__ModuleLoader__.load({
     // conversation and resumes the harness's own session, and this page then opens it.
 
     const PANEL_ID = 'leng-hihi';   // [FORK] 2026-11-30: the panel's layout id, unique per plugin
-    // The Dudu logo, transparent behind it, as DSH's sidebar draws its icons.
+    // The HiHi logo, transparent behind it, as DSH's sidebar draws its icons.
     const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAP1BMVEUudvI3bug3cOtiYv8AAP84ce0ycbtUqP9VVao/P78Af38zmf8AAAA5dPAA//8zaNoAAAAAAAAAAAAAAAAAAAD5D19zAAAAEHRSTlMSZJ8CAdEEAwMEAgUA/AEUQQBTPQAAAuJJREFUeNrtmt2WqyAMhTeQQNuD8P5vexDbOWP50UK8Oau5mDV1aT53QAgB+IsNX8DqAy54b/LfCwAw//53JA9I7qE0M2utkH+KAggeevkxjYIwByDjf7lPxgUBov6TKX+TAxivlsJAkAIYj9L/ovdBmgG4MkBZwo4wAQhVAasEyABMA8CeZACoNfFq8TfhGkC4FoCrAfEL+LbB/xwiSnYNgGDh8JzFABNEQ/Swr/H9bu39OVQDUgqMyamV0nrNTZ7pyfoUOSMAyN5T2lNMKmsONB+i1b3SdS8LK/CcgmC8VQ0fXTsJSK8/5P5siKyPehmzMwrItVpQRgGZCf8nFNRyTkkAuSn/xwDM+T8EYCb+JxrZzPo/ACBg0v9BiMxkAxwpmA9QXwEhTvvvKrACAnoKiM4IUEqNKjjzCXBMN0YeUxBQmRz1+/vFW/QYApSrLi6m3m2JZ3uduQ0oB6GUnCDurqqA/DmqoTa4c2VFegP2yHTjrRejpoIyQiq4vCDm96fRAzQVlH1oW5DuIve6NKKgaAKuXN+eHg2RrhYFdsq2SgRIjfSiB78r2NJo0r/rQWjXQfoA8rH8aOldGVs8vKWRD+1RABasnf5tgFJ+vagHAJWeofyfsnMpuysETgHSvTEWIxvz2HxQA6xjEbTQfBB8bTLQWmxGI295kbDOfHAxQCBjORqL1NUKLgaQB1/byEKN0JuTlQygVTclL5A4LnxvF2adRIy4U7vuTrVnrVscl5CgUlrWBCBE2U5ULEDcdEc62gExxLPLjz4AhEkBR7tQkyPS2yaU+EJcndmomyDoXRdtVluGCakH0am9TIwN3BX/rYrXUEFNVfw3a3aflwR19O6THfEPi5q6tll9UDfNe92nEJzdh48PDdAqGZqPvOetdjN0KoHyKYBa8frpe6the4vxYw8GuWdEpAqF/rH0A8DrWAJNnquAtQ0XNxgIHdwgGJve2TljHFazBuF7tkUE8Bfa9K2SazMwbgAAAABJRU5ErkJggg==';
     const AGENTS = [{ id: 'all', name: '全部' }, { id: 'claude', name: 'Claude' }, { id: 'codex', name: 'ChatGPT' }];
     const RECENT = 8;   // sessions on the overview itself
@@ -1011,8 +1011,8 @@ window.__ModuleLoader__.load({
             if (target && typeof target === 'object' && target.childSessionId?.startsWith('dudu-native-child-')) {
               target = { ...target, mode: 'one-shot' };
             }
-            // Opened from Dudu's page (the subagent and team lists of its conversation header): the conversation gets the return button, as the expand button's does
-            // (owner, 2026-11-23: 「点击了，就回不到嘟嘟这个界面了」). Dudu's own `selectSession` settles it again after this.
+            // Opened from HiHi's page (the subagent and team lists of its conversation header): the conversation gets the return button, as the expand button's does
+            // (owner, 2026-11-23: 「点击了，就回不到嗨嗨这个界面了」). HiHi's own `selectSession` settles it again after this.
             const fromDudu = ctx.layout.panelInfo?.getSnapshot().activePanelId === PANEL_ID;
             const result = original.call(this, target, ...args);
             if (fromDudu) {
@@ -1218,7 +1218,7 @@ window.__ModuleLoader__.load({
         // The page opens a session in DSH as `{ sessionId, workspaceId }`. One that the plugin started for an issue may have been folded away in
         // the sidebar: the plugin puts it back first, and says which workspace it lives in (DSH ties a session to its folder, and refuses to
         // adopt it into another); it does nothing for a session it does not know.
-        // Use the same host attachment protocol for Dudu's conversation and an explicit @issue delivery.
+        // Use the same host attachment protocol for HiHi's conversation and an explicit @issue delivery.
         const prepareAttachments = async (sessionId, attachments) => {
           const content = [];
           for (const item of attachments) {
@@ -1460,7 +1460,7 @@ window.__ModuleLoader__.load({
           const widgets = (ui?.REGISTRY ?? []).map((widget) => ctx.slots.register({
             name: 'dudu.widget', id: widget.id, label: widget.label,
           }, widget.Component));
-          // The widgets 嘟嘟 writes: files in its project folder, loaded here and registered into the same slot (ui/widgets/local.js). No plugin is installed.
+          // The widgets 嗨嗨 writes: files in its project folder, loaded here and registered into the same slot (ui/widgets/local.js). No plugin is installed.
           const localWidgets = ui?.createLocalWidgets?.({
             slots: ctx.slots,
             list: () => request('assistant/widgets'),
@@ -1472,13 +1472,13 @@ window.__ModuleLoader__.load({
           return () => { for (const stop of widgets) stop(); localWidgets?.close(); conversation(); dispose(); };
         });
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-          name: 'sidebar.panellist', id: PANEL_ID, order: 20, label: () => ui?.T.brand ?? '嘟嘟',
+          name: 'sidebar.panellist', id: PANEL_ID, order: 20, label: () => ui?.T.brand ?? '嗨嗨',
         }, (props) => h(DuduGlyph, { ...props, home: true })));
         function HomeEntry({ inShell = false }) {
           useLanguage();
           const control = useRef(null);
           useEffect(() => followWindowDrag(document, control.current), []);
-          const label = ui?.T.brand ?? '嘟嘟';
+          const label = ui?.T.brand ?? '嗨嗨';
           return h(Tooltip, { label, delayMs: 500 },
             h(Button, {
               ref: control, size: 'sm', variant: 'ghost', className: 'dudu-home-entry',
@@ -1535,7 +1535,7 @@ window.__ModuleLoader__.load({
           document.head.appendChild(style);
           return () => style.remove();
         });
-        // 嘟嘟 is set up in its own settings window (the gear of its page); DSH's Settings has nothing of it.
+        // 嗨嗨 is set up in its own settings window (the gear of its page); DSH's Settings has nothing of it.
         // Phone pages run this same module inside their own frontend; only DSH's own window reports.
         if (!window.__DUDU_PAGE__) {
           ctx.effect(() => ui?.installChatAutoHistory(document));

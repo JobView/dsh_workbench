@@ -997,7 +997,7 @@ function liveStep(state) {
   };
 }
 
-// The contents of a card of 嘟嘟's chat, by the id of the command that made it (set when the bridge is made; nothing when the plugin has none). The lines of the group chat are kept the same way,
+// The contents of a card of 嗨嗨's chat, by the id of the command that made it (set when the bridge is made; nothing when the plugin has none). The lines of the group chat are kept the same way,
 // and the lines the owner hid (by the sequence number of their event) are left out of the thread of that conversation.
 let cardOf = () => null;
 let groupOf = () => null;
@@ -1832,7 +1832,7 @@ export function createNativeBridge({ rpc, pages, navigation, conversationReads, 
   const pageBridge = pages ?? createNativePages({ rpc, files });
   // The board and the Collector: the plugin's own issues and inbox, asked through the commands the desktop interface sends (`board` gives the two).
   const boardBridge = createNativeBoard({ issues: board?.issues, inbox: board?.inbox, projects: board?.projects, getNeedsYouColor: board?.getNeedsYouColor, home: board?.home, search: board?.search, pictures: board?.pictures, fail });
-  // 嘟嘟's own settings, drawn by the app: the pages the web view used to show, asked through the same list of actions (phone-pages.mjs).
+  // 嗨嗨's own settings, drawn by the app: the pages the web view used to show, asked through the same list of actions (phone-pages.mjs).
   const settingsBridge = createNativeSettings({ call: (action, body) => (duduPages?.allowed(action) ? duduPages.call(action, body) : { status: 404, body: {} }) });
   const activityBridge = createNativeSessionActivity({
     remote, rowOf: findSessionRow, summaryOf: summaryFrom, streamHandle, fail,
@@ -2703,7 +2703,7 @@ export function createNativeBridge({ rpc, pages, navigation, conversationReads, 
           // The current App can show our timers in its existing native schedule list. It needs no DSH schedule plugin for them.
           const own = typeof assistant?.tasks === 'function' ? await assistant.tasks('list', {}) : null;
           const ownRows = own?.outcome === 'success' ? own.tasks.map((task) => ({
-            id: `dudu:${task.id}`, name: task.title, enabled: task.status === 'active', detail: text(`${task.agent === 'dudu' ? nativeText('嘟嘟') : AGENTS[task.agent] ?? task.agent} · ${task.schedule.timezone}\n${task.prompt}`, 4000),
+            id: `dudu:${task.id}`, name: task.title, enabled: task.status === 'active', detail: text(`${task.agent === 'dudu' ? nativeText('嗨嗨') : AGENTS[task.agent] ?? task.agent} · ${task.schedule.timezone}\n${task.prompt}`, 4000),
             subtitle: task.status === 'active' && task.nextRunAt ? new Date(task.nextRunAt).toISOString() : task.status,
             ...((task.sessionId || task.target.sessionId) ? { schedule: { sessionId: task.sessionId || task.target.sessionId, rule: {
               kind: ({ interval: 'every', once: 'at', workdays: 'weekly', monthly: 'cron' })[task.schedule.kind] ?? task.schedule.kind,

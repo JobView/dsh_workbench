@@ -1,4 +1,4 @@
-// What the plugin shell (client.js) gets from the built interface: its stylesheet and the page for the 嘟嘟 panel.
+// What the plugin shell (client.js) gets from the built interface: its stylesheet and the page for the 嗨嗨 panel.
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { ToastProvider } from './components/toast.jsx';
 import { Dashboard } from './dashboard/Dashboard.jsx';
@@ -56,8 +56,8 @@ export const css = __DUDU_CSS__;
 const notifySettingsChanged = () => window.dispatchEvent(new Event('dudu:settings-changed'));
 
 /**
- * The 嘟嘟 panel: the dashboard (widgets on a grid; Issues fills it until it is pulled smaller), and one issue's page in its place
- * when an issue is opened. `request` is the shell's POST helper; `logo` is the 嘟嘟 mark the shell already carries;
+ * The 嗨嗨 panel: the dashboard (widgets on a grid; Issues fills it until it is pulled smaller), and one issue's page in its place
+ * when an issue is opened. `request` is the shell's POST helper; `logo` is the 嗨嗨 mark the shell already carries;
  * `actions.openSession({ sessionId, workspaceId })` opens a session in DSH (the shell knows how).
  */
 export function Page(props) {

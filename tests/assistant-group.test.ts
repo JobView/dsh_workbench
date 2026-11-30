@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { briefIssue, createGroup, sayText, taskLine } from '../host/assistant/home/group.mjs';
 
-// 嘟嘟's conversation as a group chat: the owner's @ line comes into the thread, and the answer of that issue's agent after it (the last message of the turn the line started, or its question), or
+// 嗨嗨's conversation as a group chat: the owner's @ line comes into the thread, and the answer of that issue's agent after it (the last message of the turn the line started, or its question), or
 // a silent mark that none will come; the agent is never told of the thread; the owner can hide lines of it. docs/assistant.md 4.1.
 
 const issue = { id: 9, ref: 'DUD-9', title: '记忆系统调研', agent: 'codex', project: { name: 'dudu' }, brief: 'not part of a line' };
@@ -38,7 +38,7 @@ test('a line is what the command takes from the waiting ones, kept under the com
   assert.equal((await command.handler({ commandId: 'cmd-2', rawInput: `at ${id}` })).kind, 'error'); // taken once
   assert.equal((await command.handler({ commandId: 'cmd-3', rawInput: `reply ${group.pend(record)}` })).kind, 'error'); // the kind is the line's own
   assert.deepEqual(group.many(['cmd-1', 'nope']), { 'cmd-1': record });
-  assert.deepEqual(group.ownLine(), { text: '@DUD-9 结论了吗', at: 5 }, 'the owner\'s last @ line, as the chat list shows it (their words to 嘟嘟)');
+  assert.deepEqual(group.ownLine(), { text: '@DUD-9 结论了吗', at: 5 }, 'the owner\'s last @ line, as the chat list shows it (their words to 嗨嗨)');
   assert.equal(sayText({ kind: 'reply', issue: record.issue, text: '好的' }), 'DUD-9: 好的');
 });
 
@@ -216,7 +216,7 @@ test('a line that was not delivered makes nothing, and the lines the model reads
   lines.put('b', { v: 1, kind: 'reply', issue: briefIssue(issue), text: 'y'.repeat(2000), to: 'a', answer: 'question', at: 2 });
   lines.put('c', { v: 1, kind: 'end', issue: briefIssue(issue), to: 'a', at: 3 });
   const material = lines.material();
-  assert.equal(material.length, 2); // the silent mark is not for 嘟嘟
+  assert.equal(material.length, 2); // the silent mark is not for 嗨嗨
   assert.deepEqual([material[0].from, material[0].to, material[1].from, material[1].asksTheOwner], ['owner', 'DUD-9', 'DUD-9', true]);
   assert.ok(material[1].text.length <= 800);
 });
@@ -235,7 +235,7 @@ test('hidden lines and the lines of the group survive a restart; only whole numb
   } finally { rmSync(folder, { recursive: true, force: true }); }
 });
 
-test('the result of a scheduled task is a line of the thread: kept under its command, shown to 嘟嘟 among the latest lines, and a failed one says so', async () => {
+test('the result of a scheduled task is a line of the thread: kept under its command, shown to 嗨嗨 among the latest lines, and a failed one says so', async () => {
   const { group } = setup();
   const done = taskLine({ task: { id: 't1', title: '每日热点新闻' }, text: '今日热点：1. …', at: 7 });
   const failed = taskLine({ task: { id: 't1', title: '每日热点新闻' }, text: 'The model call failed.', ok: false, at: 9 });

@@ -12,7 +12,7 @@ import { ConversationPicker, issueRef } from './ConversationPicker.jsx';
 const IssueMark = ({ issue }) => <span className="inline-flex items-center gap-1.5 align-bottom"><StatusIcon status={issue.status} />{issueRef(issue)}</span>;
 
 /**
- * The line under the meta line that says which issue the record went to, or nothing when it went nowhere. 嘟嘟 judges nothing and says nothing of a
+ * The line under the meta line that says which issue the record went to, or nothing when it went nowhere. 嗨嗨 judges nothing and says nothing of a
  * record it did not make an issue of (owner, 2026-11-05); a record it made an issue of before that still says so.
  */
 function verdictLine(record) {

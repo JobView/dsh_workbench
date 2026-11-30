@@ -1,4 +1,4 @@
-// 嘟嘟's memory (docs/assistant.md 3.5, 3.7): the Markdown files of the project folder, the index of the conversation, the skills.
+// 嗨嗨's memory (docs/assistant.md 3.5, 3.7): the Markdown files of the project folder, the index of the conversation, the skills.
 //
 //   const memory = createMemory({ dir, indexDir, llm = null, now = Date.now });
 //
@@ -132,7 +132,7 @@ export function createMemory({ dir, indexDir, llm = null, now = Date.now }) {
     const input = turn !== null && typeof turn === 'object' ? turn : {};
     if (typeof input.text !== 'string') throw new Invalid('text must be the message as text');
     const src = input.src ?? input.role;
-    if (!CONVERSATION.includes(src)) return noOp("Only the owner's and 嘟嘟's own messages are indexed: not tool results, and not content that came from sessions or connectors.");
+    if (!CONVERSATION.includes(src)) return noOp("Only the owner's and 嗨嗨's own messages are indexed: not tool results, and not content that came from sessions or connectors.");
     const full = input.text.replace(/\r\n?/g, '\n').trim();
     if (!full) return noOp('Nothing to index: the message is empty.');
     const at = input.at ?? now();

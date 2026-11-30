@@ -1,4 +1,4 @@
-// The icons of what 嘟嘟 itself adds to the phone's navigation, as geometry: Lucide's (ISC), the marks the desktop interface draws, rendered once and written out.
+// The icons of what 嗨嗨 itself adds to the phone's navigation, as geometry: Lucide's (ISC), the marks the desktop interface draws, rendered once and written out.
 // The settings pages' icons are the desktop settings window's own (`ui/settings/SettingsDialog.jsx`: Cog, CircleDashed, Plug, Rss, Split, Brain, Sparkles), so that the phone's list matches it (owner, 2026-11-21).
 // The board's icon is Lucide's `circle-dot` (the owner picked N, 2026-11-18, from `.local/designs/mobile-board-icon-v3-2026-11-18/`; it was `list-todo`).
 // Every one passes the checks an icon DSH reports passes (native-navigation.mjs, sanitizeIcon).

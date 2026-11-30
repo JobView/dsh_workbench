@@ -1,4 +1,4 @@
-// The widgets that ship with 嘟嘟 and the rules a widget declaration must meet (docs/assistant.md 3.8 and the table in 4.1).
+// The widgets that ship with 嗨嗨 and the rules a widget declaration must meet (docs/assistant.md 3.8 and the table in 4.1).
 // Pure data and functions with no imports at all: the plugin process and the page's bundle read this one file.
 //
 // A declaration has the same shape for the three built-in widgets and for the widgets other DSH plugins bring:
@@ -65,7 +65,7 @@ export function validatePluginWidget(declaration) {
   const checked = validateDeclaration(declaration);
   if (!checked.ok) return checked;
   if (!declaration.id.includes('.') || BUILT_IN_WIDGETS.some((widget) => widget.id === declaration.id)) return refuse('Use a plugin name followed by a dot and a widget name.');
-  if (declaration.widgetApi !== WIDGET_API) return refuse('This widget needs a different version of 嘟嘟.');
+  if (declaration.widgetApi !== WIDGET_API) return refuse('This widget needs a different version of 嗨嗨.');
   if (!(declaration.needs ?? []).every((need) => NEEDS.includes(need))) return refuse('This widget declares an unknown data source.');
   if (declaration.development !== undefined && typeof declaration.development !== 'boolean') return refuse('The development flag must be true or false.');
   return { ok: true };

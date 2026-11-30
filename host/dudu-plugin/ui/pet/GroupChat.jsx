@@ -8,9 +8,9 @@ import { Markdown } from '../sessions/Markdown.jsx';
 import { taskText } from '../tasks/format.js';
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '../components/context-menu.jsx';
 
-// The lines of the group chat in 嘟嘟's thread (owner, 2026-11-10; docs/assistant.md 4.1, the drawing `.local/designs/group-chat-2026-11-10/desktop.png`): what the owner wrote to an issue (a bubble on the
+// The lines of the group chat in 嗨嗨's thread (owner, 2026-11-10; docs/assistant.md 4.1, the drawing `.local/designs/group-chat-2026-11-10/desktop.png`): what the owner wrote to an issue (a bubble on the
 // right with its blue @ID), what that issue's agent answered (a bubble on the left: the agent's logo, the issue's ID, when, and the title as the signature) and the dots while the answer is on its way.
-// The result of a scheduled task done by 嘟嘟 itself is the fourth (owner, 2026-11-11, the left frame of `.local/designs/scheduled-tasks-fresh-session-2026-11-11/chat.png`): 嘟嘟's own words, so no bubble and no
+// The result of a scheduled task done by 嗨嗨 itself is the fourth (owner, 2026-11-11, the left frame of `.local/designs/scheduled-tasks-fresh-session-2026-11-11/chat.png`): 嗨嗨's own words, so no bubble and no
 // picture, under a header of a clock, the task's name and the time.
 // The plugin keeps what each line says (host/assistant/home/group.mjs); the thread only knows which line it is.
 const P = T.pet;
@@ -131,7 +131,7 @@ export function AtMessage({ line }) {
 }
 
 /**
- * The result of a run of a scheduled task of 嘟嘟 (`task`): 嘟嘟's own words, drawn as its other messages are (`dudu-pet-message--dudu`: no bubble, no picture), under a header of a clock, the task's name and when the
+ * The result of a run of a scheduled task of 嗨嗨 (`task`): 嗨嗨's own words, drawn as its other messages are (`dudu-pet-message--dudu`: no bubble, no picture), under a header of a clock, the task's name and when the
  * run ended, in the grey of the other lines' headers. A run that failed says so in front of the reason. A task is not an issue: there is no 回复 for it, and a click on it goes nowhere.
  */
 export function TaskMessage({ line }) {

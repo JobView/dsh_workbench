@@ -70,7 +70,7 @@ test('the conversations are filtered by agent, project and the time of their new
   ];
   const ids = (filter: any) => filterSessions(entries, filter, NOW).map((one) => one.id);
   assert.deepEqual(ids({}), ['issue:1', 'issue:2', 'issue:3', 'assistant']);
-  assert.deepEqual(ids({ agent: ['claude', 'dudu'] }), ['issue:1', 'assistant'], '嘟嘟 has no issue and is the agent dudu');
+  assert.deepEqual(ids({ agent: ['claude', 'dudu'] }), ['issue:1', 'assistant'], '嗨嗨 has no issue and is the agent dudu');
   assert.deepEqual(ids({ agent: [null] }), ['issue:3'], 'an issue nobody was given');
   assert.deepEqual(ids({ project: ['dudu'] }), ['issue:1', 'issue:2'], 'a project is named by the phone\'s string or the desktop\'s object');
   assert.deepEqual(ids({ updated: ['day'] }), ['issue:1', 'assistant']);

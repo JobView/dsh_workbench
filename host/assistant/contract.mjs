@@ -7,7 +7,7 @@ const collector = {
 };
 const customConnector = { text, name: text, token: text, env: { type: 'object', additionalProperties: text } };
 
-/** Owner operations share their handlers with Dudu. Credentials stay in the existing connection/credential services. */
+/** Owner operations share their handlers with HiHi. Credentials stay in the existing connection/credential services. */
 export const ASSISTANT_REQUESTS = Object.freeze({
   'assistant/state': object(),
   'assistant/settings': object({ patch: object({

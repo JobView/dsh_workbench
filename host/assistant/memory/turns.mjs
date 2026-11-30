@@ -2,7 +2,7 @@
 //
 //   const turns = createTurns({ file, now = Date.now });
 //
-// A turn is one message of the conversation between the owner and 嘟嘟: src 'owner' or 'dudu', the text in full (no tool results,
+// A turn is one message of the conversation between the owner and 嗨嗨: src 'owner' or 'dudu', the text in full (no tool results,
 // nothing that came from a session or a connector: those are material, not conversation). Text goes through segment.mjs, so
 // Chinese is split into words; BM25 ranks; no model is involved. The same file also keeps the tidy's bookkeeping (the notes still
 // waiting for the gate and how far it has read), because forgetting a turn has to reach them in the same breath.

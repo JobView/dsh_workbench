@@ -1,4 +1,4 @@
-// What a connector's `icon` key stands for. Every service Dudu ships has one: its logo (the brand mark, on the white tile) or a plain symbol. A connector with neither (the
+// What a connector's `icon` key stands for. Every service HiHi ships has one: its logo (the brand mark, on the white tile) or a plain symbol. A connector with neither (the
 // owner added it by hand, or it was found on this computer: the plugin's keys `plug` and `terminal`, which name no service) has no entry here and is drawn with the first
 // letter of its name (`ConnectorMark`), as the Collector and the phone draw it. The catalog's own services
 // are imported here; the logos of the other common services (Lark, Stripe, QQ, WeChat and so on: the owner, 2026-11-07) are collected by scripts/collect-brand-logos.mjs

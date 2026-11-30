@@ -2,7 +2,7 @@
 // (docs/assistant.md: wording is the owner's to review). NEW: everything below waits for the owner's review, except 交给谁处理？, which is the
 // design's own (1.2 step 3, 1.5 scene 5, 3.3).
 //
-//   log      lines that end up in an issue's log. Activity shows them after "嘟嘟 …" (host/dudu-plugin/ui/issues/activity.js writes the sentence
+//   log      lines that end up in an issue's log. Activity shows them after "嗨嗨 …" (host/dudu-plugin/ui/issues/activity.js writes the sentence
 //            from the kind of the entry and shows these as the detail), so they are short and carry only what the sentence does not say.
 //            Fixed words are English, as in the rest of the Activity; the model's reasons, which come next to them, are content.
 //   ask      the question an unassigned issue puts to the owner
@@ -52,7 +52,7 @@ export const WORDS = Object.freeze({
   changedMeanwhile: (ref) => `${ref} changed while the model was choosing, so it was left as it is.`,
   assigned: (ref, agent, session, access) => `${ref} was given to ${agent}${session ? ` (continuing ${session})` : ''}${access ? `, ${access}` : ''}.`,
   notAssignedMessage: (ref, why) => `${ref} was not given to anyone: ${why} It stays in Todo and asks the owner.`,
-  ownerDecides: 'The owner gives the issue to an agent, or tells 嘟嘟 which one.',
+  ownerDecides: 'The owner gives the issue to an agent, or tells 嗨嗨 which one.',
   finished: (ref, status) => `${ref} is ${status}; nothing to hand out.`,
   hasAgent: (ref, agent) => `${ref} already has an agent (${agent}).`,
   notTodo: (ref, status) => `${ref} is ${status}, not Todo; only a Todo issue is handed out.`,

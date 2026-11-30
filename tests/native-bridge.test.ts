@@ -1569,7 +1569,7 @@ test('a conversation is pinned, unpinned and archived through DSH, validated, an
   assert.ok(!NATIVE_METHODS.includes('session.delete'), 'DSH has no session deletion, so the phone has none');
 });
 
-test('a line of the group chat is its command in the thread with what it said attached, and the lines the owner hid are left out of 嘟嘟\'s thread only', async () => {
+test('a line of the group chat is its command in the thread with what it said attached, and the lines the owner hid are left out of 嗨嗨\'s thread only', async () => {
   const line = { v: 1, kind: 'reply', issue: { id: 9, ref: 'DUD-9', title: 'x', agent: 'codex' }, text: '结论', to: 'cmd-at', answer: 'answer', at: 5 };
   const records = [
     surface('command/run', 1, 100, { commandId: 'cmd-say', name: 'dudu-say', args: 'reply abc', source: { kind: 'user' } }),

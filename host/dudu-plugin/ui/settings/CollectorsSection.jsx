@@ -107,7 +107,7 @@ function CollectorForm({ collector, connectors, busy, problem, onSave, onCancel 
   );
 }
 
-/** What 嘟嘟 collects, and when, as COLLECTORS.md keeps it: the owner adds, changes and removes the collectors here. */
+/** What 嗨嗨 collects, and when, as COLLECTORS.md keeps it: the owner adds, changes and removes the collectors here. */
 export function CollectorsSection({ request, actions = {} }) {
   const state = useLoaded(request, 'collectors/list');
   const access = useLoaded(request, 'connectors/list'); // the connectors a collector can read through

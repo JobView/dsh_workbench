@@ -1,4 +1,4 @@
-// The dashboard layout of 嘟嘟 (dashboard.json), see docs/assistant.md 4.1 "存放、谁能改" and 5.
+// The dashboard layout of 嗨嗨 (dashboard.json), see docs/assistant.md 4.1 "存放、谁能改" and 5.
 //
 //   const dashboard = createDashboard({ file, engine, now = Date.now });
 //

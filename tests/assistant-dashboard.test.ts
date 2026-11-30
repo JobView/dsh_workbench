@@ -131,7 +131,7 @@ test('the built-in widgets are the table of the design doc, and a declaration th
   }
 });
 
-test('the owner arranges the dashboard through the page and through 嘟嘟, over the HTTP handler on a real file, and takes changes back', async (t) => {
+test('the owner arranges the dashboard through the page and through 嗨嗨, over the HTTP handler on a real file, and takes changes back', async (t) => {
   const s = session(t, { plugins: true });
 
   // First open and reset use the new composition; opening alone never saves over a custom layout.
@@ -194,7 +194,7 @@ test('the owner arranges the dashboard through the page and through 嘟嘟, over
   assert.equal(again.body.outcome, 'no_op', 'one widget per type');
   assert.equal(again.body.undo.label, 'Added「Office」', 'a call that changes nothing leaves the undo entry alone');
 
-  // 嘟嘟 moves Quota onto Summary: what it lands on is pushed down, and what that lands on, and so on; the rest stays.
+  // 嗨嗨 moves Quota onto Summary: what it lands on is pushed down, and what that lands on, and so on; the rest stays.
   const pushed = await s.ok('move', { type: 'test.small', x: 8, y: 2 });
   assert.equal(pushed.undo.label, 'Moved「Small」');
   assert.deepEqual(['issues', 'test.small', 'test.summary', 'test.history', 'office'].map((type) => box(pushed.layout, type)), [[0, 0, 8, 9], [8, 2, 3, 2], [8, 4, 6, 3], [8, 7, 6, 6], [3, 9, 5, 4]]);

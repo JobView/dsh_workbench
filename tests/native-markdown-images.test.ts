@@ -49,7 +49,7 @@ test('Markdown image selectors reject other events, remote transports, missing w
   assert.throws(() => markdownImagePath(duplicateDefinition, '/workspace/last.png'), { code: 'NOT_FOUND' });
 });
 
-test('A line of 嘟嘟\'s group chat grants its images as a message does: an answer or a task\'s result, only through the command that carries it', () => {
+test('A line of 嗨嗨\'s group chat grants its images as a message does: an answer or a task\'s result, only through the command that carries it', () => {
   const run = (name: string, commandId: string) => ({ type: 'command/run', data: { name, commandId } });
   const lines: Record<string, { kind: string; text?: string }> = {
     answer: { kind: 'reply', text: 'Done.\n\n![shot](/workspace/shot.png)' },

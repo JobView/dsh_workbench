@@ -117,7 +117,7 @@ test('notification opt-in persists, survives other edits and defaults off for ex
 
 const OLD = [
   '# 连接器', '',
-  '连接器是你告诉嘟嘟去哪里、收集什么的 Prompt。每个来源写一个二级标题，下面直接写收集要求。嘟嘟用已有的工具和技能去读，不用另配启动方式或开启开关。', '',
+  '连接器是你告诉嗨嗨去哪里、收集什么的 Prompt。每个来源写一个二级标题，下面直接写收集要求。嗨嗨用已有的工具和技能去读，不用另配启动方式或开启开关。', '',
   '格式示例（缩进的部分不会被读取）：', '',
   '    ## 飞书', '    看飞书里需要我处理的消息，记下来源链接、发消息的人和截止日期。', '',
   '## lark', '<!-- id: source-4476e95c3387 | source: owner | every: 15m -->', '',
@@ -264,7 +264,7 @@ test('removing a collector tells whoever clears what it brought, once and only w
   assert.deepEqual(removed, [], 'nothing was removed, nothing to clear');
   assert.equal(collectors.owner.remove(a.collector.id).outcome, 'success');
   failing = true;
-  assert.equal(collectors.dudu.remove(b.collector.id).outcome, 'success', 'the same for 嘟嘟\'s own call, and a failing hook does not bring the collector back');
+  assert.equal(collectors.dudu.remove(b.collector.id).outcome, 'success', 'the same for 嗨嗨\'s own call, and a failing hook does not bring the collector back');
   assert.deepEqual(removed, [a.collector.id, b.collector.id]);
   assert.equal((collectors.owner.list() as any).collectors.length, 0);
 });

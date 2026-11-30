@@ -1,4 +1,4 @@
-/** Keep Dudu's scoped tools native without changing the host or its other agents. */
+/** Keep HiHi's scoped tools native without changing the host or its other agents. */
 export async function useNativeTools(ctx, agentCtx) {
   const tools = agentCtx.tools;
   if (typeof tools.presentAs === 'function') return tools.presentAs('native');

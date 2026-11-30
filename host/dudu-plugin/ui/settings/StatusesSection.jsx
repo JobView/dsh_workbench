@@ -119,7 +119,7 @@ function StatusRow({ status, count, index, countInCategory, busy, onEdit, onRemo
   </div>;
 }
 
-/** Linear's category bars and inline editing inside Dudu's approved settings shell. */
+/** Linear's category bars and inline editing inside HiHi's approved settings shell. */
 export function StatusesSection({ request, onChanged }) {
   const state = useLoaded(request, 'issues/statuses');
   const [editing, setEditing] = useState(null);

@@ -8,7 +8,7 @@ const fail = () => { throw new ConversationError('NOT_FOUND'); };
 const MAX_TEXT = 60_000;
 
 /**
- * The markdown a selector may name an image of: an assistant message of the watched session, or a line of 嘟嘟's group chat that says what an agent said (an issue's answer, a task's result; owner,
+ * The markdown a selector may name an image of: an assistant message of the watched session, or a line of 嗨嗨's group chat that says what an agent said (an issue's answer, a task's result; owner,
  * 2026-11-11: "图片无法展示"): that line is its command's pair of events, with the text kept by the plugin (`lookup(commandId)`), so the event alone has no text and `lookup` gives it.
  */
 function markdownOf(event, lookup) {

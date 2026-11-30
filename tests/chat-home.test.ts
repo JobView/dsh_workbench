@@ -151,7 +151,7 @@ test('the Desktop and a phone that declares board.latest see what the owner said
   say('b', 3, 4_000, 'Answer of B');
   own('a', 'my  question\n\nto A', 5_000); // newer than A's answer
   own('b', 'older words of mine', 3_500); // older than B's answer
-  ownLine('@DUD-1 hello', 6_000); // 嘟嘟's row: the owner's last @ line
+  ownLine('@DUD-1 hello', 6_000); // 嗨嗨's row: the owner's last @ line
   const rows = async (context?: any) => ((await call('board.list', { layout: 'chat', tab: 'all' }, context)) as any).conversations;
   const shown = (list: any[]) => list.map((entry: any) => [entry.id, entry.preview, entry.receivedAt]);
 

@@ -1,4 +1,4 @@
-// The cards the quick buttons of 嘟嘟's chat send (owner, 2026-11-10: 待办 / 信息 / 定时任务 above the input, "点击后直接通过聊天窗口发卡片过来，点击卡片中的具体条目再做跳转，信息和定时任务不需要跳转").
+// The cards the quick buttons of 嗨嗨's chat send (owner, 2026-11-10: 待办 / 信息 / 定时任务 above the input, "点击后直接通过聊天窗口发卡片过来，点击卡片中的具体条目再做跳转，信息和定时任务不需要跳转").
 //
 // A card is made without the model. A command of the conversation, `/dudu-card <kind>` (registered on that conversation's agent, home/conversation.mjs), builds the rows here from the stores the
 // pages already read, keeps them under the command's id, and leaves the command's own two ordinary session events (`command/run`, `command/done`) as the card's place in the thread: they have
@@ -124,7 +124,7 @@ export function createCards({ file, issues = () => null, inbox = () => null, tas
   }
 
   /**
-   * The subscription quota (owner, 2026-11-11: "问问 嘟嘟当前的订阅额度，嘟嘟回复一个卡片"): what the quota panel shows, as the quota service has it (`quota.request`: a person asked, so a source not read in the last fifteen
+   * The subscription quota (owner, 2026-11-11: "问问 嗨嗨当前的订阅额度，嗨嗨回复一个卡片"): what the quota panel shows, as the quota service has it (`quota.request`: a person asked, so a source not read in the last fifteen
    * minutes is read now and the card waits for it): each agent with its plan (and when the plan's paid time ends, `until`) and its windows (how much is used, when it starts over), a DeepSeek wallet or key as its
    * balance, and when the oldest of the readings was taken (`readAt`, the panel's "更新于"). A source whose sign-in is gone or that has nothing to read is not in the list (the service leaves it out). The windows are
    * the plugin's own names ("5 小时", "每周"): both ends write them in their words.

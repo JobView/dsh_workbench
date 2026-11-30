@@ -30,7 +30,7 @@ function Shimmer({ children }) {
 }
 
 /**
- * Shown while Dudu works, under the last message. `since` is when the work began (the owner's message that is not answered yet), if the page
+ * Shown while HiHi works, under the last message. `since` is when the work began (the owner's message that is not answered yet), if the page
  * knows it; else it is counted from when this line appeared. The clock ticks every second, and screen readers hear the words once, not the ticks.
  */
 export function RunningStatus({ since }) {

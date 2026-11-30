@@ -115,7 +115,7 @@ async function connectOnce(kind, spec, { connectTimeoutMs = 20_000, authProvider
 
 /**
  * What an address needs, asked once and without signing in: a POST of `initialize`. It answers: 'none' (it let the request in), 'oauth' (401, and its authorization
- * server registers clients by itself: a client metadata document or dynamic registration, so 嘟嘟 can sign in without anything the owner has to make), or 'token'
+ * server registers clients by itself: a client metadata document or dynamic registration, so 嗨嗨 can sign in without anything the owner has to make), or 'token'
  * (401 and nothing to sign in with: a token is what it wants; also when it could not be asked, with the `problem`). A server that lets `initialize` in and asks for the
  * login at the first call (Google's Gmail one does) reads as 'none'; the first call that gets a 401 then says so.
  */

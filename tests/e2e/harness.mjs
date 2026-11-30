@@ -4,7 +4,7 @@
 //   const dudu = await startDudu();            // package, install, start, log in
 //   const dudu = await startDudu({ model: { replies } });   // ... with a scripted model as DSH's default (see mock-model.mjs); dudu.model.requests
 //   const dudu = await startDudu({ env: { NAME: 'value' } });   // more environment for DSH (and so for the plugin and what it starts)
-//   const page = await dudu.openPanel();       // a fresh page on the 嘟嘟 panel
+//   const page = await dudu.openPanel();       // a fresh page on the 嗨嗨 panel
 //   await dudu.api('issues/add', { fields });  // the plugin's own HTTP API, as the logged-in page would call it
 //   await dudu.stop();                         // browser, DSH and the temporary home are gone
 //
@@ -225,7 +225,7 @@ export async function startDudu({ colorScheme = 'light', viewport = { width: 144
         if (!ok) throw new Error(`${action}: HTTP ${context ? response.status() : response.status}: ${(await response.text()).slice(0, 600)}`);
         return response.json();
       },
-      /** A new page, on the 嘟嘟 panel. `views` is what the page remembers of its display options (per tab), set before it loads; the page's layout is the one the Active tab names. */
+      /** A new page, on the 嗨嗨 panel. `views` is what the page remembers of its display options (per tab), set before it loads; the page's layout is the one the Active tab names. */
       async openPanel({ views, viewport: size, selectPanel = true } = {}) {
         if (!context) throw new Error('Use the authorized external browser for this review.');
         const page = await context.newPage();

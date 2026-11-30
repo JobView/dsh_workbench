@@ -2,7 +2,7 @@
 // (owner, 2026-11-22: "需要知道是怎么变成已读的，从哪块屏变成已读的都要有日志"; the receipts keep only the last read and nobody to say who made it, which is why "两条都完成了却没有红点"
 // could not be explained after the fact).
 //
-// A line says WHEN, WHICH conversation, WHICH screen (`desktop` with its pane, `iphone`, `android`, Dudu's own tool, or the plugin itself) and HOW (a press, a scroll, a key, opening the
+// A line says WHEN, WHICH conversation, WHICH screen (`desktop` with its pane, `iphone`, `android`, HiHi's own tool, or the plugin itself) and HOW (a press, a scroll, a key, opening the
 // conversation, the phone showing it at its end, a row's own action, a tool), and what it did: the position it read up to and where it stood, whether the conversation was unread before
 // and is after. Local to this computer, bounded, and only these words and numbers ever reach the file: never a prompt, a title, a path or an address.
 

@@ -81,9 +81,9 @@ test('CronList and CronDelete see only the jobs of their own conversation, and a
     { id: 'done', revision: 1, status: 'ended', createdAt: 3, prompt: 'Over', schedule, target: { mode: 'existing', sessionId: 's1' } },
     { id: 'theirs', revision: 1, status: 'active', createdAt: 4, nextRunAt: 1, prompt: 'Not mine', schedule, target: { mode: 'existing', sessionId: 's2' } },
     { id: 'plain', revision: 1, status: 'active', createdAt: 5, nextRunAt: 1, prompt: 'A task of the window', schedule, target: { mode: 'new' } },
-    // Made for this same conversation, but by the owner in the window or by 嘟嘟: theirs, not the conversation's.
+    // Made for this same conversation, but by the owner in the window or by 嗨嗨: theirs, not the conversation's.
     { id: 'owner-made', origin: 'app', revision: 1, status: 'active', createdAt: 6, nextRunAt: 1, prompt: 'Made in the window', schedule, target: { mode: 'existing', sessionId: 's1' } },
-    { id: 'dudu-made', origin: 'assistant', revision: 1, status: 'active', createdAt: 7, nextRunAt: 1, prompt: 'Made by 嘟嘟', schedule, target: { mode: 'existing', sessionId: 's1' } },
+    { id: 'dudu-made', origin: 'assistant', revision: 1, status: 'active', createdAt: 7, nextRunAt: 1, prompt: 'Made by 嗨嗨', schedule, target: { mode: 'existing', sessionId: 's1' } },
   );
   const handlers = await made.handlers();
   const lines = say(await handlers.CronList({})).split('\n');

@@ -34,7 +34,7 @@
 // A row is 'new' until judged, then 'done' (verdict, issue, reason), or 'let_go' (the model could not judge it three times) or 'dropped'
 // (more than 1,000 waited for one connector: the oldest are given up). Text is not taken as an instruction anywhere in here.
 // The owner's marks sit beside that and change none of it: `done_at` (they dealt with it themselves, no issue made),
-// `deleted_at` (it was wrong) and `by_owner` (the owner, not 嘟嘟, decided the issue).
+// `deleted_at` (it was wrong) and `by_owner` (the owner, not 嗨嗨, decided the issue).
 import { matchQuery, segment } from '../segment.mjs';
 import { addMessages, mergeMessages, newestSaid, titleFromText } from './records.mjs';
 
