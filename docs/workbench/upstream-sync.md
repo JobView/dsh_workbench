@@ -273,6 +273,15 @@ git cherry-pick <sha>            # 只拾这一个，基线不动
 | `tests/desktop-update.test.ts`、`tests/e2e/harness.mjs`、`tests/client-build.test.ts` | 跟着改的测试夹具与断言 |
 | `examples/dudu-widget/` | 小组件示例的 peer 依赖和 import |
 
+**已安装（2026-11-30）。** 用打包产物装进 DSH 的 desktop profile：
+
+```sh
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
+  plugin --profile desktop add "file:$PWD/.local/release/dsh-leng-hihi-0.3.0.tgz"
+```
+
+装完 DSH 自己完成了 *profile 校准*（`package.json` 的 `dsh.profile.bundles` 里出现 `dsh-leng-hihi`），插件当场加载，不用重启：端口 3175 在监听，`~/.dsh/leng-hihi/runtime.json` 有回执，`diagnostics/startup.jsonl` 里 `/api/dudu/*` 全是 200。这个依赖指向 `.local/release/` 里的 tarball，**删掉 .local 就得重装**；开发期也可以改成 `link:` 安装。
+
 **老数据怎么过来。** 新旧目录是两份数据，装上新插件之前（或之后）拷一次就行，旧的留着当备份：
 
 ```sh
