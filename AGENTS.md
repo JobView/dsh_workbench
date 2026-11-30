@@ -1,3 +1,10 @@
+> **[FORK] 这是 `weiwenhao/dudu` 的 fork，以下几条优先于后文上游规则。**
+> 分支与同步：我们的开发主线是 `main`（**不是** 上游那套 `releases/<版本>` 分支），上游同步的流程、扩展落点、台账都写在 `docs/workbench/upstream-sync.md`，开工前先读它；用 `scripts/workbench/upstream-report.sh` 看上游更新。
+> 后文属于上游的规则里，与「分支模型 / release 流程 / 发版」相关的部分只对上游有效；工程纪律（测试只留关键的、UI 一致性与文案审核、不自动审阅 worker 会话、不要开 worktree、`desktop:update` 不在 DSH 任务里跑）我们沿用。
+> 我们自己的代码放 `host/workbench/`、`docs/workbench/`、`scripts/workbench/`，改动上游文件处一律用 `// [FORK]` 标记。
+
+---
+
 The current iPhone app is native SwiftUI under `native/ios/`, and the Android app is under `native/android/`. Read `native/ios/AGENTS.md` for the iPhone target and `native/android/AGENTS.md` for the Android one. Build it with `npm run native:build`; `npm run native:install` performs an in-place update on a paired physical iPhone. Keep the existing bundle identifier and signing team so Keychain and app data survive.
 
 All new or changed user-facing App text requires the owner's review of the exact wording before it ships, including native screens, embedded pages, labels, titles, hints, alerts, permission descriptions, accessibility labels, and copied DSH UI text. Wording explicitly supplied or already approved by the owner does not need repeated approval. The owner reviews only the Chinese wording (2026-11-27: 「我只审中文」): the English that goes with a new Chinese string is the agent's to write and does not wait for him, but it ships in the same change (an English interface never shows Chinese). Repository documentation is not App copy; do not surface it in the App without review.
