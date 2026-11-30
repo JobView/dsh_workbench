@@ -40,7 +40,7 @@ const en = {
     count: (n) => (n === 1 ? '1 scheduled task' : `${n} scheduled tasks`), list: 'Scheduled tasks',
     copy: 'Copy', copied: 'Copied', noOutput: '(no output)', confirmDelete: 'Click again to confirm delete',
   },
-  brand: 'Dudu',
+  brand: 'HiHi',
   issues: 'Issues',
   tabs: { active: 'Active', unread: 'Unread', backlog: 'Backlog', all: 'All' }, // unread replaced backlog as a built-in tab (owner, 2026-11-21); backlog stays only to name a saved view's base
   status: { backlog: 'Backlog', todo: 'Todo', in_progress: 'In Progress', in_review: 'In Review', done: 'Done', canceled: 'Canceled' },
@@ -456,7 +456,7 @@ const zh = {
     count: (n) => `${n} 个定时任务`, list: '定时任务',
     copy: '复制', copied: '已复制', noOutput: '（无输出）', confirmDelete: '再次点击确认删除',
   },
-  brand: '嘟嘟', issues: '看板',
+  brand: '嗨嗨', issues: '看板',
   tabs: { active: '进行中', unread: '未读', backlog: '待规划', all: '全部' },
   status: { backlog: '待规划', todo: '待办', in_progress: '处理中', in_review: '待审核', done: '已完成', canceled: '已取消' },
   priority: { none: '无优先级', urgent: '紧急', high: '高', medium: '中', low: '低' },
