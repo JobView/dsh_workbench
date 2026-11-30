@@ -187,7 +187,7 @@ test('the built client gives the 嘟嘟 panel the interface and needs only what 
     await page.props.actions!.openSession!({ sessionId: 'cached' }, { returnToDudu: true });
     assert.equal(expansion.getSnapshot()?.sessionId, 'cached', 'the actual expansion action opts into the native return control');
     assert.equal(expansion.restore('cached'), true);
-    assert.equal(activePanelId, 'dudu');
+    assert.equal(activePanelId, 'leng-hihi');
     assert.equal(expansion.takePage(), sourceState, 'the shell returns through the original panel without a home reset');
     sandbox.fetch = async () => ({ ok: true, json: async () => ({ outcome: 'error', message: 'Restore refused' }) });
     await assert.rejects(page.props.actions!.openSession!({ sessionId: 'cached' }), /Restore refused/);

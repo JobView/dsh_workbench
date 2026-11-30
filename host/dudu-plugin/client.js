@@ -684,7 +684,7 @@ window.__ModuleLoader__.load({
     // finds on this computer, searchable, and loads one into DSH: the host writes a session that holds the
     // conversation and resumes the harness's own session, and this page then opens it.
 
-    const PANEL_ID = 'dudu';
+    const PANEL_ID = 'leng-hihi';   // [FORK] 2026-11-30: the panel's layout id, unique per plugin
     // The Dudu logo, transparent behind it, as DSH's sidebar draws its icons.
     const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAP1BMVEUudvI3bug3cOtiYv8AAP84ce0ycbtUqP9VVao/P78Af38zmf8AAAA5dPAA//8zaNoAAAAAAAAAAAAAAAAAAAD5D19zAAAAEHRSTlMSZJ8CAdEEAwMEAgUA/AEUQQBTPQAAAuJJREFUeNrtmt2WqyAMhTeQQNuD8P5vexDbOWP50UK8Oau5mDV1aT53QAgB+IsNX8DqAy54b/LfCwAw//53JA9I7qE0M2utkH+KAggeevkxjYIwByDjf7lPxgUBov6TKX+TAxivlsJAkAIYj9L/ovdBmgG4MkBZwo4wAQhVAasEyABMA8CeZACoNfFq8TfhGkC4FoCrAfEL+LbB/xwiSnYNgGDh8JzFABNEQ/Swr/H9bu39OVQDUgqMyamV0nrNTZ7pyfoUOSMAyN5T2lNMKmsONB+i1b3SdS8LK/CcgmC8VQ0fXTsJSK8/5P5siKyPehmzMwrItVpQRgGZCf8nFNRyTkkAuSn/xwDM+T8EYCb+JxrZzPo/ACBg0v9BiMxkAxwpmA9QXwEhTvvvKrACAnoKiM4IUEqNKjjzCXBMN0YeUxBQmRz1+/vFW/QYApSrLi6m3m2JZ3uduQ0oB6GUnCDurqqA/DmqoTa4c2VFegP2yHTjrRejpoIyQiq4vCDm96fRAzQVlH1oW5DuIve6NKKgaAKuXN+eHg2RrhYFdsq2SgRIjfSiB78r2NJo0r/rQWjXQfoA8rH8aOldGVs8vKWRD+1RABasnf5tgFJ+vagHAJWeofyfsnMpuysETgHSvTEWIxvz2HxQA6xjEbTQfBB8bTLQWmxGI295kbDOfHAxQCBjORqL1NUKLgaQB1/byEKN0JuTlQygVTclL5A4LnxvF2adRIy4U7vuTrVnrVscl5CgUlrWBCBE2U5ULEDcdEc62gExxLPLjz4AhEkBR7tQkyPS2yaU+EJcndmomyDoXRdtVluGCakH0am9TIwN3BX/rYrXUEFNVfw3a3aflwR19O6THfEPi5q6tll9UDfNe92nEJzdh48PDdAqGZqPvOetdjN0KoHyKYBa8frpe6the4vxYw8GuWdEpAqF/rH0A8DrWAJNnquAtQ0XNxgIHdwgGJve2TljHFazBuF7tkUE8Bfa9K2SazMwbgAAAABJRU5ErkJggg==';
     const AGENTS = [{ id: 'all', name: '全部' }, { id: 'claude', name: 'Claude' }, { id: 'codex', name: 'ChatGPT' }];
@@ -1525,7 +1525,7 @@ window.__ModuleLoader__.load({
     };
 
     return {
-      name: 'dudu',
+      name: 'leng-hihi',   // [FORK] 2026-11-30: the client plugin's name, registered with DSH
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctx.effect(() => ui?.connectLocale(ctx.locale));

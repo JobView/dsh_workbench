@@ -262,13 +262,14 @@ git cherry-pick <sha>            # 只拾这一个，基线不动
 | :-- | :-- |
 | `host/dudu-plugin/package.json` | `name` 改 `dsh-leng-hihi`；repository / homepage / bugs 指向我们的 fork |
 | `host/dudu-plugin/cordis.patch.yml` | `id: leng-hihi`、`name: dsh-leng-hihi` |
-| `host/dudu-plugin/client.js` | 客户端注册 id（**必须等于包名**，有测试守着） |
+| `host/dudu-plugin/client.js` | 客户端注册 id（**必须等于包名**，有测试守着）、客户端插件名、面板的 `PANEL_ID` |
 | `host/dudu-plugin/index.mjs` | `export const name`、数据目录、默认端口、日志前缀 |
 | `host/dudu-plugin/locale/{zh,en}.json` | 插件列表里显示的名字 |
 | `host/dudu-control.mjs`、`host/native-server.mjs` | 端口 3170 → 3175 |
 | `host/assistant/project.mjs` | 嘟嘟家目录的默认位置 |
 | `host/desktop-runtime.mjs` | 包身份校验 |
 | `scripts/update-desktop.mjs` | 打包产物名、安装路径、运行目录，并把 `dudu` / `dsh-dudu` 列为要移除的旧名 |
+| `scripts/package-desktop.mjs` | 打包时的加载自检（`plugin.name`）、zip 包名与临时目录名 |
 | `tests/desktop-update.test.ts`、`tests/e2e/harness.mjs`、`tests/client-build.test.ts` | 跟着改的测试夹具与断言 |
 | `examples/dudu-widget/` | 小组件示例的 peer 依赖和 import |
 
@@ -312,3 +313,4 @@ mkdir -p ~/.dsh/leng-hihi && cp -a ~/.dsh/dudu/. ~/.dsh/leng-hihi/
 2. **要不要独立发布。** 若只是自己用，不用发 npm；若要和原版并存，就得改名（§8）。
 3. **e2e 策略。** 上游的 e2e 会装真实 `dsh web`，我们改过的部分要不要补一条？
 4. **功能清单。** 我们的扩展具体做什么还没定；定下来之后，把每条落在 §4 的哪个格子里记在 `docs/workbench/` 下面。
+5. **上游的 GitHub Actions 还在。** `.github/workflows/release.yml` 打 `v*` tag 时会发布 `dsh-dudu` 到 npm——我们不发 tag 就没事，但如果哪天要用，必须先改包名/scope 或改成只打包；`.github/workflows/e2e.yml` 在 push 到 main 时跑，推到 fork 上同样会触发，可以在 fork 的 Actions 里关掉。

@@ -75,9 +75,9 @@ if (noticeBlocks.length) {
 if ([...copied].some((file) => /(?:^|\/)(?:relay\.mjs|mobile-adapter)/.test(file))) {
   throw new Error('The native desktop package must not include the old web relay.');
 }
-const staging = await mkdtemp(join(tmpdir(), 'dudu-desktop-'));
+const staging = await mkdtemp(join(tmpdir(), 'leng-hihi-desktop-'));
 try {
-  const folder = join(staging, 'dudu-desktop');
+  const folder = join(staging, 'leng-hihi-desktop');
   await mkdir(folder);
   const packed = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', folder], {
     cwd: plugin, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'],
@@ -90,17 +90,17 @@ try {
     '--prefer-offline', join(folder, packed[0].filename),
   ], { cwd: check, timeout: 60_000, stdio: ['ignore', 'pipe', 'pipe'] });
   execFileSync(process.execPath, ['--input-type=module', '--eval',
-    'const plugin = await import(process.argv[1]); if (plugin.name !== "dudu" || typeof plugin.apply !== "function") throw new Error("Invalid desktop plugin entry."); const mcp = await import(new URL("./dist/providers/mcp-stdio.mjs", process.argv[1])); if (typeof mcp.connectStdioHostTools !== "function") throw new Error("Invalid session tools entry.");',
-    pathToFileURL(join(check, 'node_modules', 'dsh-dudu', 'index.mjs')).href,
+    'const plugin = await import(process.argv[1]); if (plugin.name !== "leng-hihi" || typeof plugin.apply !== "function") throw new Error("Invalid desktop plugin entry."); const mcp = await import(new URL("./dist/providers/mcp-stdio.mjs", process.argv[1])); if (typeof mcp.connectStdioHostTools !== "function") throw new Error("Invalid session tools entry.");',
+    pathToFileURL(join(check, 'node_modules', 'dsh-leng-hihi', 'index.mjs')).href,
   ], { cwd: check, env: { ...process.env, NODE_PATH: '' }, timeout: 20_000, stdio: ['ignore', 'pipe', 'pipe'] });
   // The guide 嘟嘟 reads to write a widget (WIDGETS.md, in the package root) must be in the package.
-  await readFile(join(check, 'node_modules', 'dsh-dudu', 'WIDGETS.md'));
+  await readFile(join(check, 'node_modules', 'dsh-leng-hihi', 'WIDGETS.md'));
   console.log('Packaged desktop plugin imports successfully outside the source repository.');
   await copyFile(join(root, 'desktop', 'README.md'), join(folder, 'README.md'));
-  const archive = join(output, `dudu-desktop-${version}.zip`);
+  const archive = join(output, `leng-hihi-desktop-${version}.zip`);
   // zip appends to an existing archive; create each artifact from an empty file.
   await rm(archive, { force: true });
-  execFileSync('zip', ['-q', '-r', archive, 'dudu-desktop'], { cwd: staging });
+  execFileSync('zip', ['-q', '-r', archive, 'leng-hihi-desktop'], { cwd: staging });
   await copyFile(join(folder, packed[0].filename), join(output, packed[0].filename));
   console.log(archive);
 } finally {
