@@ -1,3 +1,12 @@
+> **[FORK] 本仓库是 leng-hihi：`weiwenhao/dudu` 的 fork**，在上游基础上做我们自己的扩展。
+>
+> - 插件身份：id `leng-hihi`、包名 `dsh-leng-hihi`、数据目录 `~/.dsh/leng-hihi`、端口 `3175`（上游是 `dudu` / `dsh-dudu` / `~/.dsh/dudu` / `3170`）。
+> - 安装：在本仓库执行 `npm run desktop:update`；不要用 DSH「添加插件」里的 `dsh-dudu`。
+> - 分支、扩展落点、上游同步流程：见 [`docs/workbench/upstream-sync.md`](docs/workbench/upstream-sync.md)。
+> - 下面是上游 README 原文，产品名、截图和文案属于上游，不代表本 fork 的功能。
+
+---
+
 <div align="center">
 
 <img src="docs/images/logo-wide.png" width="300" alt="Dudu">

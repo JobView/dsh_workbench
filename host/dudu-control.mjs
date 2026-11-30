@@ -17,7 +17,8 @@ import { createWakeLog } from './wake-log.mjs';
 import { understands } from './native-client.mjs';
 
 const MAX_ADDRESSES = 32;
-const DEFAULT_PORT = 3170;
+// [FORK] 2026-11-30: 3175; upstream dudu listens on 3170.
+const DEFAULT_PORT = 3175;
 // Room for the shapes of every icon and a few small pictures of the ones the browser had to draw.
 const MAX_NAVIGATION_BYTES = 512 * 1024;
 

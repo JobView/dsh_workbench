@@ -195,15 +195,15 @@ async function main() {
     const originalProcesses = await desktopProcesses();
     const running = originalProcesses.length > 0;
     const assertHotRuntime = async (runtime) => assertDesktopContinuity(originalProcesses, await desktopProcesses(), runtime);
-    console.log('Packaging dudu...');
+    console.log('Packaging leng-hihi...');
     await run(process.execPath, ['scripts/package-desktop.mjs'], 'package');
     const expected = await desktopPackageIdentity(join(root, 'host', 'dudu-plugin'));
-    const runtimeFolder = join(dshHome, 'dudu');
+    const runtimeFolder = join(dshHome, 'leng-hihi');
     if (running && !restartRequired) await assertHotRuntime();
     // An earlier name of this plugin that may still be installed: dudu (before the npm package became dsh-dudu).
     const legacy = [];
-    for (const name of ['dudu']) if (await hasDependency(profile, name)) legacy.push(name);
-    const installed = join(profile, 'node_modules', 'dsh-dudu');
+    for (const name of ['dudu', 'dsh-dudu']) if (await hasDependency(profile, name)) legacy.push(name);
+    const installed = join(profile, 'node_modules', 'dsh-leng-hihi');
     const current = await waitForDesktopRuntime({ folder: runtimeFolder, expected, timeoutMs: 0, probe });
     if (!restartRequired && current && running) {
       const identity = await desktopPackageIdentity(installed);
@@ -225,9 +225,9 @@ async function main() {
     }
     const after = Date.now();
     const release = join(root, '.local', 'release');
-    const archive = join(release, `dsh-dudu-${expected.version}-${expected.fingerprint}.tgz`);
+    const archive = join(release, `dsh-leng-hihi-${expected.version}-${expected.fingerprint}.tgz`);
     // pnpm caches file: tarballs by path; a changed build must never reuse the previous path.
-    await copyFile(join(release, `dsh-dudu-${expected.version}.tgz`), archive);
+    await copyFile(join(release, `dsh-leng-hihi-${expected.version}.tgz`), archive);
     console.log(`Installing dudu ${expected.version} using Desktop's bundled CLI...`);
     await run(carrier, ['plugin', '--profile', 'desktop', 'add', `file:${archive}`], 'install');
     const identity = await desktopPackageIdentity(installed);
@@ -237,7 +237,7 @@ async function main() {
       console.log(`Removing the former ${name} plugin...`);
       try { await run(carrier, ['plugin', '--profile', 'desktop', 'remove', name], `remove-${name}`); }
       catch (error) {
-        await run(carrier, ['plugin', '--profile', 'desktop', 'remove', 'dsh-dudu'], 'rollback-dsh-dudu').catch(() => {});
+        await run(carrier, ['plugin', '--profile', 'desktop', 'remove', 'dsh-leng-hihi'], 'rollback-dsh-leng-hihi').catch(() => {});
         throw error;
       }
     }

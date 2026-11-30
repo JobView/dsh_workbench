@@ -125,7 +125,8 @@ async function runRoute(action, body) {
   }
 }
 
-export const name = 'dudu';
+// [FORK] 2026-11-30: our own identity, apart from upstream dudu (package dsh-leng-hihi, state folder ~/.dsh/leng-hihi, port 3175).
+export const name = 'leng-hihi';
 // Every service named here is waited for, `false` or not (docs/dsh-session-control.md, 试错记录 7): a DSH that lacks one does not start the plugin. These are services every
 // DSH from 0.2.0 has; what only some DSHs have is read with `ctx.get` or `ctx.inject` and is not named here.
 export const inject = {
@@ -1174,7 +1175,7 @@ async function startPhoneControl(ctx, config, dshHome, folder, assignment) {
         },
       },
       legacyKeyPath: join(dshHome, 'harness-mobile', 'pairing-key'),
-      port: config.port ?? 3170,
+      port: config.port ?? 3175, // [FORK] 2026-11-30: 3175, so an installed upstream dudu (3170) can run beside it
       host: config.host ?? '0.0.0.0',
     }));
     assignment.boardChanged = control.boardChanged;
@@ -1199,8 +1200,8 @@ async function startPhoneControl(ctx, config, dshHome, folder, assignment) {
     throw error;
   }
   try { await writeDesktopRuntime(folder, runtimeIdentity, control.state().port); }
-  catch { console.warn('[dudu] Could not save the local runtime receipt.'); }
-  console.info(`[dudu] Ready on port ${control.state().port}. Open the 嘟嘟 page, then Settings > 手机控制 to pair.`);
+  catch { console.warn('[leng-hihi] Could not save the local runtime receipt.'); }
+  console.info(`[leng-hihi] Ready on port ${control.state().port}. Open the 嘟嘟 page, then Settings > 手机控制 to pair.`);
   return async () => {
     delete assignment.phoneOperations;
     delete assignment.boardChanged;
@@ -1214,7 +1215,8 @@ async function startPhoneControl(ctx, config, dshHome, folder, assignment) {
 
 export async function apply(ctx, config = {}) {
   const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh');
-  const folder = join(dshHome, 'dudu');
+  // [FORK] 2026-11-30: our own state folder, so the two plugins never write one database.
+  const folder = join(dshHome, 'leng-hihi');
   ctx.effect(() => installSessionHistoryCoalescing(ctx.sessionQuery, ctx.sessions));
 
   // How this start goes, in `<folder>/diagnostics/startup.jsonl`: each phase's time, each route when it becomes available, what stops take.

@@ -44,7 +44,7 @@ const IGNORED = new Set(['.DS_Store', '.git', '.gitignore', '.gitattributes', 'T
 const refuse = (code) => ({ ok: false, code, reason: REASONS[code] });
 
 export function defaultFolder(dshHome, { env = process.env } = {}) {
-  return join(dshHome || env.DSH_HOME || join(homedir(), '.dsh'), 'dudu', 'home');
+  return join(dshHome || env.DSH_HOME || join(homedir(), '.dsh'), 'leng-hihi', 'home');
 }
 
 /** The temporary locations of this machine (as written; checkFolder also compares their real paths). */

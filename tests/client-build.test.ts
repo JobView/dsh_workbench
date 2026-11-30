@@ -60,7 +60,7 @@ test('the built client gives the 嘟嘟 panel the interface and needs only what 
     if (!(name in seeds)) throw new Error(`require("${name}") is not in DSH's seed table`);
     return seeds[name];
   });
-  assert.equal(plugin.name, 'dudu');
+  assert.equal(plugin.name, 'leng-hihi');
   assert.deepEqual(asked.filter((name) => !(name in seeds)), []);
 
   // Apply the shell the way DSH does and look at what the panel registers in the `main` slot.

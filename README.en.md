@@ -1,3 +1,12 @@
+> **[FORK] This repository is leng-hihi, a fork of `weiwenhao/dudu`** that we extend on our own.
+>
+> - Identity: plugin id `leng-hihi`, package `dsh-leng-hihi`, state folder `~/.dsh/leng-hihi`, port `3175` (upstream: `dudu` / `dsh-dudu` / `~/.dsh/dudu` / `3170`).
+> - Install: run `npm run desktop:update` in this repository; do not use the `dsh-dudu` entry in DSH's Add plugin.
+> - Branches, where extensions go, and how upstream is synced: [`docs/workbench/upstream-sync.md`](docs/workbench/upstream-sync.md).
+> - Everything below is the upstream README: its product name, screenshots and wording, not this fork's features.
+
+---
+
 <div align="center">
 
 <img src="docs/images/logo-wide.png" width="300" alt="Dudu">

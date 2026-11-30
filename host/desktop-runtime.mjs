@@ -21,8 +21,8 @@ export async function desktopPackageIdentity(folder) {
     hash.update(file).update('\0').update(await readFile(join(folder, file))).update('\0');
   }
   const metadata = JSON.parse(await readFile(join(folder, 'package.json'), 'utf8'));
-  if (metadata.name !== 'dsh-dudu' || typeof metadata.version !== 'string') {
-    throw new Error('Expected a dsh-dudu desktop package.');
+  if (metadata.name !== 'dsh-leng-hihi' || typeof metadata.version !== 'string') {
+    throw new Error('Expected a dsh-leng-hihi desktop package.');
   }
   return { version: metadata.version, fingerprint: hash.digest('hex') };
 }

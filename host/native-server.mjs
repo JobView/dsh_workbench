@@ -167,7 +167,7 @@ export async function probeNativeAddress(address, nonce = randomBytes(24).toStri
 
 export async function createNativeServer({
   host = '0.0.0.0',
-  port = 3170,
+  port = 3175,
   computer,
   pairingStore,
   dispatch,

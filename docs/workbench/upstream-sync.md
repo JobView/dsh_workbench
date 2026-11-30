@@ -10,6 +10,7 @@
 | 当前基线 | `upstream/main @ 9f8b1ac`（v0.3.0，2026-11-28） |
 | 本地工作树 | `~/work/deepseek_plugins/dsh_workbench`（唯一的树，不开 worktree） |
 | 巡检脚本 | `scripts/workbench/upstream-report.sh` |
+| 我们的插件身份 | `leng-hihi` / 包名 `dsh-leng-hihi` / 数据 `~/.dsh/leng-hihi` / 端口 `3175`（见 §8） |
 | 文档建立 | 2026-11-30 |
 
 ---
@@ -244,30 +245,48 @@ git cherry-pick <sha>            # 只拾这一个，基线不动
 
 ---
 
-## 8. 身份与共存（装的时候会撞车）
+## 8. 身份：我们已经改名为 `leng-hihi`（2026-11-30 已执行）
 
-fork 默认和上游**同名同姓**：插件 id 都是 `dudu`、包名 `dsh-dudu`、数据目录都是 `~/.dsh/dudu`、端口都是 `3170`。
-本机已经装了原版插件的话，再把 fork 装上会直接顶掉它（同一个 id 只能有一个），数据和端口也会打架。
+上游插件叫 `dudu` / `dsh-dudu`；我们叫 **`leng-hihi`**。两边可以同时装在一台机器上而不打架：
 
-### 两个选择
+| 项目 | 上游 dudu | 我们 leng-hihi |
+| :-- | :-- | :-- |
+| 插件 id | `dudu` | `leng-hihi` |
+| npm 包名 | `dsh-dudu` | `dsh-leng-hihi` |
+| 数据目录 | `~/.dsh/dudu` | `~/.dsh/leng-hihi` |
+| 端口 | `3170` | `3175` |
 
-**A. 取代原版（推荐，改动最小）**：我们就是要有自己的一版，开发机卸载原版、只装我们的。
-此时**什么都不用改**，同步上游时也不用处理身份差异。
+改到的文件（每处都有 `[FORK]` 标记）：
 
-**B. 和原版并存**：需要把身份改掉，改动点如下。
-
-| 要改的东西 | 位置 |
+| 文件 | 改了什么 |
 | :-- | :-- |
-| npm 包名 | `host/dudu-plugin/package.json` 的 `name` |
-| 插件 id / 名字 | `host/dudu-plugin/cordis.patch.yml`（`id` 和 `name`） |
-| 客户端注册 id（必须等于包名） | `host/dudu-plugin/client.js` 顶部的 `id` |
-| 插件自身名字 | `host/dudu-plugin/index.mjs` 的 `export const name` |
-| 数据目录 | `host/dudu-plugin/index.mjs` 的 `join(dshHome, ...)` |
-| 端口 | `host/dudu-control.mjs`、`host/dudu-plugin/index.mjs`、`host/native-server.mjs` 里的 `3170` |
-| 包身份校验 | `host/desktop-runtime.mjs` 里的 `dsh-dudu` 判断 |
-| 插件列表里显示的名字 | `host/dudu-plugin/locale/{zh,en}.json` 的 `meta` |
+| `host/dudu-plugin/package.json` | `name` 改 `dsh-leng-hihi`；repository / homepage / bugs 指向我们的 fork |
+| `host/dudu-plugin/cordis.patch.yml` | `id: leng-hihi`、`name: dsh-leng-hihi` |
+| `host/dudu-plugin/client.js` | 客户端注册 id（**必须等于包名**，有测试守着） |
+| `host/dudu-plugin/index.mjs` | `export const name`、数据目录、默认端口、日志前缀 |
+| `host/dudu-plugin/locale/{zh,en}.json` | 插件列表里显示的名字 |
+| `host/dudu-control.mjs`、`host/native-server.mjs` | 端口 3170 → 3175 |
+| `host/assistant/project.mjs` | 嘟嘟家目录的默认位置 |
+| `host/desktop-runtime.mjs` | 包身份校验 |
+| `scripts/update-desktop.mjs` | 打包产物名、安装路径、运行目录，并把 `dudu` / `dsh-dudu` 列为要移除的旧名 |
+| `tests/desktop-update.test.ts`、`tests/e2e/harness.mjs`、`tests/client-build.test.ts` | 跟着改的测试夹具与断言 |
+| `examples/dudu-widget/` | 小组件示例的 peer 依赖和 import |
 
-改身份是一次性成本，但会让每次同步都多一片冲突区，**除非确实需要并存，否则不要改**。
+**老数据怎么过来。** 新旧目录是两份数据，装上新插件之前（或之后）拷一次就行，旧的留着当备份：
+
+```sh
+mkdir -p ~/.dsh/leng-hihi && cp -a ~/.dsh/dudu/. ~/.dsh/leng-hihi/
+```
+
+**故意没改的**（内部名字，改了既没收益又制造冲突）：
+
+- `/api/dudu/*` 路由、`dudu_capabilities` / `dudu_execute` 等工具名；
+- `.dudu` 的 CSS 作用域、`dudu:` 开头的 window 事件、`DUDU_*` 环境变量；
+- 领域语义里的 `actor: 'dudu'`、`source: 'dudu'`（指"嘟嘟这个助理干的"，不是插件身份）。
+
+哪天要彻底改名，再单独开一轮，别和同步上游混在一起。
+
+**同步上游时的注意点。** 身份相关的 8 个文件里，`package.json`、`cordis.patch.yml`、`locale/*.json`、`client.js` 上游改得很偶尔，冲突"改回 `dsh-dudu` 就完了"；真正要盯的是 `scripts/update-desktop.mjs`（上游常改安装流程，容易冲掉我们的包名和旧名清理列表）。
 
 ---
 

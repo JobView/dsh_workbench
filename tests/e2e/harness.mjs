@@ -1,5 +1,5 @@
 // End-to-end harness: the real plugin package, installed into a real `dsh web` that runs on its own DSH_HOME and its own
-// HOME, driven by a real Chrome through Playwright. Nothing here touches the owner's DSH (~/.dsh, port 3170) or Desktop.
+// HOME, driven by a real Chrome through Playwright. Nothing here touches the owner's DSH (~/.dsh, port 3175 in this fork) or Desktop.
 //
 //   const dudu = await startDudu();            // package, install, start, log in
 //   const dudu = await startDudu({ model: { replies } });   // ... with a scripted model as DSH's default (see mock-model.mjs); dudu.model.requests
@@ -49,7 +49,7 @@ async function packagedPlugin() {
   if (process.env.DUDU_E2E_TGZ) return process.env.DUDU_E2E_TGZ;
   const { version } = JSON.parse(await readFile(join(root, 'host', 'dudu-plugin', 'package.json'), 'utf8'));
   await run('node', [join(root, 'scripts', 'package-desktop.mjs')], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
-  return join(root, '.local', 'release', `dsh-dudu-${version}.tgz`);
+  return join(root, '.local', 'release', `dsh-leng-hihi-${version}.tgz`);
 }
 
 async function waitForUrl(child, output) {

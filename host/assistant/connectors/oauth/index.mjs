@@ -48,7 +48,7 @@ import { CALLBACK_PATH, failText, okText, renderPage, startCallback } from './ca
 import { NEEDS_SIGN_IN, backgroundProvider, interactiveProvider } from './provider.mjs';
 import { guard, newest, signedIn, stampTokens } from './store.mjs';
 
-// Next to the plugin's own port (3170). The redirect URL is registered with the server, so a fixed one is reused:
+// Next to the plugin's own port (3175 in this fork; 3170 upstream). The redirect URL is registered with the server, so a fixed one is reused:
 // http://127.0.0.1:<port><CALLBACK_PATH> for these ports (a client metadata document, for CIMD, lists them).
 export const DEFAULT_PORTS = [3171, 3172, 3173, 3174];
 export { CALLBACK_PATH, NEEDS_SIGN_IN };
